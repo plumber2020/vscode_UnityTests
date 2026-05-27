@@ -1,0 +1,130 @@
+/**
+*/
+#include "tests.hpp"
+#include "sys_ticks_test.h"
+#include "sys_ticks_test.hpp"
+
+
+void sys_ticks_MAIN(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(sys_ticks_test_1_001);
+  RUN_TEST(sys_ticks_test_2_001);
+  RUN_TEST(sys_ticks_test_3_001);
+  RUN_TEST(sys_ticks_test_4_001);
+#else
+  sys_ticks_test_1_001();
+  sys_ticks_test_2_001();
+  sys_ticks_test_3_001();
+  sys_ticks_test_4_001();
+#endif
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//TEST_FUNCTION
+
+/**
+ * @brief   sys_ticks_test_1_001
+ * @details Функция выдачи значения миллисекунд
+ * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
+ * @return  ms_cnt  = 100   Текущее значение счетчика sys_ticks
+ */
+void sys_ticks_test_1_001(void) 
+{
+  uint32 result[2], expected_result[2];
+
+  //ARRANGE
+  RESET_TESTED();
+    _TESTED(MS_CNT) = 100;
+  SETUP_TESTED();
+
+  //ACT
+  result[0] = get_ms_value();
+  expected_result[0] = _TESTED(MS_CNT);
+
+  //ASSERT
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    PRINT_PARAM(MS_CNT, ",");
+    TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
+  #endif
+}
+
+
+/**
+ * @brief   sys_ticks_test_2_001
+ * @details Инициализация системного таймера
+ * @param   
+ * @return  
+ */
+void sys_ticks_test_2_001(void) 
+{
+  /* ... */
+}
+
+
+/**
+ * @brief   sys_ticks_test_3_001
+ * @details Функция пост-обработки прерываний системного таймера
+ * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
+ * @return  ms_cnt  = 101   Текущее значение счетчика sys_ticks после пост-обработки
+ */
+void sys_ticks_test_3_001(void) 
+{
+  uint32 result[2], expected_result[2];
+
+  //ARRANGE
+  RESET_TESTED();
+    _TESTED(MS_CNT) = 100;
+  SETUP_TESTED();
+
+  //ACT
+	tmr_sys_ticks_post_irq_handler();
+  result[0] = get_ms_value();
+  expected_result[0] = _TESTED(MS_CNT) + 1;
+
+  //ASSERT
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    PRINT_PARAM(MS_CNT, ",");
+    TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
+  #endif
+}
+
+
+
+/**
+ * @brief   sys_ticks_test_4_001
+ * @details Функция формирования задержки кратной 1 мс
+ * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
+ * @param   DELAY   = 10    Значение задержки счетчика sys_ticks
+ * @return  ms_cnt  = 200   Текущее значение счетчика sys_ticks после задержки
+ */
+void sys_ticks_test_4_001(void) 
+{
+  uint32 result[2], expected_result[2];
+
+  //ARRANGE
+  RESET_TESTED();
+    _TESTED(MS_CNT) = 100;
+    _TESTED(DELAY) = 100;
+  SETUP_TESTED();
+
+  //ACT
+  wait_FAKE(_TESTED(DELAY)); 
+  result[0] = get_ms_value();
+  expected_result[0] = _TESTED(MS_CNT) + _TESTED(DELAY);
+
+  //ASSERT
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    PRINT_PARAM(MS_CNT, ","); 
+    PRINT_PARAM(DELAY, ",");
+    TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
+  #endif
+}

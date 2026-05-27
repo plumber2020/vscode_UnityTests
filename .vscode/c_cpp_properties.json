@@ -3,6 +3,9 @@
         "myIncludePath": [
             "${workspaceFolder}",
             "${workspaceFolder}\\include",
+            "${workspaceFolder}\\bark\\board",
+            // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core",
+            // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\drivers",
             "${workspaceFolder}\\src",
             "${workspaceFolder}\\test",
             "${workspaceFolder}\\UnityTesting\\src",
@@ -10,6 +13,7 @@
 
         ],
         "myDefines": [
+            "TESTING_UNITY", "__CC_ARM"
         ]
     },
     

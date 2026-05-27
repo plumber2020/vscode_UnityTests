@@ -81,5 +81,14 @@
 #define CONTINUE_IF(RET, FUNC)  RET = FUNC; if (RET<0) continue;
 #define BREAK_IF(RET, FUNC)     RET = FUNC; if (RET<0) break;
 
+//------------------------------------------------------------------------------
+// Вспомогательные макросы для подсчёта аргументов (1..5)
+#define COUNT_ARGS_HELPER_5(_1, _2, _3, _4, _5, N, ...) N
+#define COUNT_ARGS(...)        TEST_COUNT_ARGS_HELPER_5(__VA_ARGS__, 5, 4, 3, 2, 1, 0)
+
+#define FUNCTION_IMPL(name, count, ...)   MERGE(name, count)(__VA_ARGS__)
+#define FUNCTION_MACRO(name,...)          FUNCTION_IMPL(name,COUNT_ARGS(__VA_ARGS__), __VA_ARGS__)
+
+//------------------------------------------------------------------------------
 
 #endif //_TYPEMACROS_H_
