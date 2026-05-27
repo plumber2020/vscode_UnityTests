@@ -62,7 +62,7 @@ void sys_ticks_test_1_001(void)
  */
 void sys_ticks_test_2_001(void) 
 {
-  /* ... */
+  TEST_IGNORE_MESSAGE("NO HARDWARE TESTS");
 }
 
 
