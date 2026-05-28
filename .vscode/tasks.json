@@ -39,11 +39,11 @@
         // ------------------------------------------
         // EXECUTES
         "-g",
-        "${workspaceFolder}\\bark\\board\\board.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\board.c",
 
-        "${workspaceFolder}\\bark\\board\\app\\ctrl_engine\\Control\\*.c",
-        "${workspaceFolder}\\bark\\board\\app\\low_level\\*.c",
-        "${workspaceFolder}\\bark\\board\\drivers\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\app\\ctrl_engine\\Control\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\app\\low_level\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\drivers\\*.c",
         "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core\\*.c",
         "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\drivers\\*.c",
         
@@ -51,9 +51,9 @@
         // INCLUDES
         "-I", "${workspaceFolder}",
         "-I", "${workspaceFolder}\\include",
-        "-I", "${workspaceFolder}\\bark\\board\\app\\ctrl_engine\\Control",
-        "-I", "${workspaceFolder}\\bark\\board\\drivers",
-        "-I", "${workspaceFolder}\\bark\\board\\app\\low_level",
+        "-I", "${workspaceFolder}\\bark\\vikm468332010\\app\\ctrl_engine\\Control",
+        "-I", "${workspaceFolder}\\bark\\vikm468332010\\drivers",
+        "-I", "${workspaceFolder}\\bark\\vikm468332010\\app\\low_level",
         // ------------------------------------------
         "-o",
         "${workspaceFolder}\\build\\board.exe"
@@ -86,9 +86,9 @@
         "${workspaceFolder}\\test\\*.c",
         "${workspaceFolder}\\UnityTesting\\src\\*.c",
 
-        "${workspaceFolder}\\bark\\board\\app\\ctrl_engine\\Control\\*.c",
-        "${workspaceFolder}\\bark\\board\\app\\low_level\\*.c",
-        "${workspaceFolder}\\bark\\board\\drivers\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\app\\ctrl_engine\\Control\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\app\\low_level\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\drivers\\*.c",
         "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core\\*.c",
         "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\drivers\\*.c",
 

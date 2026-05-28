@@ -64,8 +64,7 @@
 *@var volatile static uint64_t ms_cnt
 *@brief Счетчик миллисекунд
 */
-statical
-volatile uint32_t ms_cnt;
+statical volatile uint32_t ms_cnt;
 
 /*------------------------------------------------------------------------------
         Локальные функции (объявления)

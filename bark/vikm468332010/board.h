@@ -9,8 +9,6 @@
 #include "../common/mcu/ve1t/core/MDR1986VE1T.h"    /* Keil::1986VE1T */
 #include "../common/mcu/ve1t/drivers/port.h"        /* Для определений портов */
 
-
-#if(0) //*** <<< Use Configuration Wizard in Context Menu >>> ***
 #include "param_fix.h"
 
 
@@ -818,5 +816,5 @@ extern Main_PSS_Calibrate_Struct_type m2PSS;
             Глобальные функции
 -----------------------------------------------------------------------------*/
 
-#endif //*** <<< end of configuration section >>>    ***
+
 #endif /* End of _BOARD_H_ */
