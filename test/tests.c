@@ -22,9 +22,9 @@ void tearDown(void) {
 
 int main(void) {
     UNITY_BEGIN();
-    // coolspin_MAIN();
+    coolspin_MAIN();
     dac_MAIN();
-    // timer_MAIN();
-    // sys_ticks_MAIN();
+    timer_MAIN();
+    sys_ticks_MAIN();
     return UNITY_END();
 }

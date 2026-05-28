@@ -1,5 +1,7 @@
 /**
-*/
+ * @file dac_test.c
+ * @brief Функции тестирования ЦАП
+ */
 #include "dac_test.h"
 #include "dac_test.hpp"
 

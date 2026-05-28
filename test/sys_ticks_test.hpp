@@ -1,14 +1,12 @@
+/**
+ * @file sys_ticks_test.hpp
+ * @brief Функция инициализации таймера для формирования системных тиков
+ * 
+ */
 #ifndef	_SYSTICKS_TEST_HPP_
 #define	_SYSTICKS_TEST_HPP_
 
-#include "app/ctrl_engine/Control/mainDefs.h"
-#include "app/ctrl_engine/Control/variables.h"
-#include "../../low_level/msg_defs.h"
-#include "../../low_level/d_outputs.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "tests.hpp"
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -29,7 +27,6 @@
  */
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "drivers/sys_ticks.h"
 
 extern volatile uint32_t ms_cnt;
 
@@ -152,6 +149,5 @@ void wait_FAKE(uint32_t delay)
     ms_cnt++;
 	} while (true); // while (elapsed < delay);
 }
-
 
 #endif    // _SYS_TICKS_TEST_HPP_

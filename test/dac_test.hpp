@@ -1,3 +1,7 @@
+/**
+ * @file dac_test.hpp
+ * @brief Функции тестирования ЦАП микроконтроллера
+ */
 #ifndef	_DAC_TEST_HPP_
 #define	_DAC_TEST_HPP_
 

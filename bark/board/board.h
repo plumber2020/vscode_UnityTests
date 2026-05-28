@@ -5,9 +5,10 @@
 /*-----------------------------------------------------------------------------
             Заголовки
 -----------------------------------------------------------------------------*/
-#include "../common/common.h"									/* Стандартные библиотеки и общие определения */
-#include "../common/mcu/ve1t/core/MDR1986VE1T.h"				/* Keil::1986VE1T */
-#include "../common/mcu/ve1t/drivers/port.h"					/* Для определений портов */
+#include "../common/common.h"									      /* Стандартные библиотеки и общие определения */
+#include "../common/mcu/ve1t/core/MDR1986VE1T.h"    /* Keil::1986VE1T */
+#include "../common/mcu/ve1t/drivers/port.h"        /* Для определений портов */
+
 
 #if(0) //*** <<< Use Configuration Wizard in Context Menu >>> ***
 #include "param_fix.h"

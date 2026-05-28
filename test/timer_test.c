@@ -1,6 +1,8 @@
 /**
-*/
-#include "tests.hpp"
+ * @file timer_test.c
+ * @brief Функции тестирования таймеров
+ * 
+ */
 #include "timer_test.h"
 #include "timer_test.hpp"
 

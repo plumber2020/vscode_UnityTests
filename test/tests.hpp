@@ -1,27 +1,29 @@
 #ifndef TEST_HELPER_H
 #define TEST_HELPER_H
 
-#include "app/ctrl_engine/Control/mainDefs.h"
-#include "app/ctrl_engine/Control/variables.h"
-#include "app/low_level/msg_defs.h"
-#include "app/low_level/d_outputs.h"
-#include "../common/mcu/ve1t/drivers/port.h"
+#ifndef ENGINE_MODEL_CPP_
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/mainDefs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/variables.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/msg_defs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/d_outputs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\common/mcu/ve1t/drivers/port.h"
 
-#include "app/ctrl_engine/Control/coolspin.h"
-#include "app/ctrl_engine/Control/timers.h"
-#include "drivers/dac.h"
-#include "drivers/sys_ticks.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/coolspin.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/timers.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/dac.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/sys_ticks.h"
+#else
+  #include "board/app/ctrl_engine/Control/mainDefs.h"
+  #include "board/app/ctrl_engine/Control/variables.h"
+  #include "board/app/low_level/msg_defs.h"
+  #include "board/app/low_level/d_outputs.h"
+  #include "common/mcu/ve1t/drivers/port.h"
 
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/mainDefs.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/variables.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/msg_defs.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/d_outputs.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\common/mcu/ve1t/drivers/port.h"
-
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/coolspin.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/timers.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/dac.h"
-// #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/sys_ticks.h"
+  #include "board/app/ctrl_engine/Control/coolspin.h"
+  #include "board/app/ctrl_engine/Control/timers.h"
+  #include "board/drivers/dac.h"
+  #include "board/drivers/sys_ticks.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
