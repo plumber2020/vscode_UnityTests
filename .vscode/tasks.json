@@ -77,13 +77,14 @@
       "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
       "args": [
         "-fdiagnostics-color=always",
-        "-D", "TESTING_UNITY",
-        "-D", "__CC_ARM",
+        // "-D", "TESTING_UNITY",
+        "-D", "ENGINE_MODEL_CPP_",
 
         // ------------------------------------------
         // EXECUTES
         "-g",
-        "${workspaceFolder}\\test\\*.c",
+        "${workspaceFolder}\\test\\tests.c",
+        "${workspaceFolder}\\test\\dac_test.c",
         "${workspaceFolder}\\UnityTesting\\src\\*.c",
 
         "${workspaceFolder}\\bark\\board\\app\\ctrl_engine\\Control\\*.c",
@@ -97,8 +98,6 @@
         "-I", "${workspaceFolder}",
         "-I", "${workspaceFolder}\\tests",
         "-I", "${workspaceFolder}\\bark\\board",
-        "-I", "${workspaceFolder}\\bark\\board\\app\\ctrl_engine\\Control",
-        "-I", "${workspaceFolder}\\bark\\board\\app\\low_level",
 
         // UNITY TESTS
         "-I", "${workspaceFolder}\\test",

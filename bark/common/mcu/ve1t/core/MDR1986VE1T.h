@@ -91,28 +91,6 @@ typedef enum IRQn
 #include "system_MDR1986VE1T.h"
 
 
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// #include "core_cm1.h"
-
-// /* IO definitions (access restrictions to peripheral registers) */
-// #ifdef __cplusplus
-//   #define   __I     volatile             /*!< Defines 'read only' permissions */
-// #else
-//   #define   __I     volatile const       /*!< Defines 'read only' permissions */
-// #endif
-// #define     __O     volatile             /*!< Defines 'write only' permissions */
-// #define     __IO    volatile             /*!< Defines 'read / write' permissions */
-
-// /* following defines should be used for structure members */
-// #define     __IM     volatile const      /*! Defines 'read only' structure member permissions */
-// #define     __OM     volatile            /*! Defines 'write only' structure member permissions */
-// #define     __IOM    volatile            /*! Defines 'read / write' structure member permissions */
-
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-
-
 /** @defgroup __1T___MDR1986VE1T_Periph_CAN CAN
   * @{
   */
@@ -4053,8 +4031,6 @@ extern MDR_ETHERNET_TypeDef     *MDR_ETHERNET1_BASE;
 /** @} */ /* End of group MDR1986VE1T */
 
 /** @} */ /* End of group __CMSIS */
-
-#include "testing_MDR1986VE1T.h"
 
 #ifdef __cplusplus
 }

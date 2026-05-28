@@ -1,5 +1,3 @@
-#ifndef ENGINE_MODEL_CPP_ // при работе в рамках C++ модели двигателя необходимо убрать этот файл
-
 /**************************************************************************//**
  * @file     core_cm1.h
  * @brief    CMSIS Cortex-M1 Core Peripheral Access Layer Header File
@@ -62,7 +60,7 @@
   @{
  */
 
-#include "cmsis_version1.h"
+#include "cmsis_version.h"
  
 /*  CMSIS CM1 definitions */
 #define __CM1_CMSIS_VERSION_MAIN  (__CM_CMSIS_VERSION_MAIN)              /*!< \deprecated [31:16] CMSIS HAL main version */
@@ -114,7 +112,11 @@
 
 #endif
 
+#ifndef ENGINE_MODEL_CPP_ // при работе в рамках C++ модели двигателя необходимо убрать этот файл
+#include "cmsis_compiler.h"                /* CMSIS compiler specific defines */
+#else
 #include "cmsis_compiler1.h"               /* CMSIS compiler specific defines */
+#endif
 
 
 #ifdef __cplusplus
@@ -979,5 +981,3 @@ __STATIC_INLINE uint32_t SysTick_Config(uint32_t ticks)
 #endif /* __CORE_CM1_H_DEPENDANT */
 
 #endif /* __CMSIS_GENERIC */
-
-#endif // ENGINE_MODEL_CPP_

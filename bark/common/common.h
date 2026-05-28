@@ -8,10 +8,8 @@
 // #include <math.h>
 // #include <string.h>
 // #include "typedefs.h"
+#include "testing.h"
 
-#define	bool									_Bool
-#define	true									1
-#define	false									0
 
 /*-----------------------------------------------------------------------------
             Типы

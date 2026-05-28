@@ -13,7 +13,8 @@
 
         ],
         "myDefines": [
-            "TESTING_UNITY", "__CC_ARM"
+            "TESTING_UNITY", 
+            "ENGINE_MODEL_CPP_"
         ]
     },
     
