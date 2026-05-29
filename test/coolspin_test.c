@@ -68,7 +68,7 @@ void CoolSpin_test_1_001(void)
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("EngState", expected_result[0], result[0]);
+    PRINT_RESULT("EngState", expected_result[0], result[0]);
   #endif
 }
 
@@ -111,7 +111,7 @@ void CoolSpin_test_1_002(void)
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("EngState", expected_result[0], result[0]);
+    PRINT_RESULT("EngState", expected_result[0], result[0]);
   #endif
 
 }
@@ -174,9 +174,9 @@ void CoolSpin_test_1_003(void)
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("EngState", expected_result[0], result[0]);
+    PRINT_RESULT("EngState", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_uRESULT("EngState", expected_result[1], result[1]);
+    PRINT_RESULT("EngState", expected_result[1], result[1]);
   #endif
 
 
@@ -232,9 +232,9 @@ void CoolSpin_test_2_001(void)
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");              
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");              
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("EngState", expected_result[0], result[0]);                                     
+    PRINT_RESULT("EngState", expected_result[0], result[0]);                                     
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_uRESULT("MSG_O_09", expected_result[1], result[1]);
+    PRINT_RESULT("MSG_O_09", expected_result[1], result[1]);
   #endif
 
 }
@@ -281,7 +281,7 @@ void CoolSpin_test_2_002(void)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ":");              
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("EngState", expected_result[0], result[0]);                                     
+    PRINT_RESULT("EngState", expected_result[0], result[0]);                                     
   #endif
 
 }
@@ -296,9 +296,9 @@ void CoolSpin_test_2_002(void)
     PRINT_PARAM(COOLSPIN_INPUTS_RS_On, ",");                      \
     PRINT_PARAM(COOLSPIN_RS_Gt,  ":");                            \
     TEST_ASSERT_EQUAL_UINT16( expected_result[0], result[0]);   \
-    PRINT_uRESULT("EngState",  expected_result[0], result[0]);   \
+    PRINT_RESULT("EngState",  expected_result[0], result[0]);   \
     TEST_ASSERT_EQUAL_UINT16( expected_result[1], result[1]);   \
-    PRINT_uRESULT("_IM_OSGt_", expected_result[1], result[1]);   \
+    PRINT_RESULT("_IM_OSGt_", expected_result[1], result[1]);   \
 
 
 /**
@@ -434,7 +434,7 @@ void CoolSpin_test_4_001(void)
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("_STG_ON_", expected_result[0], result[0]);
+    PRINT_RESULT("_STG_ON_", expected_result[0], result[0]);
   #endif
   //ARRANGE
   RESET_TESTED();
@@ -456,9 +456,9 @@ void CoolSpin_test_4_001(void)
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("_STG_ON_", expected_result[0], result[0]);
+    PRINT_RESULT("_STG_ON_", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_uRESULT("_STG_ON_", expected_result[1], result[1]);
+    PRINT_RESULT("_STG_ON_", expected_result[1], result[1]);
   #endif
 
 }
@@ -498,9 +498,9 @@ void CoolSpin_test_4_002(void)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     TEST_ASSERT_EQUAL_UINT16(   expected_result[0], result[0]);
-    PRINT_uRESULT("_STG_ON_",    expected_result[0], result[0]);
+    PRINT_RESULT("_STG_ON_",    expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(   expected_result[1], result[1]);
-    PRINT_uRESULT("EngineMode",  expected_result[1], result[1]);
+    PRINT_RESULT("EngineMode",  expected_result[1], result[1]);
   #endif
 
 }
@@ -552,9 +552,9 @@ void CoolSpin_test_4_003(void)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     TEST_ASSERT_EQUAL_UINT16(   expected_result[0], result[0]);
-    PRINT_uRESULT("_STG_ON_",    expected_result[0], result[0]);
+    PRINT_RESULT("_STG_ON_",    expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(   expected_result[1], result[1]);
-    PRINT_uRESULT("EngineMode",  expected_result[1], result[1]);
+    PRINT_RESULT("EngineMode",  expected_result[1], result[1]);
   #endif
 
 

@@ -50,7 +50,7 @@ void sys_ticks_test_1_001(void)
     PRINT_TITLE(1);
     PRINT_PARAM(MS_CNT, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("ms_cnt", expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
   #endif
 }
 
@@ -92,7 +92,7 @@ void sys_ticks_test_3_001(void)
     PRINT_TITLE(1);
     PRINT_PARAM(MS_CNT, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("ms_cnt", expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
   #endif
 }
 
@@ -126,6 +126,6 @@ void sys_ticks_test_4_001(void)
     PRINT_PARAM(MS_CNT, ","); 
     PRINT_PARAM(DELAY, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("ms_cnt", expected_result[0], result[0]);
+    PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
   #endif
 }

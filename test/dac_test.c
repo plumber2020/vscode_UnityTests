@@ -61,9 +61,9 @@ void DAC_test_1_001(void)
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
+    PRINT_RESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
-    PRINT_uRESULT("MDR_RST_CLK->PER_CLOCK", expected_result[1], result[1]);
+    PRINT_RESULT("MDR_RST_CLK->PER_CLOCK", expected_result[1], result[1]);
   #endif
 }
 
@@ -103,9 +103,9 @@ void DAC_test_1_002(void)
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
+    PRINT_RESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
-    PRINT_uRESULT("MDR_RST_CLK->PER_CLOCK", expected_result[1], result[1]);
+    PRINT_RESULT("MDR_RST_CLK->PER_CLOCK", expected_result[1], result[1]);
   #endif
 }
 
@@ -139,7 +139,7 @@ void DAC_test_2_001(void)
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
+    PRINT_RESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
   #endif
 }
 
@@ -173,7 +173,7 @@ void DAC_test_2_002(void)
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
+    PRINT_RESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
   #endif
 }
 

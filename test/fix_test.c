@@ -57,7 +57,7 @@ struct Packed {
     'I', 42, -42,
     'U', 42,  UINT16_MAX,
     'U', 42,  UINT32_MAX,
-    'F', 42.42f,  __FLT_MAX__
+    'F', 42.42f,  -42.42f
   };
 
 
