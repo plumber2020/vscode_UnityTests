@@ -29,4 +29,16 @@
 #include "cmsis_armcc1.h"
 
 
+#ifndef   __used
+  #define __used                  __attribute__((used))
+#endif
+#ifndef   __weak
+  #define __weak                  __attribute__((weak))
+#endif
+#ifndef   __packed
+  #define __packed                __attribute__((packed))
+#endif
+
+
+
 #endif /* __CMSIS_COMPILER_H */

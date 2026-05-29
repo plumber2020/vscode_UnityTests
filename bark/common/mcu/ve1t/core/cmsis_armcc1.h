@@ -43,38 +43,10 @@
 
 /* ##########################  Core Instruction Access  ######################### */
 
-
-// #if defined(__ARMCC_VERSION) && (__ARMCC_VERSION < 400677)
-//   #error "Please use Arm Compiler Toolchain V4.0.677 or later!"
-// #endif
-
-// /* CMSIS compiler control architecture macros */
-// #if ((defined (__TARGET_ARCH_6_M  ) && (__TARGET_ARCH_6_M   == 1)) || \
-//      (defined (__TARGET_ARCH_6S_M ) && (__TARGET_ARCH_6S_M  == 1))   )
-//   #define __ARM_ARCH_6M__           1
-// #endif
-
-// #if (defined (__TARGET_ARCH_7_M ) && (__TARGET_ARCH_7_M  == 1))
-//   #define __ARM_ARCH_7M__           1
-// #endif
-
-// #if (defined (__TARGET_ARCH_7E_M) && (__TARGET_ARCH_7E_M == 1))
-//   #define __ARM_ARCH_7EM__          1
-// #endif
-
-//   /* __ARM_ARCH_8M_BASE__  not applicable */
-//   /* __ARM_ARCH_8M_MAIN__  not applicable */
-//   /* __ARM_ARCH_8_1M_MAIN__  not applicable */
-
-// /* CMSIS compiler control DSP macros */
-// #if ((defined (__ARM_ARCH_7EM__) && (__ARM_ARCH_7EM__ == 1))     )
-//   #define __ARM_FEATURE_DSP         1
-// #endif
-
 /* CMSIS compiler specific defines */
-// #ifndef   __ASM
-//   #define __ASM                                  __asm
-// #endif
+#ifndef   __ASM
+  #define __ASM                                  __asm
+#endif
 #ifndef   __INLINE
   #define __INLINE                               __inline
 #endif
@@ -102,7 +74,7 @@
 #ifndef   __PACKED_UNION
   #define __PACKED_UNION                         __packed union
 #endif
-#ifndef   __UNALIGNED_UINT32        /* deprecated */
+#ifndef   __UNALIGNED_UINT32                     /* deprecated */
   #define __UNALIGNED_UINT32(x)                  (*((__packed uint32_t *)(x)))
 #endif
 #ifndef   __UNALIGNED_UINT16_WRITE
