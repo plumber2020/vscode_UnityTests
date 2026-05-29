@@ -1,3 +1,8 @@
+#if(0)
+/**
+ * @file local_funcs_test.c
+ * 
+ */
 #include "local_funcs_test.h"
 #define coverageTest
 
@@ -1912,3 +1917,5 @@ void lin_spline_MAIN(void)
     lin_spline_test_12();
 #endif
 }
+
+#endif

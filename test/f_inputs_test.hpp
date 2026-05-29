@@ -57,14 +57,9 @@ static void f_inputs_test_2_001(void);  // Чтение 16-битного без
 enum TESTED_PARAM {
   //STATE ----------------------
     DAC_PortInit_PORT_Pin = 0     /* Номер пина */
-  , DAC_PortInit_PORT_MODE        /* Режим работы порта */
-  , DAC_DAC1_DATA                 /* Код уровня ЦАП */ 
-  , DAC_DAC2_DATA                 /* Код уровня ЦАП */ 
+
   //INPUT ----------------------
-  , DAC_CHANNEL                   /* Номер ЦАП */
-  , DAC_CODE                      /* Записываемый код */
   //OUTPUT ---------------------
-  , RST_PER_CLOCK
   //TOTAL ----------------------
   , TESTED_PARAM_SIZE
 };

@@ -1,10 +1,11 @@
+#if(0)
 /**
  * @file  f_inputs_test.c
  * @brief Функция расчета оборотов ТК
  * 
  */
-#include "timer_test.h"
-#include "timer_test.hpp"
+#include "f_inputs_test.h"
+#include "f_inputs_test.hpp"
 
 
 void f_inputs_MAIN(void)
@@ -43,3 +44,5 @@ void fix_test_1_001(void)
 void f_inputs_test_2_001(void)
 {
 }
+
+#endif

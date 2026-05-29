@@ -1,5 +1,4 @@
 #include "tests.h"
-#include "U:\Unit_test_MAIN\Manage_test\includes.h"
 
 void bell_func_MAIN(void); // ПТНУ432 +
 
