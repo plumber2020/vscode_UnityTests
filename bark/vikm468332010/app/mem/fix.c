@@ -43,7 +43,7 @@
 -------------------------------------------------------------------------------*/
 /*!
 *@fn int16_t getByPtr(int16* p)
-*@param int16* p - указатель, по которому наход¤тс¤ данные
+*@param int16* p - указатель, по которому находятся данные
 *@return 16-битные данные со знаком
 */
 int16_t getByPtr(__packed int16* p)
@@ -61,7 +61,7 @@ int16_t getByPtr(__packed int16* p)
 
 /*!
 *@fn uint16_t getByPtr(int16* p)
-*@param uint16* p - указатель, по которому наход¤тс¤ данные
+*@param uint16* p - указатель, по которому находятся данные
 *@return 16-битные данные без знака
 */
 uint16_t getByPtr_16U(__packed uint16_t* p)
@@ -79,7 +79,7 @@ uint16_t getByPtr_16U(__packed uint16_t* p)
 
 /*!
 *@fn
-*@param float* p - указатель, по которому наход¤тс¤ данные
+*@param float* p - указатель, по которому находятся данные
 *@return данные в формате float
 */
 float getByPtrF(__packed float* p)
@@ -99,7 +99,7 @@ float getByPtrF(__packed float* p)
 
 /*!
 *@fn
-*@param uint32_t* p - указатель, по которому наход¤тс¤ данные
+*@param uint32_t* p - указатель, по которому находятся данные
 *@return данные в формате uint32_t
 */
 uint32_t getByPtr_32U(__packed uint32_t* p)

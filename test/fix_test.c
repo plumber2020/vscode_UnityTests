@@ -22,6 +22,25 @@ void fix_MAIN(void)
 #endif
 }
 
+typedef
+struct Packed {
+    char a;                           // 1 байт:  0xXXXX
+    __packed int16_t  val_int16[2];   // 4 байта: 0xXXXX + 1
+    char b;                           // 1 байт:  0xXXXX + 5
+    __packed uint16_t val_uint16[2];  // 4 байта: 0xXXXX + 6
+    char c;                           // 1 байт:  0xXXXX + 10
+    __packed uint32_t val_uint32[2];  // 8 байта: 0xXXXX + 11
+    char d;                           // 1 байт:  0xXXXX + 19
+    __packed float    val_float[2];   // 8 байта: 0xXXXX + 20
+} Packed_t;
+
+  Packed_t testPack = { 
+    'I', 42, -42,
+    'U', 42,  43,
+    'U', 42,  43,
+    'F', 42.42f,  -42.42f
+  };
+
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -35,20 +54,26 @@ void fix_MAIN(void)
  */
 void fix_test_1_001(void)
 {
-  uint16 result[2], expected_result[2];
+  int16 result[2], expected_result[2];
 
   //ARRANGE
-  RESET_TESTED();
-  _TESTED(FIX_INIT)  = 1;
-  _TESTED(FIX_READ)  = 2;
-  SETUP_TESTED();
 
   //ACT
-  result[0] = _TESTED(FIX_READ);
+  result[0] = getByPtr(&testPack.val_int16[0]);
+  result[1] = getByPtr(&testPack.val_int16[1]);
 
   //ASSERT
-  expected_result[0] = 1;
-  TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+  expected_result[0] = testPack.val_int16[0];
+  expected_result[1] = testPack.val_int16[1];
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    printf("FIX_VALUE_POSITIVE" " = %d" ",", testPack.val_int16[0]);
+    printf("FIX_VALUE_NEGATIVE" " = %d" ":", testPack.val_int16[1]);
+    TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
+    PRINT_iRESULT("int16 VALUE", expected_result[0], result[0]);
+    TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
+    PRINT_iRESULT("int16 VALUE", expected_result[1], result[1]);
+  #endif
 
 }
 
@@ -60,6 +85,27 @@ void fix_test_1_001(void)
  */
 void fix_test_2_001(void)
 {
+  uint16 result[2], expected_result[2];
+
+  //ARRANGE
+
+  //ACT
+  result[0] = getByPtr_16U(&testPack.val_uint16[0]);
+  result[1] = getByPtr_16U(&testPack.val_uint16[1]);
+
+  //ASSERT
+  expected_result[0] =  testPack.val_uint16[0];
+  expected_result[1] =  testPack.val_uint16[1];
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    printf("FIX_VALUE_POSITIVE" " = %u" ",", testPack.val_uint16[0]);
+    printf("FIX_VALUE_NEGATIVE" " = %u" ":", testPack.val_uint16[1]);
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_uRESULT("int16 VALUE", expected_result[0], result[0]);
+    TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
+    PRINT_uRESULT("int16 VALUE", expected_result[1], result[1]);
+  #endif
+
 }
 
 /**
@@ -70,6 +116,27 @@ void fix_test_2_001(void)
  */
 void fix_test_3_001(void)
 {
+  uint32 result[2], expected_result[2];
+
+  //ARRANGE
+
+  //ACT
+  result[0] = getByPtr_32U(&testPack.val_uint32[0]);
+  result[1] = getByPtr_32U(&testPack.val_uint32[1]);
+
+  //ASSERT
+  expected_result[0] =  testPack.val_uint32[0];
+  expected_result[1] =  testPack.val_uint32[1];
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    printf("FIX_VALUE_POSITIVE" " = %u" ",", testPack.val_uint32[0]);
+    printf("FIX_VALUE_NEGATIVE" " = %u" ":", testPack.val_uint32[1]);
+    TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
+    PRINT_uRESULT("int16 VALUE", expected_result[0], result[0]);
+    TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
+    PRINT_uRESULT("int16 VALUE", expected_result[1], result[1]);
+  #endif
+
 }
 
 /**
@@ -80,4 +147,25 @@ void fix_test_3_001(void)
  */
 void fix_test_4_001(void)
 {
+  float result[2], expected_result[2];
+
+  //ARRANGE
+
+  //ACT
+  result[0] = getByPtrF(&testPack.val_float[0]);
+  result[1] = getByPtrF(&testPack.val_float[1]);
+
+  //ASSERT
+  expected_result[0] = testPack.val_float[0];
+  expected_result[1] = testPack.val_float[1];
+  #if !defined(coverageTest)
+    PRINT_TITLE(1);
+    printf("FIX_VALUE_POSITIVE" " = %f" ",", testPack.val_float[0]);
+    printf("FIX_VALUE_NEGATIVE" " = %f" ":", testPack.val_float[1]);
+    TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
+    PRINT_fRESULT("int16 VALUE", expected_result[0], result[0]);
+    TEST_ASSERT_EQUAL_FLOAT(expected_result[1], result[1]);
+    PRINT_fRESULT("int16 VALUE", expected_result[1], result[1]);
+  #endif
+
 }

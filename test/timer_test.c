@@ -57,8 +57,8 @@ void timer_test_1_001(void)
     PRINT_PARAM(TIMER_INDX, ",");
     PRINT_PARAM(TIMER_INIT, ",");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_RESULT("Active timer[0]", expected_result[0], result[0]);
+    PRINT_uRESULT("Active timer[0]", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_RESULT("Not active timer[0]", expected_result[1], result[1]);
+    PRINT_uRESULT("Not active timer[0]", expected_result[1], result[1]);
   #endif
 }

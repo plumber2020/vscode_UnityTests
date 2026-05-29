@@ -130,9 +130,9 @@ typedef volatile union _TVariant32
 */
 typedef volatile union _TVariant16
 {
-  int16_t  signWord;            /*Доступ сразу к 2-м байтам (со знаком)*/
-  uint16_t word;              /*Доступ сразу к 2-м байтам (без знака)*/
-  uint8_t byte[2];            /*Доступ к отдельным байтам  (без знака)*/
+  int16_t  signWord;           /*Доступ сразу к 2-м байтам (со знаком)*/
+  uint16_t word;               /*Доступ сразу к 2-м байтам (без знака)*/
+  uint8_t  byte[2];            /*Доступ к отдельным байтам  (без знака)*/
 }TVariant16;
 //#warning "changed for bits seq: lower two bits - short and break, higher two bits - faults from GTC"
 
