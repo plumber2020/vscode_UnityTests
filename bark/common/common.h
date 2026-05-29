@@ -11,12 +11,6 @@
 #include "typedefs1.h"
 #include "testing.h"
 
-///////////////////////////////////////////////////////////////
-
-// #define	bool                  _Bool
-// #define	true                  1
-// #define	false                 0
-
 /*-----------------------------------------------------------------------------
             Типы
 -----------------------------------------------------------------------------*/
@@ -102,8 +96,6 @@ typedef struct _tpINPUT_CHANNEL
 tpINPUT_CHANNEL;
 #pragma pop
 
-#if(0)
-
 /* int16 нужен для совместимости с ПО верхнего уровня, т.к. там используется такй тип */
 typedef signed short int int16;
 
@@ -143,6 +135,9 @@ typedef volatile union _TVariant16
   uint8_t byte[2];            /*Доступ к отдельным байтам  (без знака)*/
 }TVariant16;
 //#warning "changed for bits seq: lower two bits - short and break, higher two bits - faults from GTC"
+
+#if(0)
+
 /*!
 *@enum FreqStatus
 *@brief Статусы каналов измерения частот (ГДК и контроль цепей датчиков оборотов)

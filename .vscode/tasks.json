@@ -87,6 +87,7 @@
         "${workspaceFolder}\\UnityTesting\\src\\*.c",
 
         "${workspaceFolder}\\bark\\vikm468332010\\app\\ctrl_engine\\Control\\*.c",
+        "${workspaceFolder}\\bark\\vikm468332010\\app\\mem\\*.c",
         "${workspaceFolder}\\bark\\vikm468332010\\app\\low_level\\*.c",
         "${workspaceFolder}\\bark\\vikm468332010\\drivers\\*.c",
         "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core\\*.c",

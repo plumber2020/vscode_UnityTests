@@ -5,6 +5,8 @@
 #define	false									0
 #endif	/* __bool_true_false_are_defined */
 
+#include <stdint.h>
+
 #ifndef __TYPE_DEFS_H
 #define __TYPE_DEFS_H
 
