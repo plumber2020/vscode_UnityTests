@@ -1,14 +1,12 @@
+/**
+ * @file coolspin_test.hpp
+ * @brief Функция проверки холодной прокрутки
+ * 
+ */
 #ifndef	_COOLSPIN_TEST_HPP_
 #define	_COOLSPIN_TEST_HPP_
 
-#include "app/ctrl_engine/Control/mainDefs.h"
-#include "app/ctrl_engine/Control/variables.h"
-#include "../../low_level/msg_defs.h"
-#include "../../low_level/d_outputs.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "tests.hpp"
 
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -26,7 +24,6 @@
  * 
  */
 
-#include "app/ctrl_engine/Control/coolspin.h"
 
 #define _PROJ_NAME_1     "vikm468332010"
 #define _PTNU_NAME_1     "ПТНУ251"

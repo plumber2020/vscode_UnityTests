@@ -1,6 +1,39 @@
 #ifndef TEST_HELPER_H
 #define TEST_HELPER_H
 
+#ifndef ENGINE_MODEL_CPP_
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/mainDefs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/variables.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/msg_defs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/d_outputs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\common/mcu/ve1t/drivers/port.h"
+
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/coolspin.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/timers.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/dac.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/sys_ticks.h"
+  // #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/f_inputs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/mem/fix.h"
+#else
+  #include "vikm468332010/app/ctrl_engine/Control/mainDefs.h"
+  #include "vikm468332010/app/ctrl_engine/Control/variables.h"
+  #include "vikm468332010/app/low_level/msg_defs.h"
+  #include "vikm468332010/app/low_level/d_outputs.h"
+  #include "common/mcu/ve1t/drivers/port.h"
+
+  #include "vikm468332010/app/ctrl_engine/Control/coolspin.h"
+  #include "vikm468332010/app/ctrl_engine/Control/timers.h"
+  #include "vikm468332010/drivers/dac.h"
+  #include "vikm468332010/drivers/sys_ticks.h"
+  // #include "vikm468332010/app/low_level/f_inputs.h"
+  #include "vikm468332010/app/mem/fix.h"
+#endif
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
 ///////////////////////////////////////////////////////////////////////////////
 
 #define RESET_TESTED()              reset_tested_param()
@@ -15,19 +48,45 @@
 #define PRINT_PARAM(ELEM,SEP)       printf(#ELEM " = %u" SEP, _tested_param[ELEM])
 #define PRINT_RESULT(STR,E,R)       printf(STR ": expect_Running = %u:", E); \
                                     printf(STR ": result_Running = %u:", R)
+#define PRINT_iRESULT(STR,E,R)      printf(STR ": expect_Running = %d:", E); \
+                                    printf(STR ": result_Running = %d:", R)
+#define PRINT_uRESULT(STR,E,R)      printf(STR ": expect_Running = %u:", E); \
+                                    printf(STR ": result_Running = %u:", R)
+#define PRINT_fRESULT(STR,E,R)      printf(STR ": expect_Running = %f:", E); \
+                                    printf(STR ": result_Running = %f:", R)
 
 ///////////////////////////////////////////////////////////////////////////////
+#ifndef ENGINE_MODEL_CPP_
+#define MOCK_DEFINE(REGISTER_NAME)
+#else
+  typedef MDR_CAN_TypeDef           MDR_CAN1_TypeDef;
+  typedef MDR_CAN_TypeDef           MDR_CAN2_TypeDef;
+  typedef MDR_UART_TypeDef          MDR_UART1_TypeDef;
+  typedef MDR_UART_TypeDef          MDR_UART2_TypeDef;
+  typedef MDR_MIL_STD_1553_TypeDef  MDR_MIL_STD_15531_TypeDef;
+  typedef MDR_MIL_STD_1553_TypeDef  MDR_MIL_STD_15532_TypeDef;
+  typedef MDR_TIMER_TypeDef         MDR_TIMER1_TypeDef;
+  typedef MDR_TIMER_TypeDef         MDR_TIMER2_TypeDef;
+  typedef MDR_TIMER_TypeDef         MDR_TIMER3_TypeDef;
+  typedef MDR_TIMER_TypeDef         MDR_TIMER4_TypeDef;
+  typedef MDR_SSP_TypeDef           MDR_SSP1_TypeDef;
+  typedef MDR_SSP_TypeDef           MDR_SSP2_TypeDef;
+  typedef MDR_SSP_TypeDef           MDR_SSP3_TypeDef;
+  typedef MDR_PORT_TypeDef          MDR_PORTA_TypeDef;
+  typedef MDR_PORT_TypeDef          MDR_PORTB_TypeDef;
+  typedef MDR_PORT_TypeDef          MDR_PORTC_TypeDef;
+  typedef MDR_PORT_TypeDef          MDR_PORTD_TypeDef;
+  typedef MDR_PORT_TypeDef          MDR_PORTE_TypeDef; 
+  typedef MDR_PORT_TypeDef          MDR_PORTF_TypeDef; 
+  typedef MDR_ETHERNET_TypeDef      MDR_ETHERNET1_TypeDef;
 
-#include "../bark/common/mcu/ve1t/core/MDR1986VE1T.h"
+  #define MDR_NAME(NAME)    _MERGE3(MDR_,NAME,_BASE)
+  #define mock_NAME(NAME)   _MERGE2(mock_,NAME)
+  #define mock_TYPE(NAME)   _MERGE3(MDR_,NAME,_TypeDef)
 
-#define _MOCK_mREG(NAME)            mREG_NAME(NAME)
-#define _MOCK_DEFINE(NAME)          MOCK_TYPE* MOCK_NAME(NAME)
-#define _MOCK_SUBSTITUTE(NAME)      mREG_TYPE(NAME) mREG_NAME(NAME) = {0}; \
-                                    MOCK_NAME(NAME) = (MOCK_TYPE*)&mREG_NAME(NAME)
+  #define MOCK_DEFINE(REGISTER_NAME)  \
+      mock_TYPE(REGISTER_NAME) mock_NAME(REGISTER_NAME) = {0}; \
+      MDR_NAME(REGISTER_NAME) = &mock_NAME(REGISTER_NAME)
 
-
-///////////////////////////////////////////////////////////////////////////////
-
-
-
+#endif // ENGINE_MODEL_CPP_
 #endif // TEST_HELPER_H

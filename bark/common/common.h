@@ -5,13 +5,11 @@
 /*-----------------------------------------------------------------------------
             Заголовки
 -----------------------------------------------------------------------------*/
-// #include <math.h>
+#include <math.h>
 // #include <string.h>
-// #include "typedefs.h"
 
-#define	bool									_Bool
-#define	true									1
-#define	false									0
+#include "typedefs1.h"
+#include "testing.h"
 
 /*-----------------------------------------------------------------------------
             Типы
@@ -98,8 +96,6 @@ typedef struct _tpINPUT_CHANNEL
 tpINPUT_CHANNEL;
 #pragma pop
 
-#if(0)
-
 /* int16 нужен для совместимости с ПО верхнего уровня, т.к. там используется такй тип */
 typedef signed short int int16;
 
@@ -134,11 +130,14 @@ typedef volatile union _TVariant32
 */
 typedef volatile union _TVariant16
 {
-  int16_t  signWord;            /*Доступ сразу к 2-м байтам (со знаком)*/
-  uint16_t word;              /*Доступ сразу к 2-м байтам (без знака)*/
-  uint8_t byte[2];            /*Доступ к отдельным байтам  (без знака)*/
+  int16_t  signWord;           /*Доступ сразу к 2-м байтам (со знаком)*/
+  uint16_t word;               /*Доступ сразу к 2-м байтам (без знака)*/
+  uint8_t  byte[2];            /*Доступ к отдельным байтам  (без знака)*/
 }TVariant16;
 //#warning "changed for bits seq: lower two bits - short and break, higher two bits - faults from GTC"
+
+#if(0)
+
 /*!
 *@enum FreqStatus
 *@brief Статусы каналов измерения частот (ГДК и контроль цепей датчиков оборотов)
@@ -1931,5 +1930,7 @@ typedef union _TableOfLogicalSignalsFromModel
 /*-----------------------------------------------------------------------------
             Глобальные функции
 -----------------------------------------------------------------------------*/
+
+
 
 #endif    /* End of _COMMON_H_ */

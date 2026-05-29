@@ -9,11 +9,8 @@
 #include "dac_test.h"
 #include "timer_test.h"
 #include "sys_ticks_test.h"
-
-_MOCK_DEFINE(RST_CLK);
-_MOCK_DEFINE(PORTE);
-_MOCK_DEFINE(DAC);
-_MOCK_DEFINE(TIMER2);
+// #include "f_inputs_test.h"
+#include "fix_test.h"
 
 
 void setUp(void) {
@@ -26,9 +23,10 @@ void tearDown(void) {
 
 int main(void) {
     UNITY_BEGIN();
-    coolspin_MAIN();
-    dac_MAIN();
-    timer_MAIN();
-    sys_ticks_MAIN();
+    // coolspin_MAIN();
+    // dac_MAIN();
+    // timer_MAIN();
+    // sys_ticks_MAIN();
+    fix_MAIN();
     return UNITY_END();
 }

@@ -1,9 +1,6 @@
 /**
  * @file coolspin_test.h
- * @author your name (you@domain.com)
- * @brief 
- * @version 0.1
- * @date 2026-05-19
+ * @brief Функция проверки холодной прокрутки
  * 
  */
 #ifndef	_COOLSPIN_TEST_H_

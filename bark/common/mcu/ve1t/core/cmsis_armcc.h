@@ -54,9 +54,9 @@
 #endif
 
 /* CMSIS compiler specific defines */
-// #ifndef   __ASM
-//   #define __ASM                                  __asm
-// #endif
+#ifndef   __ASM
+  #define __ASM                                  __asm
+#endif
 #ifndef   __INLINE
   #define __INLINE                               __inline
 #endif

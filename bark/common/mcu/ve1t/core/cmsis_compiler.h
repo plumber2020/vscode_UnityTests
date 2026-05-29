@@ -1,5 +1,3 @@
-#ifndef ENGINE_MODEL_CPP_ // при работе в рамках C++ модели двигателя необходимо убрать этот файл
-
 /**************************************************************************//**
  * @file     cmsis_compiler.h
  * @brief    CMSIS compiler generic header file
@@ -282,5 +280,3 @@
 
 
 #endif /* __CMSIS_COMPILER_H */
-
-#endif // ENGINE_MODEL_CPP_

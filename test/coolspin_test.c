@@ -1,7 +1,8 @@
 /**
-*/
-
-#include "tests.hpp"
+ * @file coolspin_test.c
+ * @brief Файл тестов цикграммы холодной прокрутки
+ * 
+ */
 #include "coolspin_test.h"
 #include "coolspin_test.hpp"
 

@@ -1,16 +1,9 @@
 /**
  * @file dac_test.h
- * @author your name (you@domain.com)
- * @brief 
- * @version 0.1
- * @date 2026-05-25
- * 
- * @copyright Copyright (c) 2026
- * 
+ * @brief Функции тестирования ЦАП микроконтроллера
  */
 #ifndef	_DAC_TEST_H_
 #define	_DAC_TEST_H_
-
 
 #include "tests.h"
 

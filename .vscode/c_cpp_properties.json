@@ -3,7 +3,7 @@
         "myIncludePath": [
             "${workspaceFolder}",
             "${workspaceFolder}\\include",
-            "${workspaceFolder}\\bark\\board",
+            "${workspaceFolder}\\bark",
             // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core",
             // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\drivers",
             "${workspaceFolder}\\src",
@@ -13,7 +13,8 @@
 
         ],
         "myDefines": [
-            "TESTING_UNITY", "__CC_ARM"
+            "TESTING_UNITY", 
+            "ENGINE_MODEL_CPP_"
         ]
     },
     

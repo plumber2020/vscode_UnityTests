@@ -1,6 +1,7 @@
 /**
-*/
-#include "tests.hpp"
+ * @file sys_ticks_test.c
+ * @brief Функции тестирования модуля sys_ticks
+ */
 #include "sys_ticks_test.h"
 #include "sys_ticks_test.hpp"
 

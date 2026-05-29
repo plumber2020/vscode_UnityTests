@@ -1,6 +1,7 @@
 /**
-*/
-#include "tests.hpp"
+ * @file dac_test.c
+ * @brief Функции тестирования ЦАП
+ */
 #include "dac_test.h"
 #include "dac_test.hpp"
 
@@ -36,9 +37,9 @@ void dac_MAIN(void)
 void DAC_test_1_001(void)
 {
   uint32 result[2], expected_result[2];
-  _MOCK_SUBSTITUTE(RST_CLK);
-  _MOCK_SUBSTITUTE(PORTE);
-  _MOCK_SUBSTITUTE(DAC);
+  MOCK_DEFINE(RST_CLK);
+  MOCK_DEFINE(PORTE);
+  MOCK_DEFINE(DAC);
 
   //ARRANGE
   RESET_TESTED();
@@ -49,13 +50,12 @@ void DAC_test_1_001(void)
 
   //ACT
   dac_init(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
-  result[0] = _MOCK_mREG(DAC).DAC1_DATA; 
+  result[0] = MDR_DAC->DAC1_DATA; 
   expected_result[0] = _TESTED(DAC_CODE);
-  result[1] = _MOCK_mREG(RST_CLK).PER_CLOCK; 
+  result[1] = MDR_RST_CLK->PER_CLOCK; 
   expected_result[1] = _TESTED(RST_PER_CLOCK);
 
   //ASSERT
-
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(DAC_CHANNEL, ",");
@@ -78,9 +78,9 @@ void DAC_test_1_001(void)
 void DAC_test_1_002(void)
 {
   uint32 result[2], expected_result[2];
-  _MOCK_SUBSTITUTE(RST_CLK);
-  _MOCK_SUBSTITUTE(PORTE);
-  _MOCK_SUBSTITUTE(DAC);
+  MOCK_DEFINE(RST_CLK);
+  MOCK_DEFINE(PORTE);
+  MOCK_DEFINE(DAC);
 
   //ARRANGE
   RESET_TESTED();
@@ -91,9 +91,9 @@ void DAC_test_1_002(void)
 
   //ACT
   dac_init(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
-  result[0] = _MOCK_mREG(DAC).DAC2_DATA; 
+  result[0] = MDR_DAC->DAC2_DATA; 
   expected_result[0] = _TESTED(DAC_CODE);
-  result[1] = _MOCK_mREG(RST_CLK).PER_CLOCK; 
+  result[1] = MDR_RST_CLK->PER_CLOCK; 
   expected_result[1] = _TESTED(RST_PER_CLOCK);
 
   //ASSERT
@@ -119,7 +119,7 @@ void DAC_test_1_002(void)
 void DAC_test_2_001(void)
 {
   uint32 result[2], expected_result[2];
-  _MOCK_SUBSTITUTE(DAC);
+  MOCK_DEFINE(DAC);
 
   //ARRANGE
   RESET_TESTED();
@@ -129,7 +129,7 @@ void DAC_test_2_001(void)
 
   //ACT
   dac_write_code(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
-  result[0] = _MOCK_mREG(DAC).DAC1_DATA; 
+  result[0] = MDR_DAC->DAC1_DATA; 
   expected_result[0] = _TESTED(DAC_CODE);
 
   //ASSERT
@@ -153,7 +153,7 @@ void DAC_test_2_001(void)
 void DAC_test_2_002(void)
 {
   uint32 result[2], expected_result[2];
-  _MOCK_SUBSTITUTE(DAC);
+  MOCK_DEFINE(DAC);
 
   //ARRANGE
   RESET_TESTED();
@@ -163,7 +163,7 @@ void DAC_test_2_002(void)
 
   //ACT
   dac_write_code(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
-  result[0] = _MOCK_mREG(DAC).DAC2_DATA; 
+  result[0] = MDR_DAC->DAC2_DATA; 
   expected_result[0] = _TESTED(DAC_CODE);
 
   //ASSERT
