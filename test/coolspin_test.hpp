@@ -59,8 +59,9 @@ static void CoolSpin_test_3_003(void);  // Проверка EngState: _COOL_INIT
  *  ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  */
 static void CoolSpin_test_4_001(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_4_002(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
-static void CoolSpin_test_4_003(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
+static void CoolSpin_test_4_002(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
+static void CoolSpin_test_4_003(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
+static void CoolSpin_test_4_004(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
 
 
 ///////////////////////////////////////////////////////////////////////////////

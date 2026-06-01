@@ -22,19 +22,26 @@ void timer_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief 
- * @details Функция проверки инициализации ХП   
- * @param   EngState      = _COOL_INIT_   - Состояние двигателя и БАРК
- * @return  result        = _COOL_EXECUTE_
+ * @brief timer_test_1_001
+ * @details Функция уменьшения активных таймеров
+ *          
+ * @param   TIMER_INDX    = TI_START  - Индекс выбранного таймера (enum TimerEnum)TI_START = 0
+ * @param   TIMER_INIT    = 1         - Состояние инициализации (старта) таймера
+ *                                      (0 - таймер не активен, 1 - таймер активен)  
+ * @return  result        = Результат уменьшения активного таймера должен быть 
+ *                          на 1 меньше чем перед применением инкрементирования
+ * @return  result        = Результат уменьшения НЕактивного таймеров должен быть 
+ *                          остаться 0
  */
 void timer_test_1_001(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
+  uint16 timer_init = 1;
 
   //ARRANGE
   RESET_TESTED();
     _TESTED(TIMER_INDX)  = TI_START;
-    _TESTED(TIMER_INIT)  = 1;
+    _TESTED(TIMER_INIT)  = timer_init;
   SETUP_TESTED();
 
   //ACT
@@ -43,15 +50,16 @@ void timer_test_1_001(void)
   //Инкрементирование активных таймеров
   IncrementTimers();
   result[0]          = timer[(_TESTED(TIMER_INDX))]; 
-  expected_result[0] = _TESTED(TIMER_INIT)-1;
   
   //Инкрементирование НЕактивных таймеров (таймер уменьшился до нуля)
   IncrementTimers();
   result[1]          = timer[(_TESTED(TIMER_INIT))]; 
-  expected_result[1] = 0;
 
   //ASSERT
-
+  expected_result[0] = timer_init - 1;
+  expected_result[1] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+  
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(TIMER_INDX, ",");

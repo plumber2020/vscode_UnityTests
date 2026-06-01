@@ -12,7 +12,7 @@
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/timers.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/dac.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/sys_ticks.h"
-  // #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/f_inputs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/f_inputs.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/mem/fix.h"
 #else
   #include "vikm468332010/app/ctrl_engine/Control/mainDefs.h"
@@ -25,7 +25,7 @@
   #include "vikm468332010/app/ctrl_engine/Control/timers.h"
   #include "vikm468332010/drivers/dac.h"
   #include "vikm468332010/drivers/sys_ticks.h"
-  // #include "vikm468332010/app/low_level/f_inputs.h"
+  #include "vikm468332010/app/low_level/f_inputs.h"
   #include "vikm468332010/app/mem/fix.h"
 #endif
 
@@ -33,6 +33,18 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef ENGINE_MODEL_CPP_
+    #define ONLY_TEST_ASSERT
+#endif
+
+#ifdef ONLY_TEST_ASSERT
+#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)                               \
+    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[0], result[0]);       \
+    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[1], result[1]);       \
+    return;
+#else
+#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE) 
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -87,6 +99,8 @@
   #define MOCK_DEFINE(REGISTER_NAME)  \
       mock_TYPE(REGISTER_NAME) mock_NAME(REGISTER_NAME) = {0}; \
       MDR_NAME(REGISTER_NAME) = &mock_NAME(REGISTER_NAME)
+
+      
 
 #endif // ENGINE_MODEL_CPP_
 #endif // TEST_HELPER_H

@@ -4,8 +4,6 @@
             "${workspaceFolder}",
             "${workspaceFolder}\\include",
             "${workspaceFolder}\\bark",
-            // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\core",
-            // "${workspaceFolder}\\bark\\common\\mcu\\ve1t\\drivers",
             "${workspaceFolder}\\src",
             "${workspaceFolder}\\test",
             "${workspaceFolder}\\UnityTesting\\src",
