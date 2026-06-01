@@ -21,6 +21,7 @@ void coolspin_MAIN(void)
   RUN_TEST(CoolSpin_test_4_001);
   RUN_TEST(CoolSpin_test_4_002);
   RUN_TEST(CoolSpin_test_4_003);
+  RUN_TEST(CoolSpin_test_4_004);
 #else
   CoolSpin_test_1_001();
   CoolSpin_test_1_002();
@@ -33,6 +34,7 @@ void coolspin_MAIN(void)
   CoolSpin_test_4_001();
   CoolSpin_test_4_002();
   CoolSpin_test_4_003();
+  CoolSpin_test_4_004();
 #endif
 }
 
@@ -50,7 +52,7 @@ void coolspin_MAIN(void)
  */
 void CoolSpin_test_1_001(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -59,9 +61,11 @@ void CoolSpin_test_1_001(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperInit(); 
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+  
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
@@ -83,7 +87,7 @@ void CoolSpin_test_1_001(void)
  */
 void CoolSpin_test_1_002(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //------------------------------------------------------------
   // Проверка _COOL_EXECUTE_ ==> _COOL_EXECUTE_
@@ -102,9 +106,11 @@ void CoolSpin_test_1_002(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperRepeatUntil(_time_(15)-1);
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
@@ -130,7 +136,7 @@ void CoolSpin_test_1_002(void)
  */
 void CoolSpin_test_1_003(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //------------------------------------------------------------
   // Проверка _COOL_EXECUTE_ ==> _COOL_EXECUTE_
@@ -152,7 +158,6 @@ void CoolSpin_test_1_003(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperExecute(); //условия не выполены, остаемся в _COOL_EXECUTE_
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
 
   //------------------------------------------------------------
   
@@ -165,9 +170,12 @@ void CoolSpin_test_1_003(void)
 
   //ACT
   result[1] = CoolSpin_CntWrapperExecute(); //условия не выполены, остаемся в _COOL_EXECUTE_
-  expected_result[1] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
+  expected_result[1] = _ST_COOLSPIN_ | _COOL_EXECUTE_;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
@@ -178,8 +186,6 @@ void CoolSpin_test_1_003(void)
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
     PRINT_RESULT("EngState", expected_result[1], result[1]);
   #endif
-
-
 }
 
 
@@ -201,7 +207,7 @@ void CoolSpin_test_1_003(void)
  */
 void CoolSpin_test_2_001(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -220,12 +226,13 @@ void CoolSpin_test_2_001(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperExecute(); //условия выполены, делаем переход в _ST_BREAK_
-  expected_result[0] = _ST_BREAK_;
-
   result[1] = GET_TESTED(COOLSPIN_MSG_O_09);
-  expected_result[1] = 1;
 
   //ASSERT
+  expected_result[0] = _ST_BREAK_;
+  expected_result[1] = 1;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");              
@@ -254,7 +261,7 @@ void CoolSpin_test_2_001(void)
  */
 void CoolSpin_test_2_002(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //------------------------------------------------------------
   // Проверка _COOL_EXECUTE_ ==> _ST_STANDBY_
@@ -274,9 +281,11 @@ void CoolSpin_test_2_002(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperExecute(); //делаем переход в _ST_STANDBY_
-  expected_result[0] = _ST_STANDBY_;
 
   //ASSERT
+  expected_result[0] = _ST_STANDBY_;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ":");              
@@ -311,7 +320,7 @@ void CoolSpin_test_2_002(void)
  */
 void CoolSpin_test_3_001(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -323,11 +332,13 @@ void CoolSpin_test_3_001(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperInit(); 
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
   result[1] = GET_TESTED(COOLSPIN_IM_OSGt_);
-  expected_result[1] = 1;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
+  expected_result[1] = 1;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_AND_TEST_COOLSPIN_3();
   #endif
@@ -343,7 +354,7 @@ void CoolSpin_test_3_001(void)
  */
 void CoolSpin_test_3_002(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
   
   //ARRANGE
   RESET_TESTED();
@@ -355,11 +366,13 @@ void CoolSpin_test_3_002(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperInit(); 
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
   result[1] = GET_TESTED(COOLSPIN_IM_OSGt_);
-  expected_result[1] = 0;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
+  expected_result[1] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_AND_TEST_COOLSPIN_3();
   #endif
@@ -387,11 +400,13 @@ void CoolSpin_test_3_003(void)
 
   //ACT
   result[0] = CoolSpin_CntWrapperInit(); 
-  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
   result[1] = GET_TESTED(COOLSPIN_IM_OSGt_);
-  expected_result[1] = 0;
 
   //ASSERT
+  expected_result[0] = _ST_COOLSPIN_ | _COOL_EXECUTE_; //Cигнал «ХП идет»
+  expected_result[1] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_AND_TEST_COOLSPIN_3();
   #endif
@@ -407,13 +422,13 @@ void CoolSpin_test_3_003(void)
  * @brief   CoolSpin_test_4_001
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
- * @param   OUT.ESK.value     = 0               - Управление ЭСК основной канал
+ * @param   OUT.ESK.value     = 1               - Управление ЭСК основной канал
  * @param   K_04              = 0               - 10 Отказ прокрутки в ОС
  * @return  _STG_ON_          = 0               - Включение СТГ
  */
 void CoolSpin_test_4_001(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -425,17 +440,34 @@ void CoolSpin_test_4_001(void)
   //ACT
   CoolSpin_CntWrapperInit(); 
   result[0] = GET_TESTED(COOLSPIN_STG_ON_);
-  expected_result[0] = 0;
 
   //ASSERT
+  expected_result[0] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
-    PRINT_PARAM(COOLSPIN_EngState,   ",");              
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
     PRINT_RESULT("_STG_ON_", expected_result[0], result[0]);
   #endif
+
+}
+
+
+/**
+ * @brief   CoolSpin_test_4_002
+ * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
+ * 
+ * @param   OUT.ESK.value     = 0               - Управление ЭСК основной канал
+ * @param   K_04              = 1               - 10 Отказ прокрутки в ОС
+ * @return  _STG_ON_          = 0               - Включение СТГ
+ */
+void CoolSpin_test_4_002(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
   //ARRANGE
   RESET_TESTED();
     _TESTED(COOLSPIN_OUT_ESK_value) = 0;
@@ -445,35 +477,33 @@ void CoolSpin_test_4_001(void)
 
   //ACT
   CoolSpin_CntWrapperInit(); 
-  result[1] = GET_TESTED(COOLSPIN_STG_ON_);
-  expected_result[1] = 0;
-
-  //------------------------------------------------------------
+  result[0] = GET_TESTED(COOLSPIN_STG_ON_);
   
   //ASSERT
+  expected_result[0] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
     PRINT_RESULT("_STG_ON_", expected_result[0], result[0]);
-    TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_RESULT("_STG_ON_", expected_result[1], result[1]);
   #endif
 
 }
 
 /**
- * @brief   CoolSpin_test_4_002
+ * @brief   CoolSpin_test_4_003
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_INIT_     - Состояние двигателя и БАРК
  * @param   cntTime           = 0               - Счетчик времени холодной прокрутки
  * @return  _STG_ON_          = 1               - Включение СТГ
  */
-void CoolSpin_test_4_002(void)
+void CoolSpin_test_4_003(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -484,16 +514,16 @@ void CoolSpin_test_4_002(void)
 
   //ACT
   CoolSpin_CntWrapperInit(); 
-
   result[0] = GET_TESTED(COOLSPIN_STG_ON_);
-  expected_result[0] = 1;
-
   result[1] = GET_TESTED(COOLSPIN_EngineMode);
-  expected_result[1] = _EM_COOLSPIN;
 
   //------------------------------------------------------------
   
   //ASSERT
+  expected_result[0] = 1;
+  expected_result[1] = _EM_COOLSPIN;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
@@ -506,7 +536,7 @@ void CoolSpin_test_4_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_004_3
+ * @brief   CoolSpin_test_004_4
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_EXECUTE_  - Состояние двигателя и БАРК
@@ -514,9 +544,9 @@ void CoolSpin_test_4_002(void)
  * @return  _STG_ON_          = 0               - Выключение СТГ
  * @return  EngineMode        = _EM_NOMODE      - Останов Дв
  */
-void CoolSpin_test_4_003(void)
+void CoolSpin_test_4_004(void)
 {
-  uint16 result[2], expected_result[2];
+  uint16 result[2] = {0}, expected_result[2] = {0};
 
   //------------------------------------------------------------
   // Проверка _STG_ON_ ==> 0
@@ -538,16 +568,16 @@ void CoolSpin_test_4_003(void)
 
   //ACT
   CoolSpin_CntWrapperExecute(); 
-
   result[0] = GET_TESTED(COOLSPIN_STG_ON_);
-  expected_result[0] = 0;
-
   result[1] = GET_TESTED(COOLSPIN_EngineMode);
-  expected_result[1] = _EM_NOMODE;
 
   //------------------------------------------------------------
   
   //ASSERT
+  expected_result[0] = 0;
+  expected_result[1] = _EM_NOMODE;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
@@ -556,6 +586,5 @@ void CoolSpin_test_4_003(void)
     TEST_ASSERT_EQUAL_UINT16(   expected_result[1], result[1]);
     PRINT_RESULT("EngineMode",  expected_result[1], result[1]);
   #endif
-
 
 }

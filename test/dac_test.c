@@ -36,7 +36,7 @@ void dac_MAIN(void)
  */
 void DAC_test_1_001(void)
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(RST_CLK);
   MOCK_DEFINE(PORTE);
   MOCK_DEFINE(DAC);
@@ -51,11 +51,13 @@ void DAC_test_1_001(void)
   //ACT
   dac_init(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
   result[0] = MDR_DAC->DAC1_DATA; 
-  expected_result[0] = _TESTED(DAC_CODE);
   result[1] = MDR_RST_CLK->PER_CLOCK; 
-  expected_result[1] = _TESTED(RST_PER_CLOCK);
 
   //ASSERT
+  expected_result[0] = _TESTED(DAC_CODE);
+  expected_result[1] = _TESTED(RST_PER_CLOCK);
+  PRINT_ONLY_TEST_ASSERT(UINT32);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(DAC_CHANNEL, ",");
@@ -77,7 +79,7 @@ void DAC_test_1_001(void)
  */
 void DAC_test_1_002(void)
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(RST_CLK);
   MOCK_DEFINE(PORTE);
   MOCK_DEFINE(DAC);
@@ -92,11 +94,12 @@ void DAC_test_1_002(void)
   //ACT
   dac_init(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
   result[0] = MDR_DAC->DAC2_DATA; 
-  expected_result[0] = _TESTED(DAC_CODE);
   result[1] = MDR_RST_CLK->PER_CLOCK; 
-  expected_result[1] = _TESTED(RST_PER_CLOCK);
 
   //ASSERT
+  expected_result[0] = _TESTED(DAC_CODE);
+  expected_result[1] = _TESTED(RST_PER_CLOCK);
+  PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
     PRINT_TITLE(1);
@@ -118,7 +121,7 @@ void DAC_test_1_002(void)
  */
 void DAC_test_2_001(void)
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(DAC);
 
   //ARRANGE
@@ -130,9 +133,10 @@ void DAC_test_2_001(void)
   //ACT
   dac_write_code(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
   result[0] = MDR_DAC->DAC1_DATA; 
-  expected_result[0] = _TESTED(DAC_CODE);
 
   //ASSERT
+  expected_result[0] = 100;
+  PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
     PRINT_TITLE(2);
@@ -152,7 +156,7 @@ void DAC_test_2_001(void)
  */
 void DAC_test_2_002(void)
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(DAC);
 
   //ARRANGE
@@ -164,9 +168,10 @@ void DAC_test_2_002(void)
   //ACT
   dac_write_code(_TESTED(DAC_CHANNEL), _TESTED(DAC_CODE));
   result[0] = MDR_DAC->DAC2_DATA; 
-  expected_result[0] = _TESTED(DAC_CODE);
 
   //ASSERT
+  expected_result[0] = 100;
+  PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
     PRINT_TITLE(2);

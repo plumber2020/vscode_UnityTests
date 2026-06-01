@@ -49,7 +49,6 @@ void f_inputs_test_1_001(void)
   //ACT
   calc_Ntk();
   result[0] = data_states_table.Ntk_1; 
-  expected_result[0] = 2000;      // не изменилось
 
   //ARRANGE
   RESET_TESTED();
@@ -61,10 +60,12 @@ void f_inputs_test_1_001(void)
   //ACT
   calc_Ntk();
   result[1] = data_states_table.Ntk_1; 
-  expected_result[1] = 163.83;    // rpms = 163.83
 
   //ASSERT
+  expected_result[0] = 2000;      // не изменилось
+  expected_result[1] = 163.83;    // rpms = 163.83
   PRINT_ONLY_TEST_ASSERT(FLOAT);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(m2PSS_ValParams_Ntk_ch_is_use, ":");
@@ -97,7 +98,6 @@ void f_inputs_test_1_002(void)
   //ACT
   calc_Ntk();
   result[0] = data_states_table.Ntk_1; 
-  expected_result[0] = 100; // rpms < 163.83 ==> rpms
 
   //ARRANGE
   RESET_TESTED();
@@ -109,10 +109,12 @@ void f_inputs_test_1_002(void)
   //ACT
   calc_Ntk();
   result[1] = data_states_table.Ntk_1; 
-  expected_result[1] = 0; //rpms > 163.83 ==> 0
 
   //ASSERT
+  expected_result[0] = 100; // rpms < 163.83 ==> rpms
+  expected_result[1] = 0;   //rpms > 163.83 ==> 0
   PRINT_ONLY_TEST_ASSERT(FLOAT);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(m2PSS_ValParams_Ntk_ch_is_use, ":");
@@ -144,7 +146,6 @@ void f_inputs_test_2_001(void)
   //ACT
   calc_Nvv_Ftm();
   result[0] = data_states_table.Ftm_in_1; 
-  expected_result[0] = 2000;      // не изменилось
 
   //ARRANGE
   RESET_TESTED();
@@ -157,10 +158,12 @@ void f_inputs_test_2_001(void)
   //ACT
   calc_Nvv_Ftm();
   result[1] = data_states_table.Ftm_in_1; 
-  expected_result[1] = 163.83;    // rpms = 163.83
 
   //ASSERT
+  expected_result[0] = 2000;      // не изменилось
+  expected_result[1] = 163.83;    // rpms = 163.83
   PRINT_ONLY_TEST_ASSERT(FLOAT);
+
   #if !defined(coverageTest)
     PRINT_TITLE(2);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");
@@ -192,12 +195,13 @@ void f_inputs_test_2_002(void)
   //ACT
   calc_Nvv_Ftm();
   result[0] = data_states_table.Ftm_in_1; 
-  expected_result[0] = 100; // rpms < 163.83 ==> rpms
   result[1] = data_states_table.Ftm_1; 
-  expected_result[1] = 1.0f;
 
   //ASSERT
+  expected_result[0] = 100;   // rpms < 163.83 ==> rpms
+  expected_result[1] = 1.0f;
   PRINT_ONLY_TEST_ASSERT(FLOAT);
+
   #if !defined(coverageTest)
     PRINT_TITLE(2);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");
@@ -229,12 +233,13 @@ void f_inputs_test_2_003(void)
   //ACT
   calc_Nvv_Ftm();
   result[1] = data_states_table.Ftm_in_1; 
-  expected_result[1] = 0; //rpms > 163.83 ==> 0
   result[1] = data_states_table.Ftm_1; 
-  expected_result[1] = 2.0f;
 
   //ASSERT
+  expected_result[1] = 0;     //rpms > 163.83 ==> 0
+  expected_result[1] = 2.0f;
   PRINT_ONLY_TEST_ASSERT(FLOAT);
+
   #if !defined(coverageTest)
     PRINT_TITLE(2);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");

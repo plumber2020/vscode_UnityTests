@@ -34,7 +34,7 @@ void sys_ticks_MAIN(void)
  */
 void sys_ticks_test_1_001(void) 
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -43,9 +43,11 @@ void sys_ticks_test_1_001(void)
 
   //ACT
   result[0] = get_ms_value();
-  expected_result[0] = _TESTED(MS_CNT);
 
   //ASSERT
+  expected_result[0] = _TESTED(MS_CNT);
+  PRINT_ONLY_TEST_ASSERT(UINT32);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(MS_CNT, ",");
@@ -75,7 +77,7 @@ void sys_ticks_test_2_001(void)
  */
 void sys_ticks_test_3_001(void) 
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -85,9 +87,11 @@ void sys_ticks_test_3_001(void)
   //ACT
 	tmr_sys_ticks_post_irq_handler();
   result[0] = get_ms_value();
-  expected_result[0] = _TESTED(MS_CNT) + 1;
 
   //ASSERT
+  expected_result[0] = _TESTED(MS_CNT) + 1;
+  PRINT_ONLY_TEST_ASSERT(UINT32);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(MS_CNT, ",");
@@ -107,7 +111,7 @@ void sys_ticks_test_3_001(void)
  */
 void sys_ticks_test_4_001(void) 
 {
-  uint32 result[2], expected_result[2];
+  uint32 result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
   RESET_TESTED();
@@ -118,9 +122,11 @@ void sys_ticks_test_4_001(void)
   //ACT
   wait_FAKE(_TESTED(DELAY)); 
   result[0] = get_ms_value();
-  expected_result[0] = _TESTED(MS_CNT) + _TESTED(DELAY);
 
   //ASSERT
+  expected_result[0] = _TESTED(MS_CNT) + _TESTED(DELAY);
+  PRINT_ONLY_TEST_ASSERT(UINT32);
+
   #if !defined(coverageTest)
     PRINT_TITLE(1);
     PRINT_PARAM(MS_CNT, ","); 
