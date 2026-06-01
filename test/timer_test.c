@@ -22,10 +22,16 @@ void timer_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief 
- * @details Функция проверки инициализации ХП   
- * @param   EngState      = _COOL_INIT_   - Состояние двигателя и БАРК
- * @return  result        = _COOL_EXECUTE_
+ * @brief timer_test_1_001
+ * @details Функция уменьшения активных таймеров
+ *          
+ * @param   TIMER_INDX    = TI_START  - Индекс выбранного таймера (enum TimerEnum)TI_START = 0
+ * @param   TIMER_INIT    = 1         - Состояние инициализации (старта) таймера
+ *                                      (0 - таймер не активен, 1 - таймер активен)  
+ * @return  result        = Результат уменьшения активного таймера должен быть 
+ *                          на 1 меньше чем перед применением инкрементирования
+ * @return  result        = Результат уменьшения НЕактивного таймеров должен быть 
+ *                          остаться 0
  */
 void timer_test_1_001(void)
 {

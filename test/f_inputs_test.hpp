@@ -59,10 +59,10 @@ static void f_inputs_test_2_003(void);  // ...
 
 enum TESTED_PARAM {
   //STATE ----------------------
-    m2PSS_ValParams_Ntk_ch_is_use = 0 // Канал измерения оборотов турбокомпрессора
-  , m2PSS_ValParams_Ntk_ch_channel    // Канал: номер канала, к которому подключен датчик оборотов турбокомпрессора  (от 1 до 4)
-  , m2PSS_ValParams_Ntk_Ftm_ch_is_use = 0 // Канал измерения оборотов турбокомпрессора
-  , m2PSS_ValParams_Ntk_Ftm_ch_channel    // Канал: номер канала, к которому подключен датчик оборотов турбокомпрессора  (от 1 до 4)
+    m2PSS_ValParams_Ntk_ch_is_use = 0     // Канал измерения оборотов турбокомпрессора: использование канала : -1 - выключает канал, 1 - включает канал
+  , m2PSS_ValParams_Ntk_ch_channel        // Канал измерения оборотов турбокомпрессора: номер канала, к которому подключен датчик оборотов турбокомпрессора (от 1 до 4)
+  , m2PSS_ValParams_Ntk_Ftm_ch_is_use     // Канал измерения оборотов свободной турбины и Фикм: использование канала : -1 - выключает канал, 1 - включает канал
+  , m2PSS_ValParams_Ntk_Ftm_ch_channel    // Канал измерения оборотов свободной турбины и Фикм: номер канала, к которому подключен датчик оборотов (от 1 до 4)
   //INPUT ----------------------
   //OUTPUT ---------------------
   //TOTAL ----------------------
@@ -78,8 +78,11 @@ static void update_tested_output_param();
 
 ///////////////////////////////////////////////////////////////////////////////
 
-volatile TableOfDataAndStates data_states_table; //defined in main.c
-Main_PSS_Calibrate_Struct_type m2PSS;
+#ifdef ENGINE_MODEL_CPP_
+	volatile TableOfDataAndStates data_states_table; //defined in main.c
+	Main_PSS_Calibrate_Struct_type m2PSS;
+#endif
+
 
 void reset_tested_param() {
   memset(_tested_param, 0, sizeof(_tested_param_t)); 

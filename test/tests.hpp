@@ -33,7 +33,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#ifdef TESTING_UNITY
+#ifdef ENGINE_MODEL_CPP_
     #define ONLY_TEST_ASSERT
 #endif
 

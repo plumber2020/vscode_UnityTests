@@ -32,13 +32,13 @@ struct NotPacked {
              uint32_t val_uint32[2];  // 8 байта: 0xXXXX + 11
     char d;                           // 1 байт:  0xXXXX + 19
              float    val_float[2];   // 8 байта: 0xXXXX + 20
-} NotPacked_t;                           // ИТОГО: 36 байта --> 28 байт с __packed 
+} NotPacked_t;                        // ИТОГО: 36 байта --> 28 байт с __packed 
 
-  NotPacked_t testStruct = { 
+  NotPacked_t testStruct_NoPack = { 
     'I', 42, -42,
-    'U', 42,  UINT16_MAX,
-    'U', 42,  UINT32_MAX,
-    'F', 42.42f,  __FLT_MAX__
+    'U', 1000,  UINT16_MAX,
+    'U', 1000,  UINT32_MAX,
+    'F', 42.42f,  -42.42f
   };
 
 typedef
@@ -53,10 +53,10 @@ struct Packed {
     __packed float    val_float[2];   // 8 байта: 0xXXXX + 20
 } Packed_t;                           // ИТОГО: 36 байта --> 28 байт с __packed 
 
-  Packed_t testStructPacked = { 
+  Packed_t testStruct_Packed = { 
     'I', 42, -42,
-    'U', 42,  UINT16_MAX,
-    'U', 42,  UINT32_MAX,
+    'U', 1000,  UINT16_MAX,
+    'U', 1000,  UINT32_MAX,
     'F', 42.42f,  -42.42f
   };
 
@@ -66,10 +66,12 @@ struct Packed {
 //TEST_FUNCTION
 
 /**
- * @brief 
+ * @brief fix_test_1_001
  * @details ПТНУ087 Чтение 8-битного беззнакового параметра
- * @param   
- * @return  
+ * @param   testStruct_NoPack.val_int16 = (uint8)42 - в непакованной структуре
+ * @param   testStruct_Packed.val_int16 = (uint8)42 - в пакованной структуре
+ * @return  result = 42 - значение, полученное из непакованной структуры
+ * @return  result = 42 - значение, полученное из пакованной структуры
  */
 void fix_test_1_001(void)
 {
@@ -78,21 +80,22 @@ void fix_test_1_001(void)
   //ARRANGE
 
   //ACT
-  result[0] = getByPtr(&testStructPacked.val_int16[0]);
-  result[1] = getByPtr(&testStructPacked.val_int16[1]);
+  result[0] = getByPtr(&testStruct_NoPack.val_int16[0]);
+  result[1] = getByPtr(&testStruct_Packed.val_int16[0]);
 
+  // !!! иногда размер структур совпадает !!! т.е. по умолчанию делается __packed
   // printf("sizeof = %lu\n", sizeof(NotPacked_t));
   // printf("sizeof = %lu\n", sizeof(Packed_t));
 
   //ASSERT
-  expected_result[0] = testStructPacked.val_int16[0];
-  expected_result[1] = testStructPacked.val_int16[1];
+  expected_result[0] = testStruct_NoPack.val_int16[0];
+  expected_result[1] = testStruct_Packed.val_int16[0];
 
   PRINT_ONLY_TEST_ASSERT(INT16);
   #if !defined(coverageTest)
     PRINT_TITLE(1);
-    printf("FIX_VALUE_POSITIVE" " = %d" ",", testStructPacked.val_int16[0]);
-    printf("FIX_VALUE_NEGATIVE" " = %d" ":", testStructPacked.val_int16[1]);
+    printf("FIX_VALUE_NoPack" " = %d" ",", testStruct_NoPack.val_int16[0]);
+    printf("FIX_VALUE_Packed" " = %d" ":", testStruct_Packed.val_int16[1]);
     TEST_ASSERT_EQUAL_INT16(expected_result[0], result[0]);
     PRINT_iRESULT("int16 VALUE", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_INT16(expected_result[1], result[1]);
@@ -102,10 +105,12 @@ void fix_test_1_001(void)
 }
 
 /**
- * @brief 
+ * @brief fix_test_2_001
  * @details ПТНУ088 Чтение 16-битного беззнакового параметра
- * @param   
- * @return  
+ * @param   testStruct_NoPack.val_uint16 = 1000 - в непакованной структуре
+ * @param   testStruct_Packed.val_uint16 = 1000 - в пакованной структуре
+ * @return  result = 1000 - значение, полученное из непакованной структуры
+ * @return  result = 1000 - значение, полученное из пакованной структуры
  */
 void fix_test_2_001(void)
 {
@@ -114,22 +119,22 @@ void fix_test_2_001(void)
   //ARRANGE
 
   //ACT
-  result[0] = getByPtr_16U(&testStructPacked.val_uint16[0]);
-  result[1] = getByPtr_16U(&testStructPacked.val_uint16[1]);
+  result[0] = getByPtr_16U(&testStruct_NoPack.val_uint16[0]);
+  result[1] = getByPtr_16U(&testStruct_Packed.val_uint16[1]);
 
   //ASSERT
-  expected_result[0] =  testStructPacked.val_uint16[0];
-  expected_result[1] =  testStructPacked.val_uint16[1];
+  expected_result[0] =  testStruct_Packed.val_uint16[0];
+  expected_result[1] =  testStruct_Packed.val_uint16[1];
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
     PRINT_TITLE(1);
-    printf("FIX_VALUE" " = %u" ",", testStructPacked.val_uint16[0]);
-    printf("FIX_VALUE_MAXIMUM" " = %u" ":", testStructPacked.val_uint16[1]);
+    printf("FIX_VALUE_NoPack" " = %u" ",", testStruct_Packed.val_uint16[0]);
+    printf("FIX_VALUE_Packed" " = %u" ":", testStruct_Packed.val_uint16[1]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_uRESULT("int16 VALUE", expected_result[0], result[0]);
+    PRINT_uRESULT("uint16 VALUE", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-    PRINT_uRESULT("int16 VALUE", expected_result[1], result[1]);
+    PRINT_uRESULT("uint16 VALUE", expected_result[1], result[1]);
   #endif
 
 }
@@ -137,8 +142,10 @@ void fix_test_2_001(void)
 /**
  * @brief fix_test_3_001
  * @details ПТНУ089 Чтение 32-битного беззнакового параметра
- * @param   
- * @return  
+ * @param   testStruct_NoPack.val_uint32 = 100.000 - в непакованной структуре
+ * @param   testStruct_Packed.val_uint32 = 100.000 - в пакованной структуре
+ * @return  result = 100.000 - значение, полученное из непакованной структуры
+ * @return  result = 100.000 - значение, полученное из пакованной структуры
  */
 void fix_test_3_001(void)
 {
@@ -147,22 +154,22 @@ void fix_test_3_001(void)
   //ARRANGE
 
   //ACT
-  result[0] = getByPtr_32U(&testStructPacked.val_uint32[0]);
-  result[1] = getByPtr_32U(&testStructPacked.val_uint32[1]);
+  result[0] = getByPtr_32U(&testStruct_NoPack.val_uint32[0]);
+  result[1] = getByPtr_32U(&testStruct_Packed.val_uint32[1]);
 
   //ASSERT
-  expected_result[0] =  testStructPacked.val_uint32[0];
-  expected_result[1] =  testStructPacked.val_uint32[1];
+  expected_result[0] =  testStruct_NoPack.val_uint32[0];
+  expected_result[1] =  testStruct_Packed.val_uint32[1];
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
     PRINT_TITLE(1);
-    printf("FIX_VALUE" " = %u" ",", testStructPacked.val_uint32[0]);
-    printf("FIX_VALUE_MAXIMUM" " = %u" ":", testStructPacked.val_uint32[1]);
+    printf("FIX_VALUE_NoPack" " = %u" ",", testStruct_NoPack.val_uint32[0]);
+    printf("FIX_VALUE_Packed" " = %u" ":", testStruct_Packed.val_uint32[1]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
-    PRINT_uRESULT("int16 VALUE", expected_result[0], result[0]);
+    PRINT_uRESULT("uint32 VALUE", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
-    PRINT_uRESULT("int16 VALUE", expected_result[1], result[1]);
+    PRINT_uRESULT("uint32 VALUE", expected_result[1], result[1]);
   #endif
 
 }
@@ -170,8 +177,10 @@ void fix_test_3_001(void)
 /**
  * @brief fix_test_4_001
  * @details ПТНУ081 Копирование параметров типа float
- * @param   
- * @return  
+ * @param   testStruct_NoPack.val_float = 42.42f - в непакованной структуре
+ * @param   testStruct_Packed.val_float = 42.42f - в пакованной структуре
+ * @return  result = 42.42f - значение, полученное из непакованной структуры
+ * @return  result = 42.42f - значение, полученное из пакованной структуры
  */
 void fix_test_4_001(void)
 {
@@ -180,18 +189,18 @@ void fix_test_4_001(void)
   //ARRANGE
 
   //ACT
-  result[0] = getByPtrF(&testStructPacked.val_float[0]);
-  result[1] = getByPtrF(&testStructPacked.val_float[1]);
+  result[0] = getByPtrF(&testStruct_NoPack.val_float[0]);
+  result[1] = getByPtrF(&testStruct_Packed.val_float[1]);
 
   //ASSERT
-  expected_result[0] = testStructPacked.val_float[0];
-  expected_result[1] = testStructPacked.val_float[1];
+  expected_result[0] = testStruct_NoPack.val_float[0];
+  expected_result[1] = testStruct_Packed.val_float[1];
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
     PRINT_TITLE(1);
-    printf("FIX_VALUE" " = %f" ",", testStructPacked.val_float[0]);
-    printf("FIX_VALUE_MAXIMUM" " = %f" ":", testStructPacked.val_float[1]);
+    printf("FIX_VALUE_NoPack" " = %f" ",", testStruct_NoPack.val_float[0]);
+    printf("FIX_VALUE_Packed" " = %f" ":", testStruct_Packed.val_float[1]);
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("int16 VALUE", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_FLOAT(expected_result[1], result[1]);
