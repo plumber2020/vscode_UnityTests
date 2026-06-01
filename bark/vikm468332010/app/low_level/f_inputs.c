@@ -83,9 +83,6 @@ void calc_Ntk(void)
 	}
 }
 
-#if(0)
-
-
 /*!
 *@fn void calc_Nvv_Ftm(void)
 *@param нет
@@ -114,5 +111,4 @@ void calc_Nvv_Ftm(void)
 			data_states_table.Ftm_in_1 = 163.83;
 	}
 }
-#endif
 

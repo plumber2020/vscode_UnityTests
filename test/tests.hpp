@@ -33,6 +33,18 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef TESTING_UNITY
+    #define ONLY_TEST_ASSERT
+#endif
+
+#ifdef ONLY_TEST_ASSERT
+#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)                               \
+    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[0], result[0]);       \
+    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[1], result[1]);       \
+    return;
+#else
+#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE) 
+#endif
 
 ///////////////////////////////////////////////////////////////////////////////
 

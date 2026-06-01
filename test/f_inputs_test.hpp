@@ -52,6 +52,8 @@ static void f_inputs_test_1_002(void);  // ...
  *    ИНАЧЕ   Сохранить обороты рассчитанные по ПТНУ203-205
  */
 static void f_inputs_test_2_001(void);  // ...
+static void f_inputs_test_2_002(void);  // ...
+static void f_inputs_test_2_003(void);  // ...
 
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -59,6 +61,8 @@ enum TESTED_PARAM {
   //STATE ----------------------
     m2PSS_ValParams_Ntk_ch_is_use = 0 // Канал измерения оборотов турбокомпрессора
   , m2PSS_ValParams_Ntk_ch_channel    // Канал: номер канала, к которому подключен датчик оборотов турбокомпрессора  (от 1 до 4)
+  , m2PSS_ValParams_Ntk_Ftm_ch_is_use = 0 // Канал измерения оборотов турбокомпрессора
+  , m2PSS_ValParams_Ntk_Ftm_ch_channel    // Канал: номер канала, к которому подключен датчик оборотов турбокомпрессора  (от 1 до 4)
   //INPUT ----------------------
   //OUTPUT ---------------------
   //TOTAL ----------------------
@@ -81,8 +85,10 @@ void reset_tested_param() {
   memset(_tested_param, 0, sizeof(_tested_param_t)); 
 }
 void setup_tested_param() {
-  m2PSS.ValParams.Ntk_ch.is_use = _TESTED(m2PSS_ValParams_Ntk_ch_is_use );
-  m2PSS.ValParams.Ntk_ch.channel = _TESTED(m2PSS_ValParams_Ntk_ch_channel);
+  m2PSS.ValParams.Ntk_ch.is_use      = _TESTED(m2PSS_ValParams_Ntk_ch_is_use );
+  m2PSS.ValParams.Ntk_ch.channel     = _TESTED(m2PSS_ValParams_Ntk_ch_channel);
+  m2PSS.ValParams.Nft_Ftm_ch.is_use  = _TESTED(m2PSS_ValParams_Ntk_Ftm_ch_is_use );
+  m2PSS.ValParams.Nft_Ftm_ch.channel = _TESTED(m2PSS_ValParams_Ntk_Ftm_ch_channel);
 }
 void update_tested_output_param() {
 }
@@ -104,8 +110,8 @@ void update_tested_output_param() {
 uint8_t TESTING_calc_freq(uint8_t ch_num, float *rpms, float *Lkr) 
 {
   switch (ch_num) {
-    case 1: *rpms = 100;  *Lkr = 1.0; break;
-    case 2: *rpms = 1000; *Lkr = 2.0; break;
+    case 1: *rpms = 100;  *Lkr = 1.0f; break;
+    case 2: *rpms = 1000; *Lkr = 2.0f; break;
     default: return 0;
   }
   return 1;
