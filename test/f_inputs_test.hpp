@@ -35,7 +35,8 @@
  *    ТО      Обеспечить расчет в соответствии с ПТНУ202
  *    ИНАЧЕ   Ничего не делать
  */
-static void f_inputs_test_1_001(void);  // Чтение 8-битного беззнакового параметра
+static void f_inputs_test_1_001(void);  // ...
+static void f_inputs_test_1_002(void);  // ...
 
 //-----------------------------------------------------------------------------
 
@@ -50,14 +51,14 @@ static void f_inputs_test_1_001(void);  // Чтение 8-битного без�
  *    ТО      Обороты рассчитанные в соответствии с ПТНУ203-205 = 0
  *    ИНАЧЕ   Сохранить обороты рассчитанные по ПТНУ203-205
  */
-static void f_inputs_test_2_001(void);  // Чтение 16-битного беззнакового параметра
+static void f_inputs_test_2_001(void);  // ...
 
 ///////////////////////////////////////////////////////////////////////////////
 
 enum TESTED_PARAM {
   //STATE ----------------------
-    DAC_PortInit_PORT_Pin = 0     /* Номер пина */
-
+    m2PSS_ValParams_Ntk_ch_is_use = 0 // Канал измерения оборотов турбокомпрессора
+  , m2PSS_ValParams_Ntk_ch_channel    // Канал: номер канала, к которому подключен датчик оборотов турбокомпрессора  (от 1 до 4)
   //INPUT ----------------------
   //OUTPUT ---------------------
   //TOTAL ----------------------
@@ -73,14 +74,42 @@ static void update_tested_output_param();
 
 ///////////////////////////////////////////////////////////////////////////////
 
+volatile TableOfDataAndStates data_states_table; //defined in main.c
+Main_PSS_Calibrate_Struct_type m2PSS;
+
 void reset_tested_param() {
   memset(_tested_param, 0, sizeof(_tested_param_t)); 
 }
 void setup_tested_param() {
+  m2PSS.ValParams.Ntk_ch.is_use = _TESTED(m2PSS_ValParams_Ntk_ch_is_use );
+  m2PSS.ValParams.Ntk_ch.channel = _TESTED(m2PSS_ValParams_Ntk_ch_channel);
 }
 void update_tested_output_param() {
 }
 
+
+/*-----------------------------------------------------------------------------
+            Тестовые заглушки функции
+-----------------------------------------------------------------------------*/
+
+// ЗАМЕНА calc_freq(...) в tmr_cap.c ------------------------------------------
+// Требуемое действие : 
+// return 0 - расчет невозможен, 1 - расчет произведег успешно
+// ---------------------------------------------------------------------------
+// *@fn uint8_t calc_freq(uint8_t ch_num, float *rpms, float *Lkr)
+// *@param ch_num - номер канала
+// *@param rpms - указатель на переменную для расчета частоты
+// *@param Lkr - указатель на переменную для расчета коэффициента передачи
+// *@return 0 - расчет невозможен, 1 - расчет произведег успешно
+uint8_t TESTING_calc_freq(uint8_t ch_num, float *rpms, float *Lkr) 
+{
+  switch (ch_num) {
+    case 1: *rpms = 100;  *Lkr = 1.0; break;
+    case 2: *rpms = 1000; *Lkr = 2.0; break;
+    default: return 0;
+  }
+  return 1;
+}
 
 
 #endif  // _FINPUTS_TEST_HPP_

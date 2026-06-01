@@ -1,4 +1,3 @@
-#if(0)
 /*!
 *@file f_inputs.c
 *@brief Файл реализации функций чтения частотных входов
@@ -14,6 +13,10 @@
         Локальные определения
 -------------------------------------------------------------------------------*/
 
+#ifdef TESTING_UNITY
+#define calc_freq TESTING_calc_freq
+extern uint8_t TESTING_calc_freq(uint8_t ch_num, float *rpms, float *Lkr);
+#endif
 
 /*------------------------------------------------------------------------------
         Глобальные переменные
@@ -80,6 +83,9 @@ void calc_Ntk(void)
 	}
 }
 
+#if(0)
+
+
 /*!
 *@fn void calc_Nvv_Ftm(void)
 *@param нет
@@ -109,3 +115,4 @@ void calc_Nvv_Ftm(void)
 	}
 }
 #endif
+

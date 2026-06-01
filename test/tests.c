@@ -9,7 +9,7 @@
 #include "dac_test.h"
 #include "timer_test.h"
 #include "sys_ticks_test.h"
-// #include "f_inputs_test.h"
+#include "f_inputs_test.h"
 #include "fix_test.h"
 
 
@@ -23,10 +23,13 @@ void tearDown(void) {
 
 int main(void) {
     UNITY_BEGIN();
+    
     // coolspin_MAIN();
     // dac_MAIN();
     // timer_MAIN();
     // sys_ticks_MAIN();
-    fix_MAIN();
+    // fix_MAIN();
+    f_inputs_MAIN();
+
     return UNITY_END();
 }
