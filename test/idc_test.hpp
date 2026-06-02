@@ -81,7 +81,7 @@ static void idc_test_370_001(void);  // Функция валидации ком
 
 #define _PROJ_NAME_371     "vikm468332010"
 #define _PTNU_NAME_371     "ПТНУ300"
-#define _FUNC_NAME_371     "CheckCommand"
+#define _FUNC_NAME_371     "create_idc_frame"
 
 /** idc_test_371
  *  ПТНУ300            Функция создания пакета с данными для ИДК
@@ -200,7 +200,7 @@ static void idc_test_386_001(void);  // Функция начала выдачи
 
 #define _PROJ_NAME_387     "vikm468332010"
 #define _PTNU_NAME_387     "ПТНУ430"
-#define _FUNC_NAME_387     "start_send_data_idc"
+#define _FUNC_NAME_387     "uart_post_irq_handler"
 
 /** idc_test_387
  *  ПТНУ430            Функция пост-обработки прерывания UART

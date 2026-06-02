@@ -201,7 +201,7 @@ statical void write_ram(uint16_t start, uint8_t *data, uint16_t lenght);
 *@param uint16_t virt_pack_num - номер блока пакета виртуального канала (начиная с 0)
 *@return Номер следующего блока пакета виртуального канала (либо следующий,либо 0, если пакет передан)
 */
-statical uint16_t create_idc_frame(uint8_t volatile* virtual_addr, uint8_t* real_addr, uint16_t virtual_len, uint16_t real_len, uint16_t virt_pack_num)
+uint16_t create_idc_frame(uint8_t volatile* virtual_addr, uint8_t* real_addr, uint16_t virtual_len, uint16_t real_len, uint16_t virt_pack_num)
 {
   /* Локальные переменные */
   uint16_t i;  //type was uint8, for 16-bit size must be uint16, else did not cacl CRC
@@ -270,7 +270,7 @@ statical uint16_t create_idc_frame(uint8_t volatile* virtual_addr, uint8_t* real
 *@param нет
 *@return нет
 */
-statical void send_data_to_idc(uint16_t virt_pack_num)
+void send_data_to_idc(uint16_t virt_pack_num)
 {
   /* Локальные переменные */
   uint8_t* data_to_send;
@@ -346,7 +346,7 @@ statical void send_data_to_idc(uint16_t virt_pack_num)
 *@param uint16_t lenght - длина данных в кольцевом буфере
 *@return Код команды
 */
-static uint16_t do_command(uint16_t RbGetP, uint16_t lenght)
+uint16_t do_command(uint16_t RbGetP, uint16_t lenght)
 {
   /*Локальные переменные */
   uint8_t code;
@@ -450,7 +450,7 @@ static uint16_t do_command(uint16_t RbGetP, uint16_t lenght)
 *@param uint16_t lenght - длина записываемых данных
 *@return нет
 */
-static void write_ram(uint16_t start, uint8_t *data, uint16_t lenght)
+void write_ram(uint16_t start, uint8_t *data, uint16_t lenght)
 {
   /*Локальные переменные */
   uint16_t i;
@@ -476,7 +476,7 @@ static void write_ram(uint16_t start, uint8_t *data, uint16_t lenght)
 *@param uint8_t package_type - тип передаваемого на виртуальном канале пакета
 *@return нет
 */
-static void set_virtual_channel_data(uint8_t *src, uint16_t lenght, uint8_t package_type)
+void set_virtual_channel_data(uint8_t *src, uint16_t lenght, uint8_t package_type)
 {
   vph.header = START_OF_FRAME;
   vph.type = package_type;

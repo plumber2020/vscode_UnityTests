@@ -54,6 +54,11 @@ void idc_MAIN(void)
 #endif
 }
 
+uint16_t create_idc_frame(uint8_t volatile* virtual_addr, uint8_t* real_addr, uint16_t virtual_len, uint16_t real_len, uint16_t virt_pack_num);
+void send_data_to_idc(uint16_t virt_pack_num);
+uint16_t do_command(uint16_t RbGetP, uint16_t lenght);
+void set_virtual_channel_data(uint8_t *src, uint16_t lenght, uint8_t pack_type);
+void write_ram(uint16_t start, uint8_t *data, uint16_t lenght);
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -71,57 +76,277 @@ void idc_MAIN(void)
 void idc_test_369_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
-  // uint16 timer_init = 1;
 
-  // //ARRANGE
-  // RESET_TESTED();
-  //   _TESTED(TIMER_INDX)  = TI_START;
-  //   _TESTED(TIMER_INIT)  = timer_init;
-  // SETUP_TESTED();
-
-  // //ACT
-  // _SetTimeOut_(_TESTED(TIMER_INDX),_TESTED(TIMER_INIT));
-
-  // //Инкрементирование активных таймеров
-  // IncrementTimers();
-  // result[0]          = timer[(_TESTED(TIMER_INDX))]; 
-  
-  // //Инкрементирование НЕактивных таймеров (таймер уменьшился до нуля)
-  // IncrementTimers();
-  // result[1]          = timer[(_TESTED(TIMER_INIT))]; 
-
-  // //ASSERT
-  // expected_result[0] = timer_init - 1;
-  // expected_result[1] = 0;
-  // PRINT_ONLY_TEST_ASSERT(UINT16);
-  
-  // #if !defined(coverageTest)
-  //   PRINT_TITLE(1);
-  //   PRINT_PARAM(TIMER_INDX, ",");
-  //   PRINT_PARAM(TIMER_INIT, ",");
-  //   TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-  //   PRINT_RESULT("Active timer[0]", expected_result[0], result[0]);
-  //   TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
-  //   PRINT_RESULT("Not active timer[0]", expected_result[1], result[1]);
-  // #endif
+  //ARRANGE
+  uint8_t res;
+  uint16_t buf;
+  uint16_t lenght_snp;
+  //ACT
+  res = Check_SNP_size(buf, lenght_snp);
+  //ASSERT
 }
 
-void idc_test_370_001(void) {}
-void idc_test_371_001(void) {}
-void idc_test_372_001(void) {}
-void idc_test_373_001(void) {}
-void idc_test_374_001(void) {}
-void idc_test_375_001(void) {}
-void idc_test_376_001(void) {}
-void idc_test_377_001(void) {}
-void idc_test_378_001(void) {}
-void idc_test_379_001(void) {}
-void idc_test_380_001(void) {}
-void idc_test_381_001(void) {}
-void idc_test_382_001(void) {}
-void idc_test_383_001(void) {}
-void idc_test_384_001(void) {}
-void idc_test_385_001(void) {}
-void idc_test_386_001(void) {}
-void idc_test_387_001(void) {}
-void idc_test_388_001(void) {}
+void idc_test_370_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  int res;
+  uint16_t Cmd;
+  uint16_t Len;
+  //ACT
+  res = CheckCommand(Cmd, Len);
+  //ASSERT
+}
+
+void idc_test_371_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+//-----------------------------------------------------------------------------
+
+void idc_test_372_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_373_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_374_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_375_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_376_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_377_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_378_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_379_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint8_t volatile* virtual_addr;
+  uint8_t* real_addr;
+  uint16_t virtual_len;
+  uint16_t real_len;
+  uint16_t virt_pack_num;
+  //ACT
+  res = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  //ASSERT
+}
+
+//-----------------------------------------------------------------------------
+
+void idc_test_380_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t res;
+  uint16_t RbGetP;
+  uint16_t lenght;
+  //ACT
+  res = do_command(RbGetP, lenght);
+  //ASSERT
+}
+
+void idc_test_381_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16 res;
+  //ACT
+  res = find_command();
+  //ASSERT
+}
+
+void idc_test_382_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16 res;
+  //ACT
+  res = find_command();
+  //ASSERT
+}
+
+void idc_test_383_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16 res;
+  //ACT
+  res = find_command();
+  //ASSERT
+}
+
+void idc_test_384_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t virt_pack_num;
+  //ACT
+  send_data_to_idc(virt_pack_num);
+  //ASSERT
+}
+
+void idc_test_385_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t *src;
+  uint16_t lenght;
+  uint8_t pack_type;
+  //ACT
+  set_virtual_channel_data(src, lenght, pack_type);
+  //ASSERT
+}
+
+void idc_test_386_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  //ACT
+  start_send_data_idc();
+  //ASSERT
+}
+
+void idc_test_387_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t data;
+  //ACT
+  uart_post_irq_handler(data);
+  //ASSERT
+}
+
+void idc_test_388_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t start; 
+  uint8_t *data;
+  uint16_t lenght;
+  //ACT
+  write_ram(start, data, lenght);
+  //ASSERT
+}

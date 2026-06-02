@@ -14,7 +14,7 @@
 
 #define _PROJ_NAME_372     "vikm468332010"
 #define _PTNU_NAME_372     "ТВУ367.ТНУ001"
-#define _FUNC_NAME_372     ""
+#define _FUNC_NAME_372     "create_idc_frame"
 
 /** idc_test_372
  *  ТВУ367.ТНУ001      Регистрация в ЭЗУ основных параметров двигателя
@@ -30,7 +30,7 @@ static void idc_test_372_001(void);  // Регистрация в ЭЗУ осн�
 
 #define _PROJ_NAME_373     "vikm468332010"
 #define _PTNU_NAME_373     "ТВУ368.ТНУ001"
-#define _FUNC_NAME_373     ""
+#define _FUNC_NAME_373     "create_idc_frame"
 
 /** idc_test_373
  *  ТВУ368.ТНУ001      Прекращение регистрации в ЭЗУ основных параметров двигателя
@@ -49,7 +49,7 @@ static void idc_test_373_001(void);  // Функция проверки разм
 
 #define _PROJ_NAME_374     "vikm468332010"
 #define _PTNU_NAME_374     "ТВУ369.ТНУ001"
-#define _FUNC_NAME_374     ""
+#define _FUNC_NAME_374     "create_idc_frame"
 
 /** idc_test_374
  *  ТВУ369.ТНУ001      Регистрация в ЭЗУ сигналов системы контроля и ВСК
@@ -67,7 +67,7 @@ static void idc_test_374_001(void);  // Регистрация в ЭЗУ сиг�
 
 #define _PROJ_NAME_375     "vikm468332010"
 #define _PTNU_NAME_375     "ТВУ370.ТНУ001"
-#define _FUNC_NAME_375     ""
+#define _FUNC_NAME_375     "create_idc_frame"
 
 /** idc_test_375
  *  ТВУ370.ТНУ001      Регистрация наработок двигателя
@@ -84,7 +84,7 @@ static void idc_test_375_001(void);  // Регистрация наработо�
 
 #define _PROJ_NAME_376     "vikm468332010"
 #define _PTNU_NAME_376     "ТВУ371.ТНУ001"
-#define _FUNC_NAME_376     ""
+#define _FUNC_NAME_376     "create_idc_frame"
 
 /** idc_test_376
  *  ТВУ371.ТНУ001      Регистрация времени последних 20 запусков двигателя
@@ -96,7 +96,7 @@ static void idc_test_376_001(void);  // Регистрация наработо�
 
 #define _PROJ_NAME_377     "vikm468332010"
 #define _PTNU_NAME_377     "ТВУ372.ТНУ001"
-#define _FUNC_NAME_377     ""
+#define _FUNC_NAME_377     "create_idc_frame"
 
 /** idc_test_377
  *  ТВУ372.ТНУ001      Регистрация времени выбега
@@ -109,7 +109,7 @@ static void idc_test_377_001(void);  // Регистрация наработо�
 
 #define _PROJ_NAME_378     "vikm468332010"
 #define _PTNU_NAME_378     "ТВУ373.ТНУ001"
-#define _FUNC_NAME_378     ""
+#define _FUNC_NAME_378     "create_idc_frame"
 
 /** idc_test_378
  *  ТВУ373.ТНУ001      Регистрация в ЭЗУ контрольных точек тренда
@@ -129,7 +129,7 @@ static void idc_test_378_001(void);  // Регистрация наработо�
 
 #define _PROJ_NAME_379     "vikm468332010"
 #define _PTNU_NAME_379     "ТВУ376.ТНУ001"
-#define _FUNC_NAME_379     ""
+#define _FUNC_NAME_379     "create_idc_frame"
 
 /** idc_test_379
  *  ТВУ376.ТНУ001      Считывание данных, зарегистрированных в ЭЗУ
@@ -142,7 +142,7 @@ static void idc_test_379_001(void);  // Регистрация наработо�
 
 #define _PROJ_NAME_383     "vikm468332010"
 #define _PTNU_NAME_383     "ТВУ045.ТНУ001"
-#define _FUNC_NAME_383     ""
+#define _FUNC_NAME_383     "find_command"
 
 /** idc_test_383
  *  ТВУ045.ТНУ001      Команды поступающие в БАРК от ИДК
