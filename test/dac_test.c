@@ -9,15 +9,15 @@
 void dac_MAIN(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(DAC_test_1_001);
-  RUN_TEST(DAC_test_1_002);
-  RUN_TEST(DAC_test_2_001);
-  RUN_TEST(DAC_test_2_002);
+  RUN_TEST(DAC_test_288_001);
+  RUN_TEST(DAC_test_288_002);
+  RUN_TEST(DAC_test_289_001);
+  RUN_TEST(DAC_test_289_002);
 #else
-  DAC_test_1_001();
-  DAC_test_1_002();
-  DAC_test_2_001();
-  DAC_test_2_002();
+  DAC_test_288_001();
+  DAC_test_288_002();
+  DAC_test_289_001();
+  DAC_test_289_002();
 #endif
 }
 
@@ -27,14 +27,14 @@ void dac_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief   DAC_test_1_001
+ * @brief   DAC_test_288_001
  * @details Инициализация ЦАП 1 
  * @param   DAC_CHANNEL             = 1             Номер канала ЦАП
  * @param   DAC_CODE                = 100           Входное значение ЦАП
  * @return  MDR_DAC->DAC1_DATA      = 100           Регистр уровня ЦАП_1
  * @return  MDR_RST_CLK->PER_CLOCK  = 0x00204.0000  Регистр тактирования ЦАП и порта E
  */
-void DAC_test_1_001(void)
+void DAC_test_288_001(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(RST_CLK);
@@ -59,7 +59,7 @@ void DAC_test_1_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(288);
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
@@ -70,14 +70,14 @@ void DAC_test_1_001(void)
 }
 
 /**
- * @brief   DAC_test_1_002
+ * @brief   DAC_test_288_002
  * @details Инициализация ЦАП 2 
  * @param   DAC_CHANNEL             = 2             Номер канала ЦАП
  * @param   DAC_CODE                = 100           Входное значение ЦАП
  * @return  MDR_DAC->DAC2_DATA      = 100           Регистр уровня ЦАП_2
  * @return  MDR_RST_CLK->PER_CLOCK  = 0x00204.0000  Регистр тактирования ЦАП и порта E
  */
-void DAC_test_1_002(void)
+void DAC_test_288_002(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(RST_CLK);
@@ -102,7 +102,7 @@ void DAC_test_1_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(288);
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
@@ -113,13 +113,13 @@ void DAC_test_1_002(void)
 }
 
 /**
- * @brief   DAC_test_2_001
+ * @brief   DAC_test_289_001
  * @details Функция записи кода в ЦАП микроконтроллера
  * @param   DAC_CHANNEL         = 1       Номер канала ЦАП
  * @param   DAC_CODE            = 100     Входное значение ЦАП
  * @return  MDR_DAC->DAC1_DATA  = 100     Регистр уровня ЦАП_1
  */
-void DAC_test_2_001(void)
+void DAC_test_289_001(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(DAC);
@@ -139,7 +139,7 @@ void DAC_test_2_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(2);
+    PRINT_TITLE(289);
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
@@ -148,13 +148,13 @@ void DAC_test_2_001(void)
 }
 
 /**
- * @brief   DAC_test_2_002
+ * @brief   DAC_test_289_002
  * @details Функция записи кода в ЦАП микроконтроллера
  * @param   DAC_CHANNEL         = 2       Номер канала ЦАП
  * @param   DAC_CODE            = 100     Входное значение ЦАП
  * @return  MDR_DAC->DAC2_DATA  = 100     Регистр уровня ЦАП_2
  */
-void DAC_test_2_002(void)
+void DAC_test_289_002(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
   MOCK_DEFINE(DAC);
@@ -174,7 +174,7 @@ void DAC_test_2_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(2);
+    PRINT_TITLE(289);
     PRINT_PARAM(DAC_CHANNEL, ",");
     PRINT_PARAM(DAC_CODE, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);

@@ -21,7 +21,8 @@ void tearDown(void) {
     // clean stuff up here
 }
 
-int main(void) {
+int main(void) 
+{
     UNITY_BEGIN();
     
     coolspin_MAIN();
