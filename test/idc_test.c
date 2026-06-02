@@ -5,14 +5,52 @@
  */
 #include "idc_test.h"
 #include "idc_test.hpp"
-
+#include "idc_test1.hpp"
 
 void idc_MAIN(void)
 {
 #if !defined(coverageTest)
   RUN_TEST(idc_test_369_001);
+  RUN_TEST(idc_test_370_001);
+  RUN_TEST(idc_test_371_001);
+  RUN_TEST(idc_test_372_001);
+  RUN_TEST(idc_test_373_001);
+  RUN_TEST(idc_test_374_001);
+  RUN_TEST(idc_test_375_001);
+  RUN_TEST(idc_test_376_001);
+  RUN_TEST(idc_test_377_001);
+  RUN_TEST(idc_test_378_001);
+  RUN_TEST(idc_test_379_001);
+  RUN_TEST(idc_test_380_001);
+  RUN_TEST(idc_test_381_001);
+  RUN_TEST(idc_test_382_001);
+  RUN_TEST(idc_test_383_001);
+  RUN_TEST(idc_test_384_001);
+  RUN_TEST(idc_test_385_001);
+  RUN_TEST(idc_test_386_001);
+  RUN_TEST(idc_test_387_001);
+  RUN_TEST(idc_test_388_001);
 #else
   idc_test_369_001();
+  idc_test_370_001();
+  idc_test_371_001();
+  idc_test_372_001();
+  idc_test_373_001();
+  idc_test_374_001();
+  idc_test_375_001();
+  idc_test_376_001();
+  idc_test_377_001();
+  idc_test_378_001();
+  idc_test_379_001();
+  idc_test_380_001();
+  idc_test_381_001();
+  idc_test_382_001();
+  idc_test_383_001();
+  idc_test_384_001();
+  idc_test_385_001();
+  idc_test_386_001();
+  idc_test_387_001();
+  idc_test_388_001();
 #endif
 }
 
@@ -67,3 +105,23 @@ void idc_test_369_001(void)
   //   PRINT_RESULT("Not active timer[0]", expected_result[1], result[1]);
   // #endif
 }
+
+void idc_test_370_001(void) {}
+void idc_test_371_001(void) {}
+void idc_test_372_001(void) {}
+void idc_test_373_001(void) {}
+void idc_test_374_001(void) {}
+void idc_test_375_001(void) {}
+void idc_test_376_001(void) {}
+void idc_test_377_001(void) {}
+void idc_test_378_001(void) {}
+void idc_test_379_001(void) {}
+void idc_test_380_001(void) {}
+void idc_test_381_001(void) {}
+void idc_test_382_001(void) {}
+void idc_test_383_001(void) {}
+void idc_test_384_001(void) {}
+void idc_test_385_001(void) {}
+void idc_test_386_001(void) {}
+void idc_test_387_001(void) {}
+void idc_test_388_001(void) {}
