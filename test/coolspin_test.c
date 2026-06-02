@@ -10,31 +10,31 @@
 void coolspin_MAIN(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(CoolSpin_test_1_001);
-  RUN_TEST(CoolSpin_test_1_002);
-  RUN_TEST(CoolSpin_test_1_003);
-  RUN_TEST(CoolSpin_test_2_001);
-  RUN_TEST(CoolSpin_test_2_002);
-  RUN_TEST(CoolSpin_test_3_001);
-  RUN_TEST(CoolSpin_test_3_002);
-  RUN_TEST(CoolSpin_test_3_003);
-  RUN_TEST(CoolSpin_test_4_001);
-  RUN_TEST(CoolSpin_test_4_002);
-  RUN_TEST(CoolSpin_test_4_003);
-  RUN_TEST(CoolSpin_test_4_004);
+  RUN_TEST(CoolSpin_test_226_001);
+  RUN_TEST(CoolSpin_test_226_002);
+  RUN_TEST(CoolSpin_test_226_003);
+  RUN_TEST(CoolSpin_test_227_001);
+  RUN_TEST(CoolSpin_test_227_002);
+  RUN_TEST(CoolSpin_test_228_001);
+  RUN_TEST(CoolSpin_test_228_002);
+  RUN_TEST(CoolSpin_test_228_003);
+  RUN_TEST(CoolSpin_test_229_001);
+  RUN_TEST(CoolSpin_test_229_002);
+  RUN_TEST(CoolSpin_test_229_003);
+  RUN_TEST(CoolSpin_test_229_004);
 #else
-  CoolSpin_test_1_001();
-  CoolSpin_test_1_002();
-  CoolSpin_test_1_003();
-  CoolSpin_test_2_001();
-  CoolSpin_test_2_002();
-  CoolSpin_test_3_001();
-  CoolSpin_test_3_002();
-  CoolSpin_test_3_003();
-  CoolSpin_test_4_001();
-  CoolSpin_test_4_002();
-  CoolSpin_test_4_003();
-  CoolSpin_test_4_004();
+  CoolSpin_test_226_001();
+  CoolSpin_test_226_002();
+  CoolSpin_test_226_003();
+  CoolSpin_test_227_001();
+  CoolSpin_test_227_002();
+  CoolSpin_test_228_001();
+  CoolSpin_test_228_002();
+  CoolSpin_test_228_003();
+  CoolSpin_test_229_001();
+  CoolSpin_test_229_002();
+  CoolSpin_test_229_003();
+  CoolSpin_test_229_004();
 #endif
 }
 
@@ -45,12 +45,12 @@ void coolspin_MAIN(void)
 
 
 /**
- * @brief   CoolSpin_test_1_001
+ * @brief   CoolSpin_test_226_001
  * @details Функция проверки инициализации ХП   
  * @param   EngState      = _COOL_INIT_   - Состояние двигателя и БАРК
  * @return  result        = _COOL_EXECUTE_
  */
-void CoolSpin_test_1_001(void)
+void CoolSpin_test_226_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -67,7 +67,7 @@ void CoolSpin_test_1_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
   
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(226);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
@@ -77,7 +77,7 @@ void CoolSpin_test_1_001(void)
 }
 
 /**
- * @brief   CoolSpin_test_1_002
+ * @brief   CoolSpin_test_226_002
  * @details Функция проверки переходов ХП :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ остается неизменным в течении времении,
  *          соответтвующего накоплению внутреннего таймера cntTime < _time_(15)
@@ -85,7 +85,7 @@ void CoolSpin_test_1_001(void)
  * @param   CoolSpin_CntWrapperGet()  = 0               - Счетчик времени холодной прокрутки
  * @return  result            = _COOL_EXECUTE_
  */
-void CoolSpin_test_1_002(void)
+void CoolSpin_test_226_002(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -112,7 +112,7 @@ void CoolSpin_test_1_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(226);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
@@ -123,7 +123,7 @@ void CoolSpin_test_1_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_1_003
+ * @brief   CoolSpin_test_226_003
  * @details Функция проверки переходов ХП :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ остается неизменным
  *          по истечении времении внутреннего таймера cntTime >= _time_(15),
@@ -134,7 +134,7 @@ void CoolSpin_test_1_002(void)
  * @param   cntTime           = 0               - Счетчик времени холодной прокрутки
  * @return  result            = _COOL_EXECUTE_
  */
-void CoolSpin_test_1_003(void)
+void CoolSpin_test_226_003(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -177,7 +177,7 @@ void CoolSpin_test_1_003(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(226);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");
@@ -193,7 +193,7 @@ void CoolSpin_test_1_003(void)
 ///////////////////////////////////////////////////////////////////////////////
 
 /**
- * @brief   CoolSpin_test_1_003
+ * @brief   CoolSpin_test_227_001
  * @details Снятие сигнала «ХП идет» :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ переходит в состояние _ST_BREAK_
  *          по истечении времении внутреннего таймера cntTime >= _time_(15),
@@ -205,7 +205,7 @@ void CoolSpin_test_1_003(void)
  * @return  result            = _ST_BREAK_
  * @return  MSG_O_09          = 1               - Сигнал "Отказ СТГ на запуске"
  */
-void CoolSpin_test_2_001(void)
+void CoolSpin_test_227_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -234,7 +234,7 @@ void CoolSpin_test_2_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(227);
     PRINT_PARAM(COOLSPIN_EngState,   ",");              
     PRINT_PARAM(COOLSPIN_INPUTS_Ntk, ",");              
     PRINT_PARAM(COOLSPIN_valid_Ntk,  ":");              
@@ -247,7 +247,7 @@ void CoolSpin_test_2_001(void)
 }
 
 /**
- * @brief   CoolSpin_test_2_002
+ * @brief   CoolSpin_test_227_002
  * @details Снятие сигнала «ХП идет» :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ переходит в состояние _ST_STANDBY_
  *          по истечении времении внутреннего таймера cntTime >= _time_(20),
@@ -259,7 +259,7 @@ void CoolSpin_test_2_001(void)
  * @return  result            = _ST_STANDBY_
  * @return  MSG_O_09          = 1               - Сигнал "Отказ СТГ на запуске"
  */
-void CoolSpin_test_2_002(void)
+void CoolSpin_test_227_002(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -287,7 +287,7 @@ void CoolSpin_test_2_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(227);
     PRINT_PARAM(COOLSPIN_EngState,   ":");              
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
     PRINT_RESULT("EngState", expected_result[0], result[0]);                                     
@@ -299,11 +299,11 @@ void CoolSpin_test_2_002(void)
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-#define PRINT_AND_TEST_COOLSPIN_3()                             \
-    PRINT_TITLE(1);                                             \
-    PRINT_PARAM(COOLSPIN_EngState,   ",");                        \
-    PRINT_PARAM(COOLSPIN_INPUTS_RS_On, ",");                      \
-    PRINT_PARAM(COOLSPIN_RS_Gt,  ":");                            \
+#define PRINT_AND_TEST_COOLSPIN_228()                           \
+    PRINT_TITLE(228);                                           \
+    PRINT_PARAM(COOLSPIN_EngState,   ",");                      \
+    PRINT_PARAM(COOLSPIN_INPUTS_RS_On, ",");                    \
+    PRINT_PARAM(COOLSPIN_RS_Gt,  ":");                          \
     TEST_ASSERT_EQUAL_UINT16( expected_result[0], result[0]);   \
     PRINT_RESULT("EngState",  expected_result[0], result[0]);   \
     TEST_ASSERT_EQUAL_UINT16( expected_result[1], result[1]);   \
@@ -311,14 +311,14 @@ void CoolSpin_test_2_002(void)
 
 
 /**
- * @brief   CoolSpin_test_3
+ * @brief   CoolSpin_test_228_001
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  * 
  * @param   INPUTS.RS_On      = 0               - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0               - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0               - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_3_001(void)
+void CoolSpin_test_228_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -340,19 +340,19 @@ void CoolSpin_test_3_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_AND_TEST_COOLSPIN_3();
+    PRINT_AND_TEST_COOLSPIN_228();
   #endif
 }
 
 /**
- * @brief   CoolSpin_test_3
+ * @brief   CoolSpin_test_228_002
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  * 
  * @param   INPUTS.RS_On      = 1               - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0               - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0               - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_3_002(void)
+void CoolSpin_test_228_002(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
   
@@ -374,19 +374,19 @@ void CoolSpin_test_3_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_AND_TEST_COOLSPIN_3();
+    PRINT_AND_TEST_COOLSPIN_228();
   #endif
 }
 
 /**
- * @brief   CoolSpin_test_3
+ * @brief   CoolSpin_test_228_003
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  * 
  * @param   INPUTS.RS_On      = 0  - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0  - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0  - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_3_003(void)
+void CoolSpin_test_228_003(void)
 {
   uint16 result[2], expected_result[2];
   
@@ -408,7 +408,7 @@ void CoolSpin_test_3_003(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_AND_TEST_COOLSPIN_3();
+    PRINT_AND_TEST_COOLSPIN_228();
   #endif
 
 }
@@ -419,14 +419,14 @@ void CoolSpin_test_3_003(void)
 
 
 /**
- * @brief   CoolSpin_test_4_001
+ * @brief   CoolSpin_test_229_001
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   OUT.ESK.value     = 1               - Управление ЭСК основной канал
  * @param   K_04              = 0               - 10 Отказ прокрутки в ОС
  * @return  _STG_ON_          = 0               - Включение СТГ
  */
-void CoolSpin_test_4_001(void)
+void CoolSpin_test_229_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -446,7 +446,7 @@ void CoolSpin_test_4_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(229);
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -457,14 +457,14 @@ void CoolSpin_test_4_001(void)
 
 
 /**
- * @brief   CoolSpin_test_4_002
+ * @brief   CoolSpin_test_229_002
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   OUT.ESK.value     = 0               - Управление ЭСК основной канал
  * @param   K_04              = 1               - 10 Отказ прокрутки в ОС
  * @return  _STG_ON_          = 0               - Включение СТГ
  */
-void CoolSpin_test_4_002(void)
+void CoolSpin_test_229_002(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -484,7 +484,7 @@ void CoolSpin_test_4_002(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(229);
     PRINT_PARAM(COOLSPIN_OUT_ESK_value, ",");           
     PRINT_PARAM(COOLSPIN_MSG_K_04,  ":");               
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -494,14 +494,14 @@ void CoolSpin_test_4_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_4_003
+ * @brief   CoolSpin_test_229_003
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_INIT_     - Состояние двигателя и БАРК
  * @param   cntTime           = 0               - Счетчик времени холодной прокрутки
  * @return  _STG_ON_          = 1               - Включение СТГ
  */
-void CoolSpin_test_4_003(void)
+void CoolSpin_test_229_003(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -525,7 +525,7 @@ void CoolSpin_test_4_003(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(229);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     TEST_ASSERT_EQUAL_UINT16(   expected_result[0], result[0]);
     PRINT_RESULT("_STG_ON_",    expected_result[0], result[0]);
@@ -536,7 +536,7 @@ void CoolSpin_test_4_003(void)
 }
 
 /**
- * @brief   CoolSpin_test_004_4
+ * @brief   CoolSpin_test_229_004
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_EXECUTE_  - Состояние двигателя и БАРК
@@ -544,7 +544,7 @@ void CoolSpin_test_4_003(void)
  * @return  _STG_ON_          = 0               - Выключение СТГ
  * @return  EngineMode        = _EM_NOMODE      - Останов Дв
  */
-void CoolSpin_test_4_004(void)
+void CoolSpin_test_229_004(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -579,7 +579,7 @@ void CoolSpin_test_4_004(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(229);
     PRINT_PARAM(COOLSPIN_EngState,   ",");
     TEST_ASSERT_EQUAL_UINT16(   expected_result[0], result[0]);
     PRINT_RESULT("_STG_ON_",    expected_result[0], result[0]);

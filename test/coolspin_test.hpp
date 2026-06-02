@@ -16,52 +16,70 @@
  * ----------------------------------------------------------------------------
  * Номер требования	  Тестируемая функция
  * ----------------------------------------------------------------------------
- * ПТНУ251            CoolSpin
- * ТВУ206.ТНУ001      CoolSpin
- * ТВУ206.ТНУ002      CoolSpin
- * ТВУ207.ТНУ001      CoolSpin
+ * ПТНУ251            CoolSpin                              226
+ * ТВУ206.ТНУ001      CoolSpin                              227
+ * ТВУ206.ТНУ002      CoolSpin                              228
+ * ТВУ207.ТНУ001      CoolSpin                              229
  * ----------------------------------------------------------------------------
  * 
  */
-
-
-#define _PROJ_NAME_1     "vikm468332010"
-#define _PTNU_NAME_1     "ПТНУ251"
-#define _FUNC_NAME_1     "CoolSpin"
-
-
 ///////////////////////////////////////////////////////////////////////////////
 
-/** CoolSpin_test_1
+
+//-----------------------------------------------------------------------------
+
+#define _PROJ_NAME_226     "vikm468332010"
+#define _PTNU_NAME_226     "ПТНУ251"
+#define _FUNC_NAME_226     "CoolSpin"
+
+/** CoolSpin_test_226
  *  ПТНУ251            Функция проверки ХП
  *  ПО должно произвести проверку состояния ХП в соответствии с логикой:
  *      Произвести проверку инициализации
  *      Произвести проверку ожидания завершения ХП
  */
-static void CoolSpin_test_1_001(void); // Проверка EngState: _COOL_INIT_    ==> _COOL_EXECUTE_
-static void CoolSpin_test_1_002(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
-static void CoolSpin_test_1_003(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+static void CoolSpin_test_226_001(void); // Проверка EngState: _COOL_INIT_    ==> _COOL_EXECUTE_
+static void CoolSpin_test_226_002(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+static void CoolSpin_test_226_003(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
 
-/** CoolSpin_test_2
+//-----------------------------------------------------------------------------
+
+#define _PROJ_NAME_227     "vikm468332010"
+#define _PTNU_NAME_227     "ТВУ206.ТНУ001"
+#define _FUNC_NAME_227     "CoolSpin"
+
+/** CoolSpin_test_227
  *  ТВУ206.ТНУ001      Снятие сигнала «ХП идет»
  */
-static void CoolSpin_test_2_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_2_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_227_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
+static void CoolSpin_test_227_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
 
-/** CoolSpin_test_3
+//-----------------------------------------------------------------------------
+
+#define _PROJ_NAME_228     "vikm468332010"
+#define _PTNU_NAME_228     "ТВУ206.ТНУ002"
+#define _FUNC_NAME_228     "CoolSpin"
+
+/** CoolSpin_test_228
  *  ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  */
-static void CoolSpin_test_3_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_3_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
-static void CoolSpin_test_3_003(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_228_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
+static void CoolSpin_test_228_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_228_003(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
 
-/** CoolSpin_test_4
+//-----------------------------------------------------------------------------
+
+#define _PROJ_NAME_229     "vikm468332010"
+#define _PTNU_NAME_229     "ТВУ207.ТНУ001"
+#define _FUNC_NAME_229     "CoolSpin"
+
+/** CoolSpin_test_229
  *  ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  */
-static void CoolSpin_test_4_001(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_4_002(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_4_003(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
-static void CoolSpin_test_4_004(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
+static void CoolSpin_test_229_001(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
+static void CoolSpin_test_229_002(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
+static void CoolSpin_test_229_003(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
+static void CoolSpin_test_229_004(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
 
 
 ///////////////////////////////////////////////////////////////////////////////

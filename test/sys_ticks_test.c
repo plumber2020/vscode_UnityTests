@@ -9,15 +9,15 @@
 void sys_ticks_MAIN(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(sys_ticks_test_1_001);
-  RUN_TEST(sys_ticks_test_2_001);
-  RUN_TEST(sys_ticks_test_3_001);
-  RUN_TEST(sys_ticks_test_4_001);
+  RUN_TEST(sys_ticks_test_685_001);
+  RUN_TEST(sys_ticks_test_686_001);
+  RUN_TEST(sys_ticks_test_687_001);
+  RUN_TEST(sys_ticks_test_688_001);
 #else
-  sys_ticks_test_1_001();
-  sys_ticks_test_2_001();
-  sys_ticks_test_3_001();
-  sys_ticks_test_4_001();
+  sys_ticks_test_685_001();
+  sys_ticks_test_686_001();
+  sys_ticks_test_687_001();
+  sys_ticks_test_688_001();
 #endif
 }
 
@@ -27,12 +27,12 @@ void sys_ticks_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief   sys_ticks_test_1_001
+ * @brief   sys_ticks_test_685_001
  * @details Функция выдачи значения миллисекунд
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @return  ms_cnt  = 100   Текущее значение счетчика sys_ticks
  */
-void sys_ticks_test_1_001(void) 
+void sys_ticks_test_685_001(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -49,7 +49,7 @@ void sys_ticks_test_1_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(685);
     PRINT_PARAM(MS_CNT, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
@@ -58,24 +58,24 @@ void sys_ticks_test_1_001(void)
 
 
 /**
- * @brief   sys_ticks_test_2_001
+ * @brief   sys_ticks_test_686_001
  * @details Инициализация системного таймера
  * @param   
  * @return  
  */
-void sys_ticks_test_2_001(void) 
+void sys_ticks_test_686_001(void) 
 {
   TEST_IGNORE_MESSAGE("NO HARDWARE TESTS");
 }
 
 
 /**
- * @brief   sys_ticks_test_3_001
+ * @brief   sys_ticks_test_687_001
  * @details Функция пост-обработки прерываний системного таймера
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @return  ms_cnt  = 101   Текущее значение счетчика sys_ticks после пост-обработки
  */
-void sys_ticks_test_3_001(void) 
+void sys_ticks_test_687_001(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -93,7 +93,7 @@ void sys_ticks_test_3_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(687);
     PRINT_PARAM(MS_CNT, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("ms_cnt", expected_result[0], result[0]);
@@ -103,13 +103,13 @@ void sys_ticks_test_3_001(void)
 
 
 /**
- * @brief   sys_ticks_test_4_001
+ * @brief   sys_ticks_test_688_001
  * @details Функция формирования задержки кратной 1 мс
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @param   DELAY   = 10    Значение задержки счетчика sys_ticks
  * @return  ms_cnt  = 200   Текущее значение счетчика sys_ticks после задержки
  */
-void sys_ticks_test_4_001(void) 
+void sys_ticks_test_688_001(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -128,7 +128,7 @@ void sys_ticks_test_4_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(688);
     PRINT_PARAM(MS_CNT, ","); 
     PRINT_PARAM(DELAY, ",");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);

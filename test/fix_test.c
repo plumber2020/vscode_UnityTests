@@ -10,15 +10,15 @@
 void fix_MAIN(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(fix_test_1_001);
-  RUN_TEST(fix_test_2_001);
-  RUN_TEST(fix_test_3_001);
-  RUN_TEST(fix_test_4_001);
+  RUN_TEST(fix_test_322_001);
+  RUN_TEST(fix_test_323_001);
+  RUN_TEST(fix_test_324_001);
+  RUN_TEST(fix_test_325_001);
 #else
-  fix_test_1_001();
-  fix_test_2_001();
-  fix_test_3_001();
-  fix_test_4_001();
+  fix_test_322_001();
+  fix_test_323_001();
+  fix_test_324_001();
+  fix_test_325_001();
 #endif
 }
 
@@ -66,14 +66,14 @@ struct Packed {
 //TEST_FUNCTION
 
 /**
- * @brief fix_test_1_001
+ * @brief fix_test_322_001
  * @details ПТНУ087 Чтение 8-битного беззнакового параметра
  * @param   testStruct_NoPack.val_int16 = (uint8)42 - в непакованной структуре
  * @param   testStruct_Packed.val_int16 = (uint8)42 - в пакованной структуре
  * @return  result = 42 - значение, полученное из непакованной структуры
  * @return  result = 42 - значение, полученное из пакованной структуры
  */
-void fix_test_1_001(void)
+void fix_test_322_001(void)
 {
   int16 result[2] = {0}, expected_result[2] = {0};
 
@@ -93,7 +93,7 @@ void fix_test_1_001(void)
 
   PRINT_ONLY_TEST_ASSERT(INT16);
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(322);
     printf("FIX_VALUE_NoPack" " = %d" ",", testStruct_NoPack.val_int16[0]);
     printf("FIX_VALUE_Packed" " = %d" ":", testStruct_Packed.val_int16[1]);
     TEST_ASSERT_EQUAL_INT16(expected_result[0], result[0]);
@@ -105,14 +105,14 @@ void fix_test_1_001(void)
 }
 
 /**
- * @brief fix_test_2_001
+ * @brief fix_test_323_001
  * @details ПТНУ088 Чтение 16-битного беззнакового параметра
  * @param   testStruct_NoPack.val_uint16 = 1000 - в непакованной структуре
  * @param   testStruct_Packed.val_uint16 = 1000 - в пакованной структуре
  * @return  result = 1000 - значение, полученное из непакованной структуры
  * @return  result = 1000 - значение, полученное из пакованной структуры
  */
-void fix_test_2_001(void)
+void fix_test_323_001(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -128,7 +128,7 @@ void fix_test_2_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(323);
     printf("FIX_VALUE_NoPack" " = %u" ",", testStruct_Packed.val_uint16[0]);
     printf("FIX_VALUE_Packed" " = %u" ":", testStruct_Packed.val_uint16[1]);
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -140,14 +140,14 @@ void fix_test_2_001(void)
 }
 
 /**
- * @brief fix_test_3_001
+ * @brief fix_test_324_001
  * @details ПТНУ089 Чтение 32-битного беззнакового параметра
  * @param   testStruct_NoPack.val_uint32 = 100.000 - в непакованной структуре
  * @param   testStruct_Packed.val_uint32 = 100.000 - в пакованной структуре
  * @return  result = 100.000 - значение, полученное из непакованной структуры
  * @return  result = 100.000 - значение, полученное из пакованной структуры
  */
-void fix_test_3_001(void)
+void fix_test_324_001(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -163,7 +163,7 @@ void fix_test_3_001(void)
   PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(324);
     printf("FIX_VALUE_NoPack" " = %u" ",", testStruct_NoPack.val_uint32[0]);
     printf("FIX_VALUE_Packed" " = %u" ":", testStruct_Packed.val_uint32[1]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
@@ -175,14 +175,14 @@ void fix_test_3_001(void)
 }
 
 /**
- * @brief fix_test_4_001
+ * @brief fix_test_325_001
  * @details ПТНУ081 Копирование параметров типа float
  * @param   testStruct_NoPack.val_float = 42.42f - в непакованной структуре
  * @param   testStruct_Packed.val_float = 42.42f - в пакованной структуре
  * @return  result = 42.42f - значение, полученное из непакованной структуры
  * @return  result = 42.42f - значение, полученное из пакованной структуры
  */
-void fix_test_4_001(void)
+void fix_test_325_001(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -198,7 +198,7 @@ void fix_test_4_001(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(325);
     printf("FIX_VALUE_NoPack" " = %f" ",", testStruct_NoPack.val_float[0]);
     printf("FIX_VALUE_Packed" " = %f" ":", testStruct_Packed.val_float[1]);
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);

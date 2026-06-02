@@ -10,17 +10,17 @@
 void f_inputs_MAIN(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(f_inputs_test_1_001);
-  RUN_TEST(f_inputs_test_1_002);
-  RUN_TEST(f_inputs_test_2_001);
-  RUN_TEST(f_inputs_test_2_002);
-  RUN_TEST(f_inputs_test_2_003);
+  RUN_TEST(f_inputs_test_320_001);
+  RUN_TEST(f_inputs_test_320_002);
+  RUN_TEST(f_inputs_test_321_001);
+  RUN_TEST(f_inputs_test_321_002);
+  RUN_TEST(f_inputs_test_321_003);
 #else
-  f_inputs_test_1_001();
-  f_inputs_test_1_002();
-  f_inputs_test_2_001();
-  f_inputs_test_2_002();
-  f_inputs_test_2_003();
+  f_inputs_test_320_001();
+  f_inputs_test_320_002();
+  f_inputs_test_321_001();
+  f_inputs_test_321_002();
+  f_inputs_test_321_003();
 #endif
 }
 
@@ -30,7 +30,7 @@ void f_inputs_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief f_inputs_test_1_001
+ * @brief f_inputs_test_320_001
  * @details ПТНУ201 Функция расчета оборотов ТК
  *          Тестируем канал измерения оборотов турбокомпрессора, 
  *          1) в режиме "НЕиспользования" канала результирующее значение оборотов не меняется
@@ -40,7 +40,7 @@ void f_inputs_MAIN(void)
  * @return  data_states_table.Ntk_1 = 2000;         Обороты турбокомпрессора после ГДК
  * @return  data_states_table.Ntk_1 = 163.83;       Обороты турбокомпрессора после ГДК
  */
-void f_inputs_test_1_001(void)
+void f_inputs_test_320_001(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -72,7 +72,7 @@ void f_inputs_test_1_001(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(320);
     PRINT_PARAM(m2PSS_ValParams_Ntk_ch_is_use, ":");
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("data_states_table.Ntk_1", expected_result[0], result[0]);
@@ -84,7 +84,7 @@ void f_inputs_test_1_001(void)
 }
 
 /**
- * @brief f_inputs_test_1_002
+ * @brief f_inputs_test_320_002
  * @details ПТНУ202 Расчет оборотов ТК
  *          Тестируем канал измерения оборотов турбокомпрессора, в режиме "использования" канала,
  *          результирующее значение оборотов:
@@ -94,7 +94,7 @@ void f_inputs_test_1_001(void)
  * @return  data_states_table.Ntk_1 = 100;         Обороты турбокомпрессора после ГДК
  * @return  data_states_table.Ntk_1 = 0;           Обороты турбокомпрессора после ГДК
  */
-void f_inputs_test_1_002(void)
+void f_inputs_test_320_002(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -126,7 +126,7 @@ void f_inputs_test_1_002(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(1);
+    PRINT_TITLE(320);
     PRINT_PARAM(m2PSS_ValParams_Ntk_ch_is_use, ":");
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("data_states_table.Ntk_1", expected_result[0], result[0]);
@@ -136,7 +136,7 @@ void f_inputs_test_1_002(void)
 }
 
 /**
- * @brief f_inputs_test_2_001
+ * @brief f_inputs_test_321_001
  * @details ПТНУ202 Функция расчета свободной турбины
  *          Тестируем Канал измерения оборотов свободной турбины, 
  *          1) в режиме "НЕиспользования" канала результирующее значение оборотов не меняется
@@ -146,7 +146,7 @@ void f_inputs_test_1_002(void)
  * @return  data_states_table.Ftm_in_1 = 2000;         Обороты свободной турбины
  * @return  data_states_table.Ftm_in_1 = 163.83;       Обороты свободной турбины
  */
-void f_inputs_test_2_001(void)
+void f_inputs_test_321_001(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -180,7 +180,7 @@ void f_inputs_test_2_001(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(2);
+    PRINT_TITLE(321);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("data_states_table.Ftm_1", expected_result[0], result[0]);
@@ -190,7 +190,7 @@ void f_inputs_test_2_001(void)
 }
 
 /**
- * @brief f_inputs_test_2_002
+ * @brief f_inputs_test_321_002
  * @details ПТНУ202 Функция расчета свободной турбины
  *          Тестируем канал измерения оборотов турбокомпрессора, в режиме "использования" канала,
  *          результирующее значение оборотов:
@@ -200,7 +200,7 @@ void f_inputs_test_2_001(void)
  * @return  data_states_table.Ftm_in_1 = 100;       Обороты свободной турбины
  * @return  data_states_table.Ftm_1 = 1.0;          Обороты Фикм
  */
-void f_inputs_test_2_002(void)
+void f_inputs_test_321_002(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -223,7 +223,7 @@ void f_inputs_test_2_002(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(2);
+    PRINT_TITLE(321);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("data_states_table.Ftm_in_1", expected_result[0], result[0]);
@@ -233,7 +233,7 @@ void f_inputs_test_2_002(void)
 }
 
 /**
- * @brief f_inputs_test_2_003
+ * @brief f_inputs_test_321_003
  * @details ПТНУ202 Функция расчета свободной турбины
  *          Тестируем канал измерения оборотов турбокомпрессора, в режиме "использования" канала,
  *          результирующее значение оборотов:
@@ -243,7 +243,7 @@ void f_inputs_test_2_002(void)
  * @return  data_states_table.Ftm_in_1 = 100;       Обороты свободной турбины
  * @return  data_states_table.Ftm_1 = 0;            Обороты свободной турбины
  */
-void f_inputs_test_2_003(void)
+void f_inputs_test_321_003(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 
@@ -266,7 +266,7 @@ void f_inputs_test_2_003(void)
   PRINT_ONLY_TEST_ASSERT(FLOAT);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(2);
+    PRINT_TITLE(321);
     PRINT_PARAM(m2PSS_ValParams_Ntk_Ftm_ch_is_use, ":");
     TEST_ASSERT_EQUAL_FLOAT(expected_result[0], result[0]);
     PRINT_fRESULT("data_states_table.Ftm_in_1", expected_result[0], result[0]);

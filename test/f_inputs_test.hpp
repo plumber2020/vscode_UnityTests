@@ -23,37 +23,37 @@
  */
 
 
-#define _PROJ_NAME_1     "vikm468332010"
-#define _PTNU_NAME_1     "ПТНУ201"
-#define _FUNC_NAME_1     "calc_Ntk"
+#define _PROJ_NAME_320     "vikm468332010"
+#define _PTNU_NAME_320     "ПТНУ201"
+#define _FUNC_NAME_320     "calc_Ntk"
 
 
-/** f_inputs_test_1
+/** f_inputs_test_320
  *  ПТНУ201 Функция расчета оборотов ТК
  *  ПО должно обеспечивать расчет оборотов ТК в соответствии с логикой:
  *    ЕСЛИ    Канал используется
  *    ТО      Обеспечить расчет в соответствии с ПТНУ202
  *    ИНАЧЕ   Ничего не делать
  */
-static void f_inputs_test_1_001(void);  // ...
-static void f_inputs_test_1_002(void);  // ...
+static void f_inputs_test_320_001(void);  // ...
+static void f_inputs_test_320_002(void);  // ...
 
 //-----------------------------------------------------------------------------
 
-#define _PROJ_NAME_2     "vikm468332010"
-#define _PTNU_NAME_2     "ПТНУ202"
-#define _FUNC_NAME_2     "calc_Ntk"
+#define _PROJ_NAME_321     "vikm468332010"
+#define _PTNU_NAME_321     "ПТНУ202"
+#define _FUNC_NAME_321     "calc_Ntk"
 
-/** f_inputs_test_2
+/** f_inputs_test_321
  *  ПТНУ202 Расчет оборотов ТК
  *  ПО должно обеспечивать расчет оборотов ТК в соответствии с логикой:
  *    ЕСЛИ    Обороты рассчитанные в соответствии с ПТНУ203-205 > 163.83
  *    ТО      Обороты рассчитанные в соответствии с ПТНУ203-205 = 0
  *    ИНАЧЕ   Сохранить обороты рассчитанные по ПТНУ203-205
  */
-static void f_inputs_test_2_001(void);  // ...
-static void f_inputs_test_2_002(void);  // ...
-static void f_inputs_test_2_003(void);  // ...
+static void f_inputs_test_321_001(void);  // ...
+static void f_inputs_test_321_002(void);  // ...
+static void f_inputs_test_321_003(void);  // ...
 
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -119,6 +119,5 @@ uint8_t TESTING_calc_freq(uint8_t ch_num, float *rpms, float *Lkr)
   }
   return 1;
 }
-
 
 #endif  // _FINPUTS_TEST_HPP_

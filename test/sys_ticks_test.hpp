@@ -19,10 +19,10 @@
  * ----------------------------------------------------------------------------
  * Номер требования	  Тестируемая функция
  * ----------------------------------------------------------------------------
- * ПТНУ134            get_ms_value
- * ПТНУ003            tmr_sys_ticks_init
- * ПТНУ396            tmr_sys_ticks_post_irq_handler
- * ПТНУ183            wait
+ * ПТНУ134            get_ms_value                             685
+ * ПТНУ003            tmr_sys_ticks_init                       686
+ * ПТНУ396            tmr_sys_ticks_post_irq_handler           687
+ * ПТНУ183            wait                                     688
  * ----------------------------------------------------------------------------
  */
 ///////////////////////////////////////////////////////////////////////////////
@@ -32,22 +32,22 @@ extern volatile uint32_t ms_cnt;
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#define _PROJ_NAME_1     "vikm468332010"
-#define _PTNU_NAME_1     "ПТНУ134"
-#define _FUNC_NAME_1     "get_ms_value"
+#define _PROJ_NAME_685     "vikm468332010"
+#define _PTNU_NAME_685     "ПТНУ134"
+#define _FUNC_NAME_685     "get_ms_value"
 
 /** sys_ticks_test_1
  *  ПТНУ134            Функция выдачи значения миллисекунд
  *  ПО должно обеспечивать выдачу значения миллисекунд в соответствии с логикой:
  *  Вернуть значение ms_cnt
  */
-static void sys_ticks_test_1_001(void); // Проверка ...
+static void sys_ticks_test_685_001(void); // Проверка ...
 
 //-----------------------------------------------------------------------------
 
-#define _PROJ_NAME_2     "vikm468332010"
-#define _PTNU_NAME_2     "ПТНУ003"
-#define _FUNC_NAME_2     "tmr_sys_ticks_init"
+#define _PROJ_NAME_686     "vikm468332010"
+#define _PTNU_NAME_686     "ПТНУ003"
+#define _FUNC_NAME_686     "tmr_sys_ticks_init"
 
 /** sys_ticks_test_2
  *  ПТНУ003            Инициализация системного таймера
@@ -67,13 +67,13 @@ static void sys_ticks_test_1_001(void); // Проверка ...
  *            «Таймеры общего назначения» спецификации 1986ВЕ1Т.
 
  */
-static void sys_ticks_test_2_001(void);  // Проверка ...
+static void sys_ticks_test_686_001(void);  // Проверка ...
 
 //-----------------------------------------------------------------------------
 
-#define _PROJ_NAME_3     "vikm468332010"
-#define _PTNU_NAME_3     "ПТНУ396"
-#define _FUNC_NAME_3     "tmr_sys_ticks_post_irq_handler"
+#define _PROJ_NAME_687     "vikm468332010"
+#define _PTNU_NAME_687     "ПТНУ396"
+#define _FUNC_NAME_687     "tmr_sys_ticks_post_irq_handler"
 
 /** sys_ticks_test_3
  *  ПТНУ396            Функция пост-обработки прерываний системного таймера
@@ -81,13 +81,13 @@ static void sys_ticks_test_2_001(void);  // Проверка ...
  *  Сформировать системные тики по прерываниям таймера, используемого в качестве системного
 
  */
-static void sys_ticks_test_3_001(void);  // Проверка ...
+static void sys_ticks_test_687_001(void);  // Проверка ...
 
 //-----------------------------------------------------------------------------
 
-#define _PROJ_NAME_4     "vikm468332010"
-#define _PTNU_NAME_4     "ПТНУ183"
-#define _FUNC_NAME_4     "wait"
+#define _PROJ_NAME_688     "vikm468332010"
+#define _PTNU_NAME_688     "ПТНУ183"
+#define _FUNC_NAME_688     "wait"
 
 /** sys_ticks_test_4
  *  ПТНУ183            Функция формирования задержки кратной 1 мс
@@ -96,7 +96,7 @@ static void sys_ticks_test_3_001(void);  // Проверка ...
  *  ТО    : Продолжить ожидание 
  *  ИНАЧЕ : Завершить выполнение
  */
-static void sys_ticks_test_4_001(void); // Проверка ...
+static void sys_ticks_test_688_001(void); // Проверка ...
 
 
 ///////////////////////////////////////////////////////////////////////////////
