@@ -11,6 +11,8 @@
 #include "sys_ticks_test.h"
 #include "f_inputs_test.h"
 #include "fix_test.h"
+#include "idc_test.h"
+#include "tmr_cap_test.h"
 
 
 void setUp(void) {
@@ -31,6 +33,9 @@ int main(void)
     sys_ticks_MAIN();
     fix_MAIN();
     f_inputs_MAIN();
+
+    idc_MAIN();
+    tmr_cap_MAIN();
 
     return UNITY_END();
 }

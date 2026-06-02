@@ -8,7 +8,7 @@
 #include "../../common/mcu/ve1t/drivers/port.h"
 
 #include "tmr_cap.h"
-
+#if(0)
 /*------------------------------------------------------------------------------
         Локальные определения
 -------------------------------------------------------------------------------*/
@@ -922,3 +922,4 @@ uint8_t calc_freq(uint8_t ch_num, float *rpms, float *Lkr)
 	
 	return 1; //cap_data_rpms[ch_num - 3].rpms;
 }
+#endif
