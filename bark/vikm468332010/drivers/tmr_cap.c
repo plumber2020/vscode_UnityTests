@@ -85,53 +85,53 @@ static tmr_cap_data cap_data_rpms[2];
 *@fn static void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
 *@brief Функция инициализации структуры настройки каналов таймера
 */
-static void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct);
+statical void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct);
 /*!
 *@fn static void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
 *@brief Функция иницализации канала таймера
 */
-static void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct);
+statical void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct);
 /*!
 *@fn static void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags)
 *@brief Функция сброса флагов таймера
 */
-static void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags);
+statical void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags);
 /*!
 *@fn static void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState)
 *@brief Функция смены состояния таймера
 */
-static void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState);
+statical void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState);
 /*!
 *@fn static void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, FunctionalState NewState)
 *@brief Функция настройки прерываний таймера
 */
-static void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, FunctionalState NewState);
+statical void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, FunctionalState NewState);
 /*!
 *@fn static uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel)
 *@brief Функция получения результата захвата частоты каналом таймера
 */
-static uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel);
+statical uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel);
 
 /*!
 *@fn static void tmr_cap_ch3_port_init(void)
 *@brief Функция инициализации линий ввода/вывода порта 3-го канала 3-го таймера микроконтроллера
 */
-static void tmr_cap_ch3_port_init(void);
+statical void tmr_cap_ch3_port_init(void);
 /*!
 *@fn static void tmr_cap_ch4_port_init(void)
 *@brief Функция инициализации линий ввода/вывода порта 4-го канала 3-го таймера микроконтроллера
 */
-static void tmr_cap_ch4_port_init(void);
+statical void tmr_cap_ch4_port_init(void);
 /*!
 *@fn static void tmr_cap_ch3_init(void)
 *@brief Функция инициализации 3-го канала 3-го таймера микроконтроллера
 */
-static void tmr_cap_ch3_init(void);
+statical void tmr_cap_ch3_init(void);
 /*!
 *@fn static void tmr_cap_ch4_init(void)
 *@brief Функция инициализации 4-го канала 3-го таймера микроконтроллера
 */
-static void tmr_cap_ch4_init(void);
+statical void tmr_cap_ch4_init(void);
 
 
 /*------------------------------------------------------------------------------
@@ -145,7 +145,7 @@ static void tmr_cap_ch4_init(void);
 *@param TIMER_ChnInitTypeDef *TIMER_ChnInitStruct - указатель на инициализируемую структуру настройки канала таймера
 *@return нет
 */
-static void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
+void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
 {
   TIMER_ChnInitStruct->TIMER_CH_Number          = TIMER_CHANNEL1;
   TIMER_ChnInitStruct->TIMER_CH_Mode            = TIMER_CH_MODE_PWM;
@@ -167,7 +167,7 @@ static void TIMER_ChnStructInit(TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
 *@param const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct - указатель на структуру инициализации канала таймера
 *@return нет
 */
-static void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
+void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef *TIMER_ChnInitStruct)
 {
   /* Локальные переменные */
   uint32_t tmpreg_CH_Number;
@@ -210,17 +210,17 @@ static void TIMER_ChnInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnInitTypeDef 
 *@param TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct - указатель на иницализируемую структуру
 *@return
 */
-static void TIMER_ChnOutStructInit(TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct)
+void TIMER_ChnOutStructInit(TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct)
 {
-  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Polarity = TIMER_CHOPolarity_NonInverted;
-  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Source = TIMER_CH_OutSrc_Only_0;
-  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Mode = TIMER_CH_OutMode_Input;
-  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Polarity = TIMER_CHOPolarity_NonInverted;
-  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Source = TIMER_CH_OutSrc_Only_0;
-  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Mode = TIMER_CH_OutMode_Input;
-  TIMER_ChnOutInitStruct->TIMER_CH_DTG_MainPrescaler = 0;
-  TIMER_ChnOutInitStruct->TIMER_CH_DTG_AuxPrescaler = 0;
-  TIMER_ChnOutInitStruct->TIMER_CH_DTG_ClockSource = TIMER_CH_DTG_ClkSrc_TIMER_CLK;
+  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Polarity    = TIMER_CHOPolarity_NonInverted;
+  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Source      = TIMER_CH_OutSrc_Only_0;
+  TIMER_ChnOutInitStruct->TIMER_CH_DirOut_Mode        = TIMER_CH_OutMode_Input;
+  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Polarity    = TIMER_CHOPolarity_NonInverted;
+  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Source      = TIMER_CH_OutSrc_Only_0;
+  TIMER_ChnOutInitStruct->TIMER_CH_NegOut_Mode        = TIMER_CH_OutMode_Input;
+  TIMER_ChnOutInitStruct->TIMER_CH_DTG_MainPrescaler  = 0;
+  TIMER_ChnOutInitStruct->TIMER_CH_DTG_AuxPrescaler   = 0;
+  TIMER_ChnOutInitStruct->TIMER_CH_DTG_ClockSource    = TIMER_CH_DTG_ClkSrc_TIMER_CLK;
 }
 
 /*!
@@ -229,7 +229,7 @@ static void TIMER_ChnOutStructInit(TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStru
 *@param const TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct - указатель на структуру инициализации канала таймера
 *@return нет
 */
-static void TIMER_ChnOutInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct)
+void TIMER_ChnOutInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnOutInitTypeDef *TIMER_ChnOutInitStruct)
 {
   /* Локальные переменные */
   uint32_t tmpreg_CH_Number;
@@ -260,7 +260,7 @@ static void TIMER_ChnOutInit(MDR_TIMER_TypeDef *TIMERx, const TIMER_ChnOutInitTy
 *@param uint32_t Flags - сбрасываемый флаг
 *@return нет
 */
-static void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags)
+void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags)
 {
   TIMERx->STATUS = ~Flags;
 }
@@ -271,7 +271,7 @@ static void TIMER_ClearITPendingBit(MDR_TIMER_TypeDef* TIMERx, uint32_t Flags)
 *@param FunctionalState NewState - новое состояние таймера
 *@return нет
 */
-static void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState)
+void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState)
 {
   /* Локальные переменные */
   uint32_t tmpreg_CNTRL;
@@ -297,7 +297,7 @@ static void TIMER_Cmd(MDR_TIMER_TypeDef* TIMERx, FunctionalState NewState)
 *@param FunctionalState NewState - новое состояние прерывания
 *@return нет
 */
-static void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, FunctionalState NewState)
+void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, FunctionalState NewState)
 {
   /* Локальные переменные */
   uint32_t tmpreg_IE;
@@ -322,7 +322,7 @@ static void TIMER_ITConfig(MDR_TIMER_TypeDef* TIMERx, uint32_t TIMER_IT, Functio
 *@param uint32_t Flag - флаг, состояние которого запрашивается
 *@return состояние флага таймера
 */
-static FlagStatus TIMER_GetFlagStatus(MDR_TIMER_TypeDef* TIMERx, uint32_t Flag)
+FlagStatus TIMER_GetFlagStatus(MDR_TIMER_TypeDef* TIMERx, uint32_t Flag)
 {
   /* Локальные переменные */
   FlagStatus bitstatus;
@@ -345,7 +345,7 @@ static FlagStatus TIMER_GetFlagStatus(MDR_TIMER_TypeDef* TIMERx, uint32_t Flag)
 *@param uint32_t Channel - номер канала таймера, результат захвата в котором запрашивается
 *@return результат захвата
 */
-static uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel)
+uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel)
 {
   /* Локальные переменные */
   __IO uint32_t *tmpreg_CCRx;
@@ -365,7 +365,7 @@ static uint32_t TIMER_GetChnCapture(MDR_TIMER_TypeDef* TIMERx, uint32_t Channel)
 *@param нет
 *@return нет
 */
-static void tmr_cap_ch3_port_init(void)
+void tmr_cap_ch3_port_init(void)
 {
   MDR_RST_CLK->PER_CLOCK |= TMR_CAP_PORT_ENABLE;
   TMR_CAP_PortInit.PORT_FUNC = TMR_CAP_PORT_FUNC;
@@ -384,7 +384,7 @@ static void tmr_cap_ch3_port_init(void)
 *@param нет
 *@return нет
 */
-static void tmr_cap_ch4_port_init(void)
+void tmr_cap_ch4_port_init(void)
 {
   MDR_RST_CLK->PER_CLOCK |= TMR_CAP_PORT_ENABLE;
   TMR_CAP_PortInit.PORT_FUNC = TMR_CAP_PORT_FUNC;
@@ -402,7 +402,7 @@ static void tmr_cap_ch4_port_init(void)
 *@param нет
 *@return нет
 */
-static void tmr_cap_ch3_init(void)
+void tmr_cap_ch3_init(void)
 {
   /* Сначала инициализирую порт канала таймера */
   tmr_cap_ch3_port_init();
@@ -414,7 +414,7 @@ static void tmr_cap_ch3_init(void)
   /* Режим канала - захват */
   TMR_CAP_ChnInit.TIMER_CH_Mode = TIMER_CH_MODE_CAPTURE;
   /* Передний фронт импульса */
-//  TMR_CAP_ChnInit.TIMER_CH_EventSource = TIMER_CH_EvSrc_PE;
+  // TMR_CAP_ChnInit.TIMER_CH_EventSource = TIMER_CH_EvSrc_PE;
   TMR_CAP_ChnInit.TIMER_CH_EventSource = TIMER_CH_EvSrc_NE;
   TIMER_ChnInit(TMR_CAP, &TMR_CAP_ChnInit);
   
@@ -438,7 +438,7 @@ static void tmr_cap_ch3_init(void)
 *@param нет
 *@return нет
 */
-static void tmr_cap_ch4_init(void)
+void tmr_cap_ch4_init(void)
 {
   /* Сначала инициализирую порт канала таймера */
   tmr_cap_ch4_port_init();

@@ -2,18 +2,19 @@
 #define TEST_HELPER_H
 
 #ifndef ENGINE_MODEL_CPP_
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/mainDefs.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/variables.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/msg_defs.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/low_level/d_outputs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/ctrl_engine/Control/mainDefs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/ctrl_engine/Control/variables.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/msg_defs.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/d_outputs.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\common/mcu/ve1t/drivers/port.h"
 
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/coolspin.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\app/ctrl_engine/Control/timers.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/dac.h"
-  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010\\drivers/sys_ticks.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/ctrl_engine/Control/coolspin.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/ctrl_engine/Control/timers.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/drivers/dac.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/drivers/sys_ticks.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/low_level/f_inputs.h"
   #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/app/mem/fix.h"
+  #include "U:\\bark-5v-Ver_1.0(2)_work\\vikm468332010/drivers/tmr_cap.h"
 #else
   #include "vikm468332010/app/ctrl_engine/Control/mainDefs.h"
   #include "vikm468332010/app/ctrl_engine/Control/variables.h"
@@ -27,6 +28,7 @@
   #include "vikm468332010/drivers/sys_ticks.h"
   #include "vikm468332010/app/low_level/f_inputs.h"
   #include "vikm468332010/app/mem/fix.h"
+  #include "vikm468332010/drivers/tmr_cap.h"
 #endif
 
 #include <stdio.h>
