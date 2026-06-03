@@ -61,7 +61,7 @@ void DAC_test_288_001(void)
   #if !defined(coverageTest)
     PRINT_TITLE(288);
     PRINT_PARAM(DAC_CHANNEL, ",");
-    PRINT_PARAM(DAC_CODE, ",");
+    PRINT_PARAM(DAC_CODE, ":");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
@@ -104,7 +104,7 @@ void DAC_test_288_002(void)
   #if !defined(coverageTest)
     PRINT_TITLE(288);
     PRINT_PARAM(DAC_CHANNEL, ",");
-    PRINT_PARAM(DAC_CODE, ",");
+    PRINT_PARAM(DAC_CODE, ":");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
     TEST_ASSERT_EQUAL_UINT32(expected_result[1], result[1]);
@@ -141,7 +141,7 @@ void DAC_test_289_001(void)
   #if !defined(coverageTest)
     PRINT_TITLE(289);
     PRINT_PARAM(DAC_CHANNEL, ",");
-    PRINT_PARAM(DAC_CODE, ",");
+    PRINT_PARAM(DAC_CODE, ":");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("MDR_DAC->DAC1_DATA", expected_result[0], result[0]);
   #endif
@@ -176,7 +176,7 @@ void DAC_test_289_002(void)
   #if !defined(coverageTest)
     PRINT_TITLE(289);
     PRINT_PARAM(DAC_CHANNEL, ",");
-    PRINT_PARAM(DAC_CODE, ",");
+    PRINT_PARAM(DAC_CODE, ":");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
     PRINT_RESULT("MDR_DAC->DAC2_DATA", expected_result[0], result[0]);
   #endif

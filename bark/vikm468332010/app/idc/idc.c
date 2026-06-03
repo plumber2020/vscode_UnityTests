@@ -9,13 +9,18 @@
 #include "crc.h"
 #include "idc.h"
 #include "commio.h"
+
+#if(0)
 #include "../ctrl_engine/Control/narabotka.h"
 //#include "../narab/Narab_api.h"
 #include "../narab/Ring2.h"
 #include "../ctrl_engine/Control/messages.h"
-#include "../../../common/mcu/ve1t/drivers/uart.h"
 #include "../../app/low_level/msg_defs.h"
 #include "../../app/bhd_io/Bxd_act.h"
+#endif
+
+#include "../../../common/mcu/ve1t/drivers/uart.h"
+
 
 /*------------------------------------------------------------------------------
         Локальные определения

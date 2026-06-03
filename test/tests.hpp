@@ -59,6 +59,7 @@
 
 #define PRINT_TITLE_HELPER(P,T,F)   printf(P ":" T ":" F ":")
 #define PRINT_TITLE(n)              PRINT_TITLE_HELPER(_PROJ_NAME_##n,_PTNU_NAME_##n,_FUNC_NAME_##n)
+#define PRINT_VALUE(DATA,SEP)       printf(#DATA " = %u" SEP, DATA)
 #define PRINT_PARAM(ELEM,SEP)       printf(#ELEM " = %u" SEP, _tested_param[ELEM])
 #define PRINT_RESULT(STR,E,R)       printf(STR ": expect_Running = %u:", E); \
                                     printf(STR ": result_Running = %u:", R)
