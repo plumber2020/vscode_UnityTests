@@ -237,7 +237,7 @@ typedef struct
   uint16_t TIMER_CH_CCR_UpdateMode;
   uint16_t TIMER_CH_CCR1_Ena;
   uint16_t TIMER_CH_CCR1_EventSource;
-}TIMER_ChnInitTypeDef;
+} TIMER_ChnInitTypeDef;
 
 /*!
 *@struct
@@ -255,8 +255,7 @@ typedef struct
   uint16_t TIMER_CH_DTG_MainPrescaler;
   uint16_t TIMER_CH_DTG_AuxPrescaler;
   uint16_t TIMER_CH_DTG_ClockSource;
-}
-TIMER_ChnOutInitTypeDef;
+} TIMER_ChnOutInitTypeDef;
 
 /*!
 *@struct tmr_cap_data
@@ -272,8 +271,7 @@ typedef struct _tmr_cap_data
   uint16_t calls_cnt;       /* Счетчик вызовов функции расчета при низких частотах */
   float rpms;               /* Расчитанное значение оборотов в процентах */
   bool flag_over;           /* Флаг переполнения буфера результатов захвата */
-}
-tmr_cap_data;
+} tmr_cap_data;
 
 /*-----------------------------------------------------------------------------
             Внешние переменные
