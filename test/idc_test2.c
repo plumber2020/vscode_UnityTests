@@ -1,0 +1,94 @@
+/**
+ * @file idc_test2.c
+ * @brief Функция тестирования функций обмена с ИДК
+ * 
+ */
+#include "idc_test.h"
+#include "idc_test2.hpp"
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//send_data_to_idc
+
+void idc_test_384_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t virt_pack_num;
+  //ACT
+  send_data_to_idc(virt_pack_num);
+  //ASSERT
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//set_virtual_channel_data
+
+
+void idc_test_385_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t *src;
+  uint16_t lenght;
+  uint8_t pack_type;
+  //ACT
+  set_virtual_channel_data(src, lenght, pack_type);
+  //ASSERT
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//start_send_data_idc
+
+
+void idc_test_386_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  //ACT
+  start_send_data_idc();
+  //ASSERT
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//uart_post_irq_handler
+
+
+void idc_test_387_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t data;
+  //ACT
+  uart_post_irq_handler(data);
+  //ASSERT
+}
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+//write_ram
+
+
+void idc_test_388_001(void)
+{
+  uint16 result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t start; 
+  uint8_t *data;
+  uint16_t lenght;
+  //ACT
+  write_ram(start, data, lenght);
+  //ASSERT
+}

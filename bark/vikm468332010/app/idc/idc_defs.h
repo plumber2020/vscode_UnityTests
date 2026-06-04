@@ -35,7 +35,7 @@ typedef enum
   /*Выбор модулей*/
   SELECT_MODULE_1 = 0x78,         /* Выбор 1-й структуры */
   SELECT_MODULE_2,                /* Выбор 2-й структуры */
-}IDC_COMMANDS;
+} IDC_COMMANDS;
 
 /*!
 *@enum DEVICE_NUMBERS
@@ -46,7 +46,7 @@ typedef enum
   MODULE_ID_1 = 0x0,              /* 1-я структура */
   MODULE_ID_2,                    /* 2-я структура, если есть */
   MODULE_ID_3,
-}DEVICE_NUMBERS;
+} DEVICE_NUMBERS;
 
 #pragma push
 #pragma pack(1)
@@ -58,7 +58,7 @@ typedef struct _PSS_ptr_t
 {
   uint8_t *data;
   uint16_t lenght;
-}PSS_ptr_t;
+} PSS_ptr_t;
 #pragma pop
 
 #pragma push
