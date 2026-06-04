@@ -7,16 +7,20 @@
 #include "idc_test3.hpp"
 
 
+extern uint8_t RcvBuffer[];
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
+
+#define PRESET_LENGTH_BUF(val)  \
+  uint16_t length_buf = val;    \
+  RcvBuffer[(buf-2)&(UART_RXD_SIZE-1)] = length_buf & 0xff; \
+  RcvBuffer[(buf-1)&(UART_RXD_SIZE-1)] = length_buf >> 8; 
+
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 //Check_SNP_size
-
-//запись 2-х битов поля размер в буфер RcvBuffer
-#define PRESET_LENGTH_BUF(val)  \
-  uint16_t length_buf = val;    \
-	extern uint8_t RcvBuffer[];   \
-  RcvBuffer[(buf-2)&(UART_RXD_SIZE-1)] = length_buf & 0xff; \
-  RcvBuffer[(buf-1)&(UART_RXD_SIZE-1)] = length_buf >> 8; 
 
 
 /**
@@ -361,7 +365,6 @@ void idc_test_380_002(void)
   //ACT
   PRESET_CODE_IN_RcvBuffer(code,1,0);
   result[0] = do_command(RbGetP, lenght);
-
   PRESET_CODE_IN_RcvBuffer(code,0x8E,0x03);
   result[1] = do_command(RbGetP, lenght);
 
@@ -574,23 +577,79 @@ void idc_test_380_007(void)
 /**
  * @brief idc_test_380_008 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверка команды записи параметров в ОЗУ, прохождение проверки размера SNP
- * @param 
- * @param 
- * @param 
- * @return
+ * @param RbGetP = 0x4f - указатель на выбираемый байт данных в кольцевом буфере
+ * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
+ * @param code   = 0x53 - код команды SET_RAM_DATA
+ * @return result: Код команды
  */
 void idc_test_380_008(void)
 {
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t RbGetP = 0x4f;   //ввод
+  uint16_t lenght = 0xf0d0; //ввод
+  uint8_t code = SET_RAM_DATA; 
+
+  //ACT
+  PRESET_CODE_IN_RcvBuffer(code,0x8E,0x03);
+  result[0] = do_command(RbGetP, lenght);
+
+  //ASSERT
+  expected_result[0] = code;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(380);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(lenght, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("do_command(RbGetP, lenght)", expected_result[0], result[0]);
+  #endif
+
 }
 
 /**
  * @brief idc_test_380_009 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверка пустого кода команды, некорректного кода команды
- * @param 
- * @param 
- * @param 
- * @return
+ * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
+ * @param code_1 = 0x0  - код пустого кода команды
+ * @param code_2 = 0x55 - код некорректного кода команды
+ * @return result: Код команды
  */
 void idc_test_380_009(void)
 {
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint16_t RbGetP = 0x0;   //ввод
+  uint16_t lenght = 0xf0d0; //ввод
+  uint8_t code_empty = 0x0; // код пустого кода команды
+  uint8_t code_wrong = 0x55; // код некорректного кода команды
+
+  //ACT
+  PRESET_CODE_IN_RcvBuffer(code_empty,0x0,0x0);
+  result[0] = do_command(RbGetP, lenght);
+  PRESET_CODE_IN_RcvBuffer(code_wrong,0x1,0x0);
+  result[1] = do_command(RbGetP, lenght);
+
+  //ASSERT
+  expected_result[0] = code_empty;
+  expected_result[1] = code_wrong;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(380);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(lenght, ",");
+    PRINT_VALUE(code_empty, ",");
+    PRINT_VALUE(code_wrong, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("do_command(RbGetP, lenght)", expected_result[0], result[0]);
+    TEST_ASSERT_EQUAL_UINT16(expected_result[1], result[1]);
+    PRINT_RESULT("do_command(RbGetP, lenght)", expected_result[1], result[1]);
+  #endif
+
 }

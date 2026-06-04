@@ -7,39 +7,497 @@
 #include "idc_test1.hpp"
 
 
+extern uint8_t RcvBuffer[];
+extern uint16_t RbPutP;
+extern uint16_t RbGetP;
+extern uint16_t virtual_pack_number;
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
+
+#define PRESET_1_CODE_IN_RcvBuffer(CODE, _GET_, _PUT_)  \
+  RbGetP = _GET_;                                       \
+  RbPutP = _PUT_;                                       \
+  RcvBuffer[RbGetP] = CODE;
+
+#define PRESET_2_CODE_IN_RcvBuffer(CODE, _GET_, _PUT_)  \
+  RbGetP = _GET_;                                       \
+  RbPutP = _PUT_;                                       \
+  RcvBuffer[RbGetP] = START_OF_FRAME;                   \
+  RcvBuffer[RbGetP+1] = CODE;
+
+
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 //find_command
 
+/**
+ * @brief idc_test_381_001 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка получения 4 байт
+ * @param RbGetP = 0x04 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x06 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x55 - содержимое байта пакета START_OF_FRAME
+ * @return result: Наличие ошибки
+ */
 void idc_test_381_001(void)
 {
-  uint16 result[2] = {0}, expected_result[2] = {0};
+  uint16_t result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
-  uint16 res;
+  uint8_t code = START_OF_FRAME; 
+  PRESET_1_CODE_IN_RcvBuffer(code, 0x04, 0x06);
+
   //ACT
-  res = find_command();
+  result[0] = find_command();
+
   //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
 }
 
+/**
+ * @brief idc_test_381_002 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка получения 4 байт, Проверка получения 7 байт
+ * @param RbGetP = 0x04 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x09 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x51 - содержимое байта пакета 
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_002(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x51; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x04, 0x09);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_003 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка команды 0x51
+ * @param RbGetP = 0x04 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x0F - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x51 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_003(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x51; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x04, 0x0F);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_004 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка получения 6 байт при коде команды 0x81 
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x05 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x81 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_004(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x81; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x05);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_005 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка команды 0x81
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x07 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x81 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_005(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x81; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x07);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_006 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка получения 8 байт при коде команды 0x80
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x07 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x80 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_006(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x80; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x07);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_007 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка команды 0x80
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x09 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x80 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_007(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x80; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x09);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_381_008 - ПТНУ286 Функция проверки команд от ИДК
+ * @details Проверка обеспечения обработки команды от ИДК
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x09 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x56 - содержимое байта пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_381_008(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x56; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x09);
+
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(381);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+///////////////////////////////////////////////////////////////////////////////////
+
+
+/**
+ * @brief idc_test_382_001 - Проверка получения данных от ИДК 
+ * @details Проверка определения доступности полного пакета на основе полученной длины
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x09 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x53 - содержимое байта пакета
+ * @param RcvBuffer[0x02] = 0xFF - младший байт длины пакета
+ * @param RcvBuffer[0x03] = 0xFF - старший байт длины пакета
+ * @return result: Наличие ошибки
+ */
 void idc_test_382_001(void)
 {
-  uint16 result[2] = {0}, expected_result[2] = {0};
+  uint16_t result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
-  uint16 res;
+  uint8_t code = 0x53; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x09);
+  RcvBuffer[RbGetP+2] = 0xFF; // младший байт длины (Lenght)
+  RcvBuffer[RbGetP+3] = 0xFF; // старший байт длины (Lenght)
+
   //ACT
-  res = find_command();
+  result[0] = find_command();
+
   //ASSERT
+  expected_result[0] = 0; //  = error
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(382);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
 }
 
-void idc_test_383_001(void)
+/**
+ * @brief idc_test_382_002 - Проверка получения данных от ИДК 
+ * @details Проверка прохождения проверки контрольной суммы для 0 и обработки команды
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x05 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x53 - содержимое байта пакета
+ * @param RcvBuffer[0x02] = 0x02 - младший байт длины пакета
+ * @param RcvBuffer[0x03] = 0x00 - старший байт длины пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_382_002(void)
 {
-  uint16 result[2] = {0}, expected_result[2] = {0};
+  uint16_t result[2] = {0}, expected_result[2] = {0};
 
   //ARRANGE
-  uint16 res;
+  uint8_t code = 0x53; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x08);
+  RcvBuffer[RbGetP+2] = 0x02; // младший байт длины (Lenght)
+  RcvBuffer[RbGetP+3] = 0x00; // старший байт длины (Lenght)
+  RcvBuffer[RbGetP+4] = 0x00; // младший байт контрольной суммы (CRC)
+  RcvBuffer[RbGetP+5] = 0x00; // старший байт контрольной суммы (CRC)
+    
   //ACT
-  res = find_command();
+  result[0] = find_command();
+
   //ASSERT
+  expected_result[0] = 83; //  (CRC)
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(382);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_382_003 - Проверка получения данных от ИДК 
+ * @details Проверка непрохождения сравнения контрольной суммы
+ * @param RbGetP = 0x00 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x05 - указатель на помещаемый из приемника UART в буфер байт
+ * @param code = 0x53 - содержимое байта пакета
+ * @param RcvBuffer[0x02] = 0x00 - младший байт длины пакета
+ * @param RcvBuffer[0x03] = 0x00 - старший байт длины пакета
+ * @return result: Наличие ошибки
+ */
+void idc_test_382_003(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+
+  //ARRANGE
+  uint8_t code = 0x53; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x00, 0x05);
+  RcvBuffer[RbGetP+2] = 0x00; // младший байт длины (Lenght)
+  RcvBuffer[RbGetP+3] = 0x00; // старший байт длины (Lenght)
+  RcvBuffer[RbGetP+4] = 0x01; // младший байт контрольной суммы (CRC)
+  RcvBuffer[RbGetP+5] = 0x00; // старший байт контрольной суммы (CRC)
+    
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0; //  (CRC)
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(382);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(code, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+///////////////////////////////////////////////////////////////////////////////////
+
+
+/**
+ * @brief idc_test_383_001 - Команды поступающие в БАРК от ИДК
+ * @details Проверка формирования данных виртуального канала ИДК
+ * @param RbGetP = 0x5 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x5 - указатель на помещаемый из приемника UART в буфер байт
+ * @param virtual_pack_number = 1 - Номер очередного виртуального канала
+ * @return virtual_pack_number: Номер очередного виртуального канала
+ */
+void idc_test_383_001(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+  uint16_t virtual_pack_number_s;
+
+  //ARRANGE
+  uint8_t code = 0x0; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x05, 0x05);
+  virtual_pack_number = 1;
+  virtual_pack_number_s = virtual_pack_number;
+    
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(383);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(virtual_pack_number, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
+}
+
+/**
+ * @brief idc_test_383_002 - Команды поступающие в БАРК от ИДК
+ * @details Проверка отсутстия действий при отсутствии данных
+ * @param RbGetP = 0x5 - указатель на выбираемый байт данных в кольцевом буфере
+ * @param RbPutP = 0x4 - указатель на помещаемый из приемника UART в буфер байт
+ * @param virtual_pack_number = 1 - Номер очередного виртуального канала
+ * @return virtual_pack_number: Номер очередного виртуального канала
+ */
+void idc_test_383_002(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+  uint16_t virtual_pack_number_s;
+
+  //ARRANGE
+  uint8_t code = 0x0; 
+  PRESET_2_CODE_IN_RcvBuffer(code, 0x05, 0x04);
+  virtual_pack_number = 1;
+  virtual_pack_number_s = virtual_pack_number;
+    
+  //ACT
+  result[0] = find_command();
+
+  //ASSERT
+  expected_result[0] = 0;
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(383);
+    PRINT_VALUE(RbGetP, ",");
+    PRINT_VALUE(RbPutP, ",");
+    PRINT_VALUE(virtual_pack_number, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_RESULT("find_command()", expected_result[0], result[0]);
+  #endif
+
 }
