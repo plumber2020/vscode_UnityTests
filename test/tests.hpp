@@ -40,10 +40,12 @@
 #endif
 
 #ifdef ONLY_TEST_ASSERT
-#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)                               \
-    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[0], result[0]);       \
-    TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[1], result[1]);       \
+#define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)            \
+    TEST_ASSERT_EQUAL_ ## ASSERTTYPE _ARRAY(          \
+        expected_result, result, ARRAY_SIZE(result)); \
     return;
+    // TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[0], result[0]);       \
+    // TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[1], result[1]);       \
 #else
 #define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE) 
 #endif
@@ -69,6 +71,10 @@
                                     printf(STR ": result_Running = %u:", R)
 #define PRINT_fRESULT(STR,E,R)      printf(STR ": expect_Running = %f:", E); \
                                     printf(STR ": result_Running = %f:", R)
+#define PRINT_xRESULT(STR,E,R)      printf(STR ": expect_Running = %x:", E); \
+                                    printf(STR ": result_Running = %x:", R)
+#define PRINT_pRESULT(STR,E,R)      printf(STR ": expect_Running = %p:", E); \
+                                    printf(STR ": result_Running = %p:", R)
 
 ///////////////////////////////////////////////////////////////////////////////
 #ifndef ENGINE_MODEL_CPP_
