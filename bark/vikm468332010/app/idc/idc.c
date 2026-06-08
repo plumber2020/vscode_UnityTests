@@ -100,7 +100,7 @@ extern void* mem_cpy(void *to, void *from, uint16_t size);
 *@var static uint16_t virtual_pack_number
 @brief Номер очередного виртуального канала
 */
-static uint16_t virtual_pack_number = 0;
+statical uint16_t virtual_pack_number = 0;
 
 /*!
 *@var static VirtualPackageHeader vph
@@ -112,7 +112,7 @@ static VirtualPackageHeader vph;
 *@var static uint8_t* p_vph
 *@brief Указатель на заголовок пакета виртуального канала
 */
-static uint8_t *p_vph = (uint8_t *)&vph;
+statical uint8_t *p_vph = (uint8_t *)&vph;
 
 /*!
 *@var static uint8_t type_of_pkg

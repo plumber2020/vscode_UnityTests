@@ -44,37 +44,41 @@
     TEST_ASSERT_EQUAL_ ## ASSERTTYPE _ARRAY(          \
         expected_result, result, ARRAY_SIZE(result)); \
     return;
+    /*
     // TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[0], result[0]);       \
     // TEST_ASSERT_EQUAL_##ASSERTTYPE(expected_result[1], result[1]);       \
+    */
 #else
 #define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE) 
 #endif
 
 ///////////////////////////////////////////////////////////////////////////////
 
-#define RESET_TESTED()              reset_tested_param()
-#define SETUP_TESTED()              setup_tested_param()
-#define UPDATE_TESTED()             update_tested_output_param()
-#define GET_TESTED(PARAM)           (UPDATE_TESTED(), _TESTED(PARAM))
+#define RESET_TESTED()                reset_tested_param()
+#define SETUP_TESTED()                setup_tested_param()
+#define UPDATE_TESTED()               update_tested_output_param()
+#define GET_TESTED(PARAM)             (UPDATE_TESTED(), _TESTED(PARAM))
 
-#define _TESTED(ELEM)               _tested_param[ELEM]
+#define _TESTED(ELEM)                 _tested_param[ELEM]
 
-#define PRINT_TITLE_HELPER(P,T,F)   printf(P ":" T ":" F ":")
-#define PRINT_TITLE(n)              PRINT_TITLE_HELPER(_PROJ_NAME_##n,_PTNU_NAME_##n,_FUNC_NAME_##n)
-#define PRINT_VALUE(DATA,SEP)       printf(#DATA " = %u" SEP, DATA)
-#define PRINT_PARAM(ELEM,SEP)       printf(#ELEM " = %u" SEP, _tested_param[ELEM])
-#define PRINT_RESULT(STR,E,R)       printf(STR ": expect_Running = %u:", E); \
-                                    printf(STR ": result_Running = %u:", R)
-#define PRINT_iRESULT(STR,E,R)      printf(STR ": expect_Running = %d:", E); \
-                                    printf(STR ": result_Running = %d:", R)
-#define PRINT_uRESULT(STR,E,R)      printf(STR ": expect_Running = %u:", E); \
-                                    printf(STR ": result_Running = %u:", R)
-#define PRINT_fRESULT(STR,E,R)      printf(STR ": expect_Running = %f:", E); \
-                                    printf(STR ": result_Running = %f:", R)
-#define PRINT_xRESULT(STR,E,R)      printf(STR ": expect_Running = %x:", E); \
-                                    printf(STR ": result_Running = %x:", R)
-#define PRINT_pRESULT(STR,E,R)      printf(STR ": expect_Running = %p:", E); \
-                                    printf(STR ": result_Running = %p:", R)
+#define PRINT_TITLE_HELPER(P,T,F)     printf(P ":" T ":" F ":")
+#define PRINT_TITLE(n)                PRINT_TITLE_HELPER(_PROJ_NAME_##n,_PTNU_NAME_##n,_FUNC_NAME_##n)
+
+#define PRINT_iVALUE(DATA,SEP)        printf(#DATA " = %d" SEP " ", DATA)
+#define PRINT_uVALUE(DATA,SEP)        printf(#DATA " = %u" SEP " ", DATA)
+#define PRINT_fVALUE(DATA,SEP)        printf(#DATA " = %f" SEP " ", DATA)
+#define PRINT_xVALUE(DATA,SEP)        printf(#DATA " = 0x%x" SEP " ", DATA)
+#define PRINT_pVALUE(DATA,SEP)        printf(#DATA " = %p" SEP " ", DATA)
+#define PRINT_VALUE(DATA,SEP)         PRINT_uVALUE(DATA,SEP)
+
+#define PRINT_PARAM(ELEM,SEP)         printf(#ELEM " = %u" SEP, _tested_param[ELEM])
+
+#define PRINT_iRESULT(STR,EXPC,RSLT)  printf(STR " = %d: " STR " = %d: ", EXPC, RSLT);
+#define PRINT_uRESULT(STR,EXPC,RSLT)  printf(STR " = %u: " STR " = %u: ", EXPC, RSLT);
+#define PRINT_fRESULT(STR,EXPC,RSLT)  printf(STR " = %f: " STR " = %f: ", EXPC, RSLT);
+#define PRINT_xRESULT(STR,EXPC,RSLT)  printf(STR " = 0x%x: " STR " = 0x%x: ", EXPC, RSLT);
+#define PRINT_pRESULT(STR,EXPC,RSLT)  printf(STR " = %p: " STR " = %p: ", EXPC, RSLT);
+#define PRINT_RESULT(STR,EXPC,RSLT)   PRINT_uRESULT(STR,EXPC,RSLT)
 
 ///////////////////////////////////////////////////////////////////////////////
 #ifndef ENGINE_MODEL_CPP_
