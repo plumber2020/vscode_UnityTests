@@ -39,6 +39,8 @@
     #define ONLY_TEST_ASSERT
 #endif
 
+#define ARRAY_SIZE(x)           (sizeof(x)/sizeof(x[0]))
+
 #ifdef ONLY_TEST_ASSERT
 #define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)            \
     TEST_ASSERT_EQUAL_ ## ASSERTTYPE _ARRAY(          \

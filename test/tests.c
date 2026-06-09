@@ -32,5 +32,7 @@ int main(void)
     fix_MAIN();
     f_inputs_MAIN();
 
+    idc_MAIN();
+
     return UNITY_END();
 }

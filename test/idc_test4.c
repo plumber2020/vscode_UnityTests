@@ -35,7 +35,7 @@ uint16_t buff_crc(uint8_t* _addr, uint16_t _len) {
 //TEST_FUNCTION
 
 /**
- * @brief idc_test_371_001  - ПТНУ300    Функция создания пакета с данными для ИДК
+ * @brief create_idc_frame_test_1  - ПТНУ300    Функция создания пакета с данными для ИДК
  * @details Сформировать заголовок пакета данных, получить номер следующего блока пакета
  * @param virtual_addr - адрес структуры виртуального канала
  * @param real_addr    - адрес структуры пакета основного канала
@@ -44,7 +44,7 @@ uint16_t buff_crc(uint8_t* _addr, uint16_t _len) {
  * @param virt_pack_num = 2 - номер блока пакета виртуального канала (начиная с 0)
  * @return 3 Номер следующего блока пакета виртуального канала (либо следующий, либо 0, если пакет передан)
  */
-void idc_test_371_001(void)
+void create_idc_frame_test_1(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -74,7 +74,7 @@ void idc_test_371_001(void)
 }
 
 /**
- * @brief idc_test_371_002  - ПТНУ300    Функция создания пакета с данными для ИДК
+ * @brief create_idc_frame_test_2  - ПТНУ300    Функция создания пакета с данными для ИДК
  * @details Сформировать заголовок пакета данных, получить 0 - пакет передан
  * @param virtual_addr - адрес структуры виртуального канала
  * @param real_addr    - адрес структуры пакета основного канала
@@ -83,7 +83,7 @@ void idc_test_371_001(void)
  * @param virt_pack_num = 2 - номер блока пакета виртуального канала (начиная с 0)
  * @return 0 пакет передан
  */
-void idc_test_371_002(void)
+void create_idc_frame_test_2(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -113,7 +113,7 @@ void idc_test_371_002(void)
 }
 
 /**
- * @brief idc_test_371_003  - ПТНУ300    Функция создания пакета с данными для ИДК
+ * @brief create_idc_frame_test_3  - ПТНУ300    Функция создания пакета с данными для ИДК
  * @details Сформировать заголовок пакета данных, проверка верности заголовка пакета
  * @param virtual_addr - адрес структуры виртуального канала
  * @param real_addr    - адрес структуры пакета основного канала
@@ -122,7 +122,7 @@ void idc_test_371_002(void)
  * @param virt_pack_num = 2 - номер блока пакета виртуального канала (начиная с 0)
  * @return result: последовательность первых 4-х байт пакета
  */
-void idc_test_371_003(void)
+void create_idc_frame_test_3(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -160,7 +160,7 @@ void idc_test_371_003(void)
 }
 
 /**
- * @brief idc_test_371_004  - ПТНУ300    Функция создания пакета с данными для ИДК
+ * @brief create_idc_frame_test_4  - ПТНУ300    Функция создания пакета с данными для ИДК
  * @details Сформировать заголовок пакета данных, проверка контрольной суммы
  * @param virtual_addr - адрес структуры виртуального канала
  * @param real_addr    - адрес структуры пакета основного канала
@@ -169,7 +169,7 @@ void idc_test_371_003(void)
  * @param virt_pack_num = 2 - номер блока пакета виртуального канала (начиная с 0)
  * @return result: контрольная сумма пакета
  */
-void idc_test_371_004(void)
+void create_idc_frame_test_4(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -203,7 +203,7 @@ void idc_test_371_004(void)
 }
 
 /**
- * @brief idc_test_371_005  - ПТНУ300    Функция создания пакета с данными для ИДК
+ * @brief create_idc_frame_test_5  - ПТНУ300    Функция создания пакета с данными для ИДК
  * @details Сформировать заголовок пакета данных, 0 - номер блока пакета виртуального канала
  * @param virtual_addr - адрес структуры виртуального канала
  * @param real_addr    - адрес структуры пакета основного канала
@@ -212,7 +212,7 @@ void idc_test_371_004(void)
  * @param virt_pack_num = 0 - номер блока пакета виртуального канала (начиная с 0)
  * @return result[1:0]: [заголовок пакета виртуального канала, 0 пакет передан]
  */
-void idc_test_371_005(void)
+void create_idc_frame_test_5(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 

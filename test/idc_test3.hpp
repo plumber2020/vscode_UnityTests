@@ -35,26 +35,26 @@
  *  ПО должно обеспечивать проверку размера СНП в соответствии с логикой:
  *    Обеспечить проверку размера СНП
  */
-static void idc_test_369_001(void);  // проверка размера СНП, произвольное стартовое положение в буфере
-static void idc_test_369_002(void);  // проверка размера СНП, произвольное стартовое положение в буфере
-static void idc_test_369_003(void);  // проверка размера СНП, несовпадающие значения
-static void idc_test_369_004(void);  // проверка размера СНП, несовпадающие значения
-static void idc_test_369_005(void);  // проверка размера СНП, инвертированное по байтам значение
+static void Check_SNP_size_test_1(void);  // проверка размера СНП, произвольное стартовое положение в буфере
+static void Check_SNP_size_test_2(void);  // проверка размера СНП, произвольное стартовое положение в буфере
+static void Check_SNP_size_test_3(void);  // проверка размера СНП, несовпадающие значения
+static void Check_SNP_size_test_4(void);  // проверка размера СНП, несовпадающие значения
+static void Check_SNP_size_test_5(void);  // проверка размера СНП, инвертированное по байтам значение
 
 void idc_test_369(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_369_001);
-  RUN_TEST(idc_test_369_002);
-  RUN_TEST(idc_test_369_003);
-  RUN_TEST(idc_test_369_004);
-  RUN_TEST(idc_test_369_005);
+  RUN_TEST(Check_SNP_size_test_1);
+  RUN_TEST(Check_SNP_size_test_2);
+  RUN_TEST(Check_SNP_size_test_3);
+  RUN_TEST(Check_SNP_size_test_4);
+  RUN_TEST(Check_SNP_size_test_5);
 #else
-  idc_test_369_001();
-  idc_test_369_002();
-  idc_test_369_003();
-  idc_test_369_004();
-  idc_test_369_005();
+  Check_SNP_size_test_1();
+  Check_SNP_size_test_2();
+  Check_SNP_size_test_3();
+  Check_SNP_size_test_4();
+  Check_SNP_size_test_5();
 #endif
 }
 
@@ -73,20 +73,20 @@ void idc_test_369(void)
  *    Проверить длину данных
  *    Произвести обработку неизвестной команды
  */
-static void idc_test_370_001(void);  // проверка команд от ИДК, произвольные данные
-static void idc_test_370_002(void);  // проверка команд от ИДК, недопустимая команда
-static void idc_test_370_003(void);  // проверка команд от ИДК, несовпадение данных с установленными значениями
+static void CheckCommand_test_1(void);  // проверка команд от ИДК, произвольные данные
+static void CheckCommand_test_2(void);  // проверка команд от ИДК, недопустимая команда
+static void CheckCommand_test_3(void);  // проверка команд от ИДК, несовпадение данных с установленными значениями
 
 void idc_test_370(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_370_001);
-  RUN_TEST(idc_test_370_002);
-  RUN_TEST(idc_test_370_003);
+  RUN_TEST(CheckCommand_test_1);
+  RUN_TEST(CheckCommand_test_2);
+  RUN_TEST(CheckCommand_test_3);
 #else
-  idc_test_370_001();
-  idc_test_370_002();
-  idc_test_370_003();
+  CheckCommand_test_1();
+  CheckCommand_test_2();
+  CheckCommand_test_3();
 #endif
 }
 
@@ -107,38 +107,38 @@ void idc_test_370(void)
  *    Проверить выбор структур переменных
  *    Вернуть код команды
  */
-static void idc_test_380_001(void);  // Проверить команду запись параметров в ОЗУ
-static void idc_test_380_002(void);  // Проверить команду запись параметров во FLASH и ОЗУ
-static void idc_test_380_003(void);  // Проверить команду Выдача параметров настройки из ОЗУ
-static void idc_test_380_004(void);  // Проверить команду Выдача параметров настройки из FLASH
-static void idc_test_380_005(void);  // Проверить команду Выдача идентификатора устройства из ОЗУ
-static void idc_test_380_006(void);  // Проверить выбор структур переменных
-static void idc_test_380_007(void);  // Возврат кода команды
-static void idc_test_380_008(void);  // Проверка команды записи параметров в ОЗУ, прохождение проверки размера SNP
-static void idc_test_380_009(void);  // Проверка пустого кода команды, некорректного кода команды
+static void do_command_test_1(void);  // Проверить команду запись параметров в ОЗУ
+static void do_command_test_2(void);  // Проверить команду запись параметров во FLASH и ОЗУ
+static void do_command_test_3(void);  // Проверить команду Выдача параметров настройки из ОЗУ
+static void do_command_test_4(void);  // Проверить команду Выдача параметров настройки из FLASH
+static void do_command_test_5(void);  // Проверить команду Выдача идентификатора устройства из ОЗУ
+static void do_command_test_6(void);  // Проверить выбор структур переменных
+static void do_command_test_7(void);  // Возврат кода команды
+static void do_command_test_8(void);  // Проверка команды записи параметров в ОЗУ, прохождение проверки размера SNP
+static void do_command_test_9(void);  // Проверка пустого кода команды, некорректного кода команды
 
 void idc_test_370(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_380_001);
-  RUN_TEST(idc_test_380_002);
-  RUN_TEST(idc_test_380_003);
-  RUN_TEST(idc_test_380_004);
-  RUN_TEST(idc_test_380_005);
-  RUN_TEST(idc_test_380_006);
-  RUN_TEST(idc_test_380_007);
-  RUN_TEST(idc_test_380_008);
-  RUN_TEST(idc_test_380_009);
+  RUN_TEST(do_command_test_1);
+  RUN_TEST(do_command_test_2);
+  RUN_TEST(do_command_test_3);
+  RUN_TEST(do_command_test_4);
+  RUN_TEST(do_command_test_5);
+  RUN_TEST(do_command_test_6);
+  RUN_TEST(do_command_test_7);
+  RUN_TEST(do_command_test_8);
+  RUN_TEST(do_command_test_9);
 #else
-  idc_test_380_001();
-  idc_test_380_002();
-  idc_test_380_003();
-  idc_test_380_004();
-  idc_test_380_005();
-  idc_test_380_006();
-  idc_test_380_007();
-  idc_test_380_008();
-  idc_test_380_009();
+  do_command_test_1();
+  do_command_test_2();
+  do_command_test_3();
+  do_command_test_4();
+  do_command_test_5();
+  do_command_test_6();
+  do_command_test_7();
+  do_command_test_8();
+  do_command_test_9();
 #endif
 }
 

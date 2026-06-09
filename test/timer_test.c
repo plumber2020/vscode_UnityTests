@@ -9,11 +9,7 @@
 
 void timer_MAIN(void)
 {
-#if !defined(coverageTest)
-  RUN_TEST(timer_test_689_001);
-#else
-  timer_test_689_001();
-#endif
+  timer_test_689();
 }
 
 
@@ -22,7 +18,7 @@ void timer_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief timer_test_689_001
+ * @brief IncrementTimers_test_1
  * @details Функция уменьшения активных таймеров
  *          
  * @param   TIMER_INDX    = TI_START  - Индекс выбранного таймера (enum TimerEnum)TI_START = 0
@@ -33,7 +29,7 @@ void timer_MAIN(void)
  * @return  result        = Результат уменьшения НЕактивного таймеров должен быть 
  *                          остаться 0
  */
-void timer_test_689_001(void)
+void IncrementTimers_test_1(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
   uint16 timer_init = 1;

@@ -8,17 +8,10 @@
 
 void sys_ticks_MAIN(void)
 {
-#if !defined(coverageTest)
-  RUN_TEST(sys_ticks_test_685_001);
-  RUN_TEST(sys_ticks_test_686_001);
-  RUN_TEST(sys_ticks_test_687_001);
-  RUN_TEST(sys_ticks_test_688_001);
-#else
-  sys_ticks_test_685_001();
-  sys_ticks_test_686_001();
-  sys_ticks_test_687_001();
-  sys_ticks_test_688_001();
-#endif
+  sys_ticks_test_685();
+  sys_ticks_test_686();
+  sys_ticks_test_687();
+  sys_ticks_test_688();
 }
 
 
@@ -27,12 +20,12 @@ void sys_ticks_MAIN(void)
 //TEST_FUNCTION
 
 /**
- * @brief   sys_ticks_test_685_001
+ * @brief   get_ms_value_test_1
  * @details Функция выдачи значения миллисекунд
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @return  ms_cnt  = 100   Текущее значение счетчика sys_ticks
  */
-void sys_ticks_test_685_001(void) 
+void get_ms_value_test_1(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -56,26 +49,28 @@ void sys_ticks_test_685_001(void)
   #endif
 }
 
+//-----------------------------------------------------------------------------
 
 /**
- * @brief   sys_ticks_test_686_001
+ * @brief   tmr_sys_ticks_init_test_1
  * @details Инициализация системного таймера
  * @param   
  * @return  
  */
-void sys_ticks_test_686_001(void) 
+void tmr_sys_ticks_init_test_1(void) 
 {
   TEST_IGNORE_MESSAGE("NO HARDWARE TESTS");
 }
 
+//-----------------------------------------------------------------------------
 
 /**
- * @brief   sys_ticks_test_687_001
+ * @brief   tmr_sys_ticks_post_irq_handler_test_1
  * @details Функция пост-обработки прерываний системного таймера
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @return  ms_cnt  = 101   Текущее значение счетчика sys_ticks после пост-обработки
  */
-void sys_ticks_test_687_001(void) 
+void tmr_sys_ticks_post_irq_handler_test_1(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -100,16 +95,16 @@ void sys_ticks_test_687_001(void)
   #endif
 }
 
-
+//-----------------------------------------------------------------------------
 
 /**
- * @brief   sys_ticks_test_688_001
+ * @brief   wait_test_1
  * @details Функция формирования задержки кратной 1 мс
  * @param   MS_CNT  = 100   Произвольное установленное значение счетчика sys_ticks
  * @param   DELAY   = 10    Значение задержки счетчика sys_ticks
  * @return  ms_cnt  = 200   Текущее значение счетчика sys_ticks после задержки
  */
-void sys_ticks_test_688_001(void) 
+void wait_test_1(void) 
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 

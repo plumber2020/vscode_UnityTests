@@ -9,18 +9,15 @@
 
 void fix_MAIN(void)
 {
-#if !defined(coverageTest)
-  RUN_TEST(fix_test_322_001);
-  RUN_TEST(fix_test_323_001);
-  RUN_TEST(fix_test_324_001);
-  RUN_TEST(fix_test_325_001);
-#else
-  fix_test_322_001();
-  fix_test_323_001();
-  fix_test_324_001();
-  fix_test_325_001();
-#endif
+  fix_test_322();
+  fix_test_323();
+  fix_test_324();
+  fix_test_325();
 }
+
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 
 typedef
 struct NotPacked {
@@ -66,14 +63,14 @@ struct Packed {
 //TEST_FUNCTION
 
 /**
- * @brief fix_test_322_001
+ * @brief getByPtr_test_1
  * @details ПТНУ087 Чтение 8-битного беззнакового параметра
  * @param   testStruct_NoPack.val_int16 = (uint8)42 - в непакованной структуре
  * @param   testStruct_Packed.val_int16 = (uint8)42 - в пакованной структуре
  * @return  result = 42 - значение, полученное из непакованной структуры
  * @return  result = 42 - значение, полученное из пакованной структуры
  */
-void fix_test_322_001(void)
+void getByPtr_test_1(void)
 {
   int16 result[2] = {0}, expected_result[2] = {0};
 
@@ -105,14 +102,14 @@ void fix_test_322_001(void)
 }
 
 /**
- * @brief fix_test_323_001
+ * @brief getByPtr_16U_test_1
  * @details ПТНУ088 Чтение 16-битного беззнакового параметра
  * @param   testStruct_NoPack.val_uint16 = 1000 - в непакованной структуре
  * @param   testStruct_Packed.val_uint16 = 1000 - в пакованной структуре
  * @return  result = 1000 - значение, полученное из непакованной структуры
  * @return  result = 1000 - значение, полученное из пакованной структуры
  */
-void fix_test_323_001(void)
+void getByPtr_16U_test_1(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -140,14 +137,14 @@ void fix_test_323_001(void)
 }
 
 /**
- * @brief fix_test_324_001
+ * @brief getByPtr_32U_test_1
  * @details ПТНУ089 Чтение 32-битного беззнакового параметра
  * @param   testStruct_NoPack.val_uint32 = 100.000 - в непакованной структуре
  * @param   testStruct_Packed.val_uint32 = 100.000 - в пакованной структуре
  * @return  result = 100.000 - значение, полученное из непакованной структуры
  * @return  result = 100.000 - значение, полученное из пакованной структуры
  */
-void fix_test_324_001(void)
+void getByPtr_32U_test_1(void)
 {
   uint32 result[2] = {0}, expected_result[2] = {0};
 
@@ -175,14 +172,14 @@ void fix_test_324_001(void)
 }
 
 /**
- * @brief fix_test_325_001
+ * @brief getByPtrF_test_1
  * @details ПТНУ081 Копирование параметров типа float
  * @param   testStruct_NoPack.val_float = 42.42f - в непакованной структуре
  * @param   testStruct_Packed.val_float = 42.42f - в пакованной структуре
  * @return  result = 42.42f - значение, полученное из непакованной структуры
  * @return  result = 42.42f - значение, полученное из пакованной структуры
  */
-void fix_test_325_001(void)
+void getByPtrF_test_1(void)
 {
   float result[2] = {0}, expected_result[2] = {0};
 

@@ -14,16 +14,15 @@ extern VirtualPackageHeader vph;
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-//send_data_to_idc
 
 /**
- * @brief idc_test_384_001 - ПТНУ292            Функция выдачи данных в ИДК
+ * @brief send_data_to_idc_test_1 - ПТНУ292            Функция выдачи данных в ИДК
  * @details Проверка отправки данных с типом первой структуры группы переменных монторинга
  * @param type_of_pkg = 0x59 - номер, соответствующий первой структуре группы переменных монторинга
  * @param virt_pack_num = 0x00 - Номер виртуального канала
  * @return result: поле num_of_str главной таблицы данных
  */
-void idc_test_384_001(void)
+void send_data_to_idc_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -52,13 +51,13 @@ void idc_test_384_001(void)
 }
 
 /**
- * @brief idc_test_384_002 - ПТНУ292            Функция выдачи данных в ИДК
+ * @brief send_data_to_idc_test_2 - ПТНУ292            Функция выдачи данных в ИДК
  * @details Проверка отправки данных с типом второй структуры группы переменных монторинга
  * @param type_of_pkg = 0x60 - номер, соответствующий второй структуре группы переменных монторинга
  * @param virt_pack_num = 0x00 - Номер виртуального канала
  * @return result: поле num_of_str главной таблицы данных
  */
-void idc_test_384_002(void)
+void send_data_to_idc_test_2(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -87,13 +86,13 @@ void idc_test_384_002(void)
 }
 
 /**
- * @brief idc_test_384_003 - ПТНУ292            Функция выдачи данных в ИДК
+ * @brief send_data_to_idc_test_3 - ПТНУ292            Функция выдачи данных в ИДК
  * @details Проверка копирования при наличии пакетов
  * @param type_of_pkg = 0x60 - номер, соответствующий второй структуре группы переменных монторинга
  * @param virt_pack_num = 0x01 - Номер виртуального канала
  * @return result: поле num_of_str главной таблицы данных
  */
-void idc_test_384_003(void)
+void send_data_to_idc_test_3(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -124,10 +123,9 @@ void idc_test_384_003(void)
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-//set_virtual_channel_data
 
 /**
- * @brief idc_test_385_001 ПТНУ288  Функция формирования данных виртуального канала ИДК
+ * @brief set_virtual_channel_data_test_1 ПТНУ288  Функция формирования данных виртуального канала ИДК
  * @details Проверка заполнения пеараметров виртуального канала
  * @param src[0] = 0xF - начало передаваемых на виртуальном канале данных
  * @param length = 0xFF - размер передаваемых данных
@@ -138,7 +136,7 @@ void idc_test_384_003(void)
  * @return result: адрес данных структуры для хранения данных для дополнительных пакетов
  * @return result: контрольная сумма структуры для хранения данных для дополнительных пакетов
  */
-void idc_test_385_001(void)
+void set_virtual_channel_data_test_1(void)
 {
   uint32_t result[5] = {0}, expected_result[5] = {0};
 
@@ -184,16 +182,15 @@ void idc_test_385_001(void)
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-//start_send_data_idc
 
 /**
- * @brief idc_test_386_001 - ПТНУ291 Функция начала выдачи данных в ИДК
+ * @brief start_send_data_idc_test_1 - ПТНУ291 Функция начала выдачи данных в ИДК
  * @details Обеспечить выдачу данных в ИДК в соответствии с ПТНУ292
  * @param type_of_pkg = VAR_GROUP_1 - тип пакета
  * @param data_main_table.num_of_str = 0x00 - поле num_of_str главной таблицы данных
  * @return result: - поле num_of_str главной таблицы данных
  */
-void idc_test_386_001(void)
+void start_send_data_idc_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -224,17 +221,16 @@ void idc_test_386_001(void)
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-//uart_post_irq_handler
 
 /**
- * @brief idc_test_387_001 - ПТНУ430   Функция пост-обработки прерывания UART
+ * @brief uart_post_irq_handler_test_1 - ПТНУ430   Функция пост-обработки прерывания UART
  * @details Проверка обеспечения сохранения полученных данных из UART
  * @param data = 0xF0 - принятый по UART байт данных
  * @param RbPutP = 0x0FFF - указатель на помещаемый из приемника UART в буфер байт
  * @param RbGetP = 0x0000 - Указатель на выбираемый из буфера в канал байт
  * @return RbPutP: указатель на помещаемый из приемника UART в буфер байт
  */
-void idc_test_387_001(void)
+void uart_post_irq_handler_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -264,14 +260,14 @@ void idc_test_387_001(void)
 }
 
 /**
- * @brief idc_test_387_002 - ПТНУ430   Функция пост-обработки прерывания UART
+ * @brief uart_post_irq_handler_test_2 - ПТНУ430   Функция пост-обработки прерывания UART
  * @details Проверка обеспечения сохранения полученных данных из UART
  * @param data = 0xF0 - принятый по UART байт данных
  * @param RbPutP = 0x00FF - указатель на помещаемый из приемника UART в буфер байт
  * @param RbGetP = 0x0000 - Указатель на выбираемый из буфера в канал байт
  * @return RbPutP: указатель на помещаемый из приемника UART в буфер байт
  */
-void idc_test_387_002(void)
+void uart_post_irq_handler_test_2(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -303,7 +299,6 @@ void idc_test_387_002(void)
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-//write_ram
 
 static bool equal_to_RcvBuffer(uint16_t start, uint8_t *data, uint16_t lenght) { 
   for (uint8_t i=0;i<n;i++)
@@ -312,14 +307,14 @@ static bool equal_to_RcvBuffer(uint16_t start, uint8_t *data, uint16_t lenght) {
 }
 
 /**
- * @brief idc_test_388_001 - ПТНУ431  Функция записи данных от ИДК в ОЗУ 
+ * @brief write_ram_test_1 - ПТНУ431  Функция записи данных от ИДК в ОЗУ 
  * @details Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
  * @param start = 0 - начало записываемых данных в RcvBuffer
  * @param *data - указатель на область ОЗУ, в которую записываются данные, указывает на начало массива с соответствующей длиной
  * @param lenght = 10 - длина записываемых данных
  * @return result: контрольная сумма скопированных данных
  */
-void idc_test_388_001(void)
+void write_ram_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -348,14 +343,14 @@ void idc_test_388_001(void)
 }
 
 /**
- * @brief idc_test_388_002 - ПТНУ431  Функция записи данных от ИДК в ОЗУ 
+ * @brief write_ram_test_2 - ПТНУ431  Функция записи данных от ИДК в ОЗУ 
  * @details Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
  * @param start = 0 - начало записываемых данных в RcvBuffer
  * @param *data - указатель на область ОЗУ, в которую записываются данные, указывает на начало массива с соответствующей длиной
  * @param lenght = 20 - длина записываемых данных
  * @return result: контрольная сумма скопированных данных
  */
-void idc_test_388_002(void)
+void write_ram_test_2(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 

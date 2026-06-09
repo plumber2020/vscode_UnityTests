@@ -30,12 +30,22 @@
 #define _FUNC_NAME_689     "IncrementTimers"
 
 
-/** timer_test_689_001
+/** IncrementTimers_test_1
  *  ПТНУ263   Функция уменьшения активных таймеров
  *  ПО должно произвести уменьшение активных таймеров в соответствии с логикой:
  *  Уменьшить все активные таймеры
  */
-static void timer_test_689_001(void);  // Функция уменьшения активных таймеров
+static void IncrementTimers_test_1(void);  // Функция уменьшения активных таймеров
+
+void timer_test_689(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(IncrementTimers_test_1);
+#else
+  IncrementTimers_test_1();
+#endif
+}
+
 
 ///////////////////////////////////////////////////////////////////////////////
 

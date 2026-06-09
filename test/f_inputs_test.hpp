@@ -35,8 +35,19 @@
  *    ТО      Обеспечить расчет в соответствии с ПТНУ202
  *    ИНАЧЕ   Ничего не делать
  */
-static void f_inputs_test_320_001(void);  // ...
-static void f_inputs_test_320_002(void);  // ...
+static void calc_Ntk_test_1(void);  // Тестируем канал измерения оборотов турбокомпрессора в режиме "НЕиспользования" канала
+static void calc_Ntk_test_2(void);  // Тестируем канал измерения оборотов турбокомпрессора в режиме "использования" канала
+
+void f_inputs_test_320(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(calc_Ntk_test_1);
+  RUN_TEST(calc_Ntk_test_2);
+#else
+  calc_Ntk_test_1();
+  calc_Ntk_test_2();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -51,9 +62,23 @@ static void f_inputs_test_320_002(void);  // ...
  *    ТО      Обороты рассчитанные в соответствии с ПТНУ203-205 = 0
  *    ИНАЧЕ   Сохранить обороты рассчитанные по ПТНУ203-205
  */
-static void f_inputs_test_321_001(void);  // ...
-static void f_inputs_test_321_002(void);  // ...
-static void f_inputs_test_321_003(void);  // ...
+static void calc_Ntk_test_3(void);
+static void calc_Ntk_test_4(void);
+static void calc_Ntk_test_5(void);
+
+void f_inputs_test_321(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(calc_Ntk_test_3);
+  RUN_TEST(calc_Ntk_test_4);
+  RUN_TEST(calc_Ntk_test_5);
+#else
+  calc_Ntk_test_3();
+  calc_Ntk_test_4();
+  calc_Ntk_test_5();
+#endif
+}
+
 
 ///////////////////////////////////////////////////////////////////////////////
 

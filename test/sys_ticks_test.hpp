@@ -36,12 +36,21 @@ extern volatile uint32_t ms_cnt;
 #define _PTNU_NAME_685     "ПТНУ134"
 #define _FUNC_NAME_685     "get_ms_value"
 
-/** sys_ticks_test_1
+/** get_ms_value_test_1
  *  ПТНУ134            Функция выдачи значения миллисекунд
  *  ПО должно обеспечивать выдачу значения миллисекунд в соответствии с логикой:
  *  Вернуть значение ms_cnt
  */
-static void sys_ticks_test_685_001(void); // Проверка ...
+static void get_ms_value_test_1(void); // Проверка ...
+
+void sys_ticks_test_685(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(get_ms_value_test_1);
+#else
+  get_ms_value_test_1();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -49,7 +58,7 @@ static void sys_ticks_test_685_001(void); // Проверка ...
 #define _PTNU_NAME_686     "ПТНУ003"
 #define _FUNC_NAME_686     "tmr_sys_ticks_init"
 
-/** sys_ticks_test_2
+/** tmr_sys_ticks_init_test_1
  *  ПТНУ003            Инициализация системного таймера
  *  ПО должно обеспечить работу системного таймера с частотой 1 мс соответствии с логикой:
  *  Разрешить тактирование таймера
@@ -67,7 +76,17 @@ static void sys_ticks_test_685_001(void); // Проверка ...
  *            «Таймеры общего назначения» спецификации 1986ВЕ1Т.
 
  */
-static void sys_ticks_test_686_001(void);  // Проверка ...
+static void tmr_sys_ticks_init_test_1(void);  // Проверка Инициализация системного таймера
+
+void sys_ticks_test_686(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(tmr_sys_ticks_init_test_1);
+#else
+  tmr_sys_ticks_init_test_1();
+#endif
+}
+
 
 //-----------------------------------------------------------------------------
 
@@ -75,13 +94,23 @@ static void sys_ticks_test_686_001(void);  // Проверка ...
 #define _PTNU_NAME_687     "ПТНУ396"
 #define _FUNC_NAME_687     "tmr_sys_ticks_post_irq_handler"
 
-/** sys_ticks_test_3
+/** tmr_sys_ticks_post_irq_handler_test_1
  *  ПТНУ396            Функция пост-обработки прерываний системного таймера
  *  ПО должно обеспечивать пост-обработку прерывания от 2-го таймера в соответствии с логикой:
  *  Сформировать системные тики по прерываниям таймера, используемого в качестве системного
 
  */
-static void sys_ticks_test_687_001(void);  // Проверка ...
+static void tmr_sys_ticks_post_irq_handler_test_1(void);  // Проверка пост-обработки прерываний
+
+void sys_ticks_test_687(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(tmr_sys_ticks_post_irq_handler_test_1);
+#else
+  tmr_sys_ticks_post_irq_handler_test_1();
+#endif
+}
+
 
 //-----------------------------------------------------------------------------
 
@@ -89,14 +118,23 @@ static void sys_ticks_test_687_001(void);  // Проверка ...
 #define _PTNU_NAME_688     "ПТНУ183"
 #define _FUNC_NAME_688     "wait"
 
-/** sys_ticks_test_4
- *  ПТНУ183            Функция формирования задержки кратной 1 мс
+/** wait_test_1
+ *  ПТНУ183  Функция формирования задержки кратной 1 мс
  *  ПО должно обеспечивать формирование задержки в соответствии с логикой:
  *  ЕСЛИ  : Прошло времени < задержка
  *  ТО    : Продолжить ожидание 
  *  ИНАЧЕ : Завершить выполнение
  */
-static void sys_ticks_test_688_001(void); // Проверка ...
+static void wait_test_1(void); // Проверка формирования задержки
+
+void sys_ticks_test_688(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(wait_test_1);
+#else
+  wait_test_1();
+#endif
+}
 
 
 ///////////////////////////////////////////////////////////////////////////////

@@ -38,9 +38,22 @@
  *      Произвести проверку инициализации
  *      Произвести проверку ожидания завершения ХП
  */
-static void CoolSpin_test_226_001(void); // Проверка EngState: _COOL_INIT_    ==> _COOL_EXECUTE_
-static void CoolSpin_test_226_002(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
-static void CoolSpin_test_226_003(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+static void CoolSpin_test_1(void); // Проверка EngState: _COOL_INIT_    ==> _COOL_EXECUTE_
+static void CoolSpin_test_2(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+static void CoolSpin_test_3(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+
+void CoolSpin_test_226(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(CoolSpin_test_1);
+  RUN_TEST(CoolSpin_test_2);
+  RUN_TEST(CoolSpin_test_3);
+#else
+  CoolSpin_test_1();
+  CoolSpin_test_2();
+  CoolSpin_test_3();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -51,8 +64,19 @@ static void CoolSpin_test_226_003(void); // Проверка EngState: _COOL_EXE
 /** CoolSpin_test_227
  *  ТВУ206.ТНУ001      Снятие сигнала «ХП идет»
  */
-static void CoolSpin_test_227_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_227_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_4(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
+static void CoolSpin_test_5(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+
+void CoolSpin_test_227(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(CoolSpin_test_4);
+  RUN_TEST(CoolSpin_test_5);
+#else
+  CoolSpin_test_4();
+  CoolSpin_test_5();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -63,9 +87,22 @@ static void CoolSpin_test_227_002(void);  // Проверка EngState: _COOL_IN
 /** CoolSpin_test_228
  *  ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  */
-static void CoolSpin_test_228_001(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_228_002(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
-static void CoolSpin_test_228_003(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_6(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
+static void CoolSpin_test_7(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_8(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+
+void CoolSpin_test_228(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(CoolSpin_test_6);
+  RUN_TEST(CoolSpin_test_7);
+  RUN_TEST(CoolSpin_test_8);
+#else
+  CoolSpin_test_6();
+  CoolSpin_test_7();
+  CoolSpin_test_8();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -76,10 +113,25 @@ static void CoolSpin_test_228_003(void);  // Проверка EngState: _COOL_IN
 /** CoolSpin_test_229
  *  ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  */
-static void CoolSpin_test_229_001(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_229_002(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_229_003(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
-static void CoolSpin_test_229_004(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
+static void CoolSpin_test_9 (void); // Проверка бит _STG_ON_: EngState = any            ==> 0
+static void CoolSpin_test_10(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
+static void CoolSpin_test_11(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
+static void CoolSpin_test_12(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
+
+void CoolSpin_test_229(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(CoolSpin_test_9 );
+  RUN_TEST(CoolSpin_test_10);
+  RUN_TEST(CoolSpin_test_11);
+  RUN_TEST(CoolSpin_test_12);
+#else
+  CoolSpin_test_9 ();
+  CoolSpin_test_10();
+  CoolSpin_test_11();
+  CoolSpin_test_12();
+#endif
+}
 
 
 ///////////////////////////////////////////////////////////////////////////////

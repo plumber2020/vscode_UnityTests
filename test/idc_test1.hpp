@@ -34,35 +34,35 @@
  *    Обеспечить проверку команд от ИДК в соответствии с ПТНУ289
  *    Обработать команду от ИДК в соответствии с ПТНУ290
  */
-static void idc_test_381_001(void);  // Проверка получения 4 байт
-static void idc_test_381_002(void);  // Проверка получения 4 байт, Проверка получения 7 байт
-static void idc_test_381_003(void);  // Проверка команды 0x51
-static void idc_test_381_004(void);  // Проверка получения 6 байт при коде команды 0x81 
-static void idc_test_381_005(void);  // Проверка команды 0x81
-static void idc_test_381_006(void);  // Проверка получения 8 байт при коде команды 0x80
-static void idc_test_381_007(void);  // Проверка команды 0x80
-static void idc_test_381_008(void);  // Проверка обеспечения обработки команды от ИДК
+static void find_command_test_1(void);  // Проверка получения 4 байт
+static void find_command_test_2(void);  // Проверка получения 4 байт, Проверка получения 7 байт
+static void find_command_test_3(void);  // Проверка команды 0x51
+static void find_command_test_4(void);  // Проверка получения 6 байт при коде команды 0x81 
+static void find_command_test_5(void);  // Проверка команды 0x81
+static void find_command_test_6(void);  // Проверка получения 8 байт при коде команды 0x80
+static void find_command_test_7(void);  // Проверка команды 0x80
+static void find_command_test_8(void);  // Проверка обеспечения обработки команды от ИДК
 
 void idc_test_381(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_381_001);
-  RUN_TEST(idc_test_381_002);
-  RUN_TEST(idc_test_381_003);
-  RUN_TEST(idc_test_381_004);
-  RUN_TEST(idc_test_381_005);
-  RUN_TEST(idc_test_381_006);
-  RUN_TEST(idc_test_381_007);
-  RUN_TEST(idc_test_381_008);
+  RUN_TEST(find_command_test_1);
+  RUN_TEST(find_command_test_2);
+  RUN_TEST(find_command_test_3);
+  RUN_TEST(find_command_test_4);
+  RUN_TEST(find_command_test_5);
+  RUN_TEST(find_command_test_6);
+  RUN_TEST(find_command_test_7);
+  RUN_TEST(find_command_test_8);
 #else
-  idc_test_381_001();
-  idc_test_381_002();
-  idc_test_381_003();
-  idc_test_381_004();
-  idc_test_381_005();
-  idc_test_381_006();
-  idc_test_381_007();
-  idc_test_381_008();
+  find_command_test_1();
+  find_command_test_2();
+  find_command_test_3();
+  find_command_test_4();
+  find_command_test_5();
+  find_command_test_6();
+  find_command_test_7();
+  find_command_test_8();
 #endif
 }
 
@@ -79,20 +79,20 @@ void idc_test_381(void)
  *    ТО      Сформировать данные виртуального канала ИДК в соответствии с ПТНУ288
  *    ИНАЧЕ   Ничего не делать
  */
-static void idc_test_382_001(void);  // Проверка определения доступности полного пакета на основе полученной длины
-static void idc_test_382_002(void);  // Проверка прохождения проверки контрольной суммы для 0 и обработки команды
-static void idc_test_382_003(void);  // Проверка непрохождения сравнения контрольной суммы
+static void find_command_test_9 (void);  // Проверка определения доступности полного пакета на основе полученной длины
+static void find_command_test_10(void);  // Проверка прохождения проверки контрольной суммы для 0 и обработки команды
+static void find_command_test_11(void);  // Проверка непрохождения сравнения контрольной суммы
 
 void idc_test_382(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_382_001);
-  RUN_TEST(idc_test_382_002);
-  RUN_TEST(idc_test_382_003);
+  RUN_TEST(find_command_test_9 );
+  RUN_TEST(find_command_test_10);
+  RUN_TEST(find_command_test_11);
 #else
-  idc_test_382_001();
-  idc_test_382_002();
-  idc_test_382_003();
+  find_command_test_9 ();
+  find_command_test_10();
+  find_command_test_11();
 #endif
 }
 
@@ -107,17 +107,17 @@ void idc_test_382(void)
  * 	ПО должно иметь возможность принимать команды data_states_table.K01_Imitation,
  *  Mkr_off и EmgStop от ИДК.
  */
-static void idc_test_383_001(void);  // Проверка формирования данных виртуального канала ИДК
-static void idc_test_383_002(void);  // Проверка отсутстия действий при отсутствии данных
+static void find_command_test_12(void);  // Проверка формирования данных виртуального канала ИДК
+static void find_command_test_13(void);  // Проверка отсутстия действий при отсутствии данных
 
 void idc_test_383(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_383_001);
-  RUN_TEST(idc_test_383_002);
+  RUN_TEST(find_command_test_12);
+  RUN_TEST(find_command_test_13);
 #else
-  idc_test_383_001();
-  idc_test_383_002();
+  find_command_test_12();
+  find_command_test_13();
 #endif
 }
 

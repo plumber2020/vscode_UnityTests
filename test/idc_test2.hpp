@@ -38,20 +38,20 @@
  *    Создать пакет с данными для ИДК в соответствии с ПТНУ300
  *    Передать блок данных через UART при помощи DMA в соответствии с ПТНУ301
  */
-static void idc_test_384_001(void);  // Проверка отправки данных с типом первой структуры группы переменных монторинга
-static void idc_test_384_002(void);  // Проверка отправки данных с типом второй структуры группы переменных монторинга
-static void idc_test_384_003(void);  // Проверка копирования при наличии пакетов
+static void send_data_to_idc_test_1(void);  // Проверка отправки данных с типом первой структуры группы переменных монторинга
+static void send_data_to_idc_test_2(void);  // Проверка отправки данных с типом второй структуры группы переменных монторинга
+static void send_data_to_idc_test_3(void);  // Проверка копирования при наличии пакетов
 
 void idc_test_384(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_384_001);
-  RUN_TEST(idc_test_384_002);
-  RUN_TEST(idc_test_384_003);
+  RUN_TEST(send_data_to_idc_test_1);
+  RUN_TEST(send_data_to_idc_test_2);
+  RUN_TEST(send_data_to_idc_test_3);
 #else
-  idc_test_384_001();
-  idc_test_384_002();
-  idc_test_384_003();
+  send_data_to_idc_test_1();
+  send_data_to_idc_test_2();
+  send_data_to_idc_test_3();
 #endif
 }
 
@@ -70,14 +70,14 @@ void idc_test_384(void)
  *    Установить адрес, с которого хранятся данные
  *    Установить КС в соответствии с ПТНУ069
  */
-static void idc_test_385_001(void);  // Проверка заполнения пеараметров виртуального канала
+static void set_virtual_channel_data_test_1(void);  // Проверка заполнения пеараметров виртуального канала
 
 void idc_test_385(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_385_001);
+  RUN_TEST(set_virtual_channel_data_test_1);
 #else
-  idc_test_385_001();
+  set_virtual_channel_data_test_1();
 #endif
 }
 
@@ -92,14 +92,14 @@ void idc_test_385(void)
  *  ПО должно обеспечивать выдачу данных в ИДК в соответствии с логикой:
  *    Обеспечить выдачу данных в ИДК в соответствии с ПТНУ292
  */
-static void idc_test_386_001(void);  // Функция начала выдачи данных в ИДК
+static void start_send_data_idc_test_1(void);  // Функция начала выдачи данных в ИДК
 
 void idc_test_386(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_386_001);
+  RUN_TEST(start_send_data_idc_test_1);
 #else
-  idc_test_386_001();
+  start_send_data_idc_test_1();
 #endif
 }
 
@@ -114,17 +114,17 @@ void idc_test_386(void)
  *  ПО должно обеспечивать обработку прерывания от UART в соответствии с логикой:
  *    Обеспечить сохранение полученных данных
  */
-static void idc_test_387_001(void);  // Проверка обеспечения сохранения полученных данных из UART
-static void idc_test_387_002(void);  // Проверка обеспечения сохранения полученных данных из UART
+static void uart_post_irq_handler_test_1(void);  // Проверка обеспечения сохранения полученных данных из UART
+static void uart_post_irq_handler_test_2(void);  // Проверка обеспечения сохранения полученных данных из UART
 
 void idc_test_387(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_387_001);
-  RUN_TEST(idc_test_387_002);
+  RUN_TEST(uart_post_irq_handler_test_1);
+  RUN_TEST(uart_post_irq_handler_test_2);
 #else
-  idc_test_387_001();
-  idc_test_387_002();
+  uart_post_irq_handler_test_1();
+  uart_post_irq_handler_test_2();
 #endif
 }
 
@@ -139,17 +139,17 @@ void idc_test_387(void)
  *  ПО должно обеспечивать запись данных от ИДК в ОЗУ в соответствии с логикой:
  *    Обеспечить сохранение полученных данных
  */
-static void idc_test_388_001(void);  // Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
-static void idc_test_388_002(void);  // Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
+static void write_ram_test_1(void);  // Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
+static void write_ram_test_2(void);  // Проверка записи данных от ИДК в ОЗУ посредством сверки буферов данных
 
 void idc_test_388(void)
 {
 #if !defined(coverageTest)
-  RUN_TEST(idc_test_388_001);
-  RUN_TEST(idc_test_388_002);
+  RUN_TEST(write_ram_test_1);
+  RUN_TEST(write_ram_test_2);
 #else
-  idc_test_388_001();
-  idc_test_388_002();
+  write_ram_test_1();
+  write_ram_test_2();
 #endif
 }
 

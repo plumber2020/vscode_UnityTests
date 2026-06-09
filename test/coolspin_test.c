@@ -9,33 +9,11 @@
 
 void coolspin_MAIN(void)
 {
-#if !defined(coverageTest)
-  RUN_TEST(CoolSpin_test_226_001);
-  RUN_TEST(CoolSpin_test_226_002);
-  RUN_TEST(CoolSpin_test_226_003);
-  RUN_TEST(CoolSpin_test_227_001);
-  RUN_TEST(CoolSpin_test_227_002);
-  RUN_TEST(CoolSpin_test_228_001);
-  RUN_TEST(CoolSpin_test_228_002);
-  RUN_TEST(CoolSpin_test_228_003);
-  RUN_TEST(CoolSpin_test_229_001);
-  RUN_TEST(CoolSpin_test_229_002);
-  RUN_TEST(CoolSpin_test_229_003);
-  RUN_TEST(CoolSpin_test_229_004);
-#else
-  CoolSpin_test_226_001();
-  CoolSpin_test_226_002();
-  CoolSpin_test_226_003();
-  CoolSpin_test_227_001();
-  CoolSpin_test_227_002();
-  CoolSpin_test_228_001();
-  CoolSpin_test_228_002();
-  CoolSpin_test_228_003();
-  CoolSpin_test_229_001();
-  CoolSpin_test_229_002();
-  CoolSpin_test_229_003();
-  CoolSpin_test_229_004();
-#endif
+  CoolSpin_test_226();
+  CoolSpin_test_227();
+  CoolSpin_test_228();
+  CoolSpin_test_229();
+
 }
 
 
@@ -45,12 +23,12 @@ void coolspin_MAIN(void)
 
 
 /**
- * @brief   CoolSpin_test_226_001
+ * @brief   CoolSpin_test_1
  * @details Функция проверки инициализации ХП   
  * @param   EngState      = _COOL_INIT_   - Состояние двигателя и БАРК
  * @return  result        = _COOL_EXECUTE_
  */
-void CoolSpin_test_226_001(void)
+void CoolSpin_test_1(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -77,7 +55,7 @@ void CoolSpin_test_226_001(void)
 }
 
 /**
- * @brief   CoolSpin_test_226_002
+ * @brief   CoolSpin_test_2
  * @details Функция проверки переходов ХП :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ остается неизменным в течении времении,
  *          соответтвующего накоплению внутреннего таймера cntTime < _time_(15)
@@ -85,7 +63,7 @@ void CoolSpin_test_226_001(void)
  * @param   CoolSpin_CntWrapperGet()  = 0               - Счетчик времени холодной прокрутки
  * @return  result            = _COOL_EXECUTE_
  */
-void CoolSpin_test_226_002(void)
+void CoolSpin_test_2(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -123,7 +101,7 @@ void CoolSpin_test_226_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_226_003
+ * @brief   CoolSpin_test_3
  * @details Функция проверки переходов ХП :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ остается неизменным
  *          по истечении времении внутреннего таймера cntTime >= _time_(15),
@@ -134,7 +112,7 @@ void CoolSpin_test_226_002(void)
  * @param   cntTime           = 0               - Счетчик времени холодной прокрутки
  * @return  result            = _COOL_EXECUTE_
  */
-void CoolSpin_test_226_003(void)
+void CoolSpin_test_3(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -193,7 +171,7 @@ void CoolSpin_test_226_003(void)
 ///////////////////////////////////////////////////////////////////////////////
 
 /**
- * @brief   CoolSpin_test_227_001
+ * @brief   CoolSpin_test_4
  * @details Снятие сигнала «ХП идет» :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ переходит в состояние _ST_BREAK_
  *          по истечении времении внутреннего таймера cntTime >= _time_(15),
@@ -205,7 +183,7 @@ void CoolSpin_test_226_003(void)
  * @return  result            = _ST_BREAK_
  * @return  MSG_O_09          = 1               - Сигнал "Отказ СТГ на запуске"
  */
-void CoolSpin_test_227_001(void)
+void CoolSpin_test_4(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -247,7 +225,7 @@ void CoolSpin_test_227_001(void)
 }
 
 /**
- * @brief   CoolSpin_test_227_002
+ * @brief   CoolSpin_test_5
  * @details Снятие сигнала «ХП идет» :
  *          состояний _ST_COOLSPIN_ | _COOL_EXECUTE_ переходит в состояние _ST_STANDBY_
  *          по истечении времении внутреннего таймера cntTime >= _time_(20),
@@ -259,7 +237,7 @@ void CoolSpin_test_227_001(void)
  * @return  result            = _ST_STANDBY_
  * @return  MSG_O_09          = 1               - Сигнал "Отказ СТГ на запуске"
  */
-void CoolSpin_test_227_002(void)
+void CoolSpin_test_5(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -311,14 +289,13 @@ void CoolSpin_test_227_002(void)
 
 
 /**
- * @brief   CoolSpin_test_228_001
+ * @brief   CoolSpin_test_6
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
- * 
  * @param   INPUTS.RS_On      = 0               - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0               - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0               - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_228_001(void)
+void CoolSpin_test_6(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -345,14 +322,13 @@ void CoolSpin_test_228_001(void)
 }
 
 /**
- * @brief   CoolSpin_test_228_002
+ * @brief   CoolSpin_test_7
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
- * 
  * @param   INPUTS.RS_On      = 1               - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0               - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0               - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_228_002(void)
+void CoolSpin_test_7(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
   
@@ -379,14 +355,13 @@ void CoolSpin_test_228_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_228_003
+ * @brief   CoolSpin_test_8
  * @details ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
- * 
  * @param   INPUTS.RS_On      = 0  - Вкл РС (нет отказа)
  * @param   RS_Gt             = 0  - Флаг отказа основной системы Gt (нет отказа)
  * @return  _IM_OSGt_         = 0  - ОС Gt основной канал (ОС Дв основной канал )
  */
-void CoolSpin_test_228_003(void)
+void CoolSpin_test_8(void)
 {
   uint16 result[2], expected_result[2];
   
@@ -419,14 +394,13 @@ void CoolSpin_test_228_003(void)
 
 
 /**
- * @brief   CoolSpin_test_229_001
+ * @brief   CoolSpin_test_9
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
- * 
  * @param   OUT.ESK.value     = 1               - Управление ЭСК основной канал
  * @param   K_04              = 0               - 10 Отказ прокрутки в ОС
  * @return  _STG_ON_          = 0               - Включение СТГ
  */
-void CoolSpin_test_229_001(void)
+void CoolSpin_test_9(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -455,16 +429,14 @@ void CoolSpin_test_229_001(void)
 
 }
 
-
 /**
- * @brief   CoolSpin_test_229_002
+ * @brief   CoolSpin_test_10
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
- * 
  * @param   OUT.ESK.value     = 0               - Управление ЭСК основной канал
  * @param   K_04              = 1               - 10 Отказ прокрутки в ОС
  * @return  _STG_ON_          = 0               - Включение СТГ
  */
-void CoolSpin_test_229_002(void)
+void CoolSpin_test_10(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -494,14 +466,14 @@ void CoolSpin_test_229_002(void)
 }
 
 /**
- * @brief   CoolSpin_test_229_003
+ * @brief   CoolSpin_test_11
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_INIT_     - Состояние двигателя и БАРК
  * @param   cntTime           = 0               - Счетчик времени холодной прокрутки
  * @return  _STG_ON_          = 1               - Включение СТГ
  */
-void CoolSpin_test_229_003(void)
+void CoolSpin_test_11(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 
@@ -536,7 +508,7 @@ void CoolSpin_test_229_003(void)
 }
 
 /**
- * @brief   CoolSpin_test_229_004
+ * @brief   CoolSpin_test_12
  * @details ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  * 
  * @param   EngState          = _COOL_EXECUTE_  - Состояние двигателя и БАРК
@@ -544,7 +516,7 @@ void CoolSpin_test_229_003(void)
  * @return  _STG_ON_          = 0               - Выключение СТГ
  * @return  EngineMode        = _EM_NOMODE      - Останов Дв
  */
-void CoolSpin_test_229_004(void)
+void CoolSpin_test_12(void)
 {
   uint16 result[2] = {0}, expected_result[2] = {0};
 

@@ -24,14 +24,14 @@ extern uint8_t RcvBuffer[];
 
 
 /**
- * @brief idc_test_369_001
+ * @brief Check_SNP_size_test_1
  * @details проверка размера СНП, произвольное стартовое положение в буфере        
  * @param buf = 0xf - позиция в буфере
  * @param length_snp = 0xf0d0 - размер СНП
  * @param length_buf = 0xf0d0 - размер, записываемый в буфер
  * @return check_SNP_size(buf, length_snp): 1 - соответствие размера СНП размеру из буфера, 0 - несоответствие размеров
  */
-void idc_test_369_001(void)
+void Check_SNP_size_test_1(void)
 {
   uint8 result[2] = {0}, expected_result[2] = {0};
 
@@ -59,14 +59,14 @@ void idc_test_369_001(void)
 }
 
 /**
- * @brief idc_test_369_002
+ * @brief Check_SNP_size_test_2
  * @details проверка размера СНП, произвольное стартовое положение в буфере        
  * @param buf = 0x0fff - позиция в буфере
  * @param length_snp = 0xf0d0 - размер СНП
  * @param length_buf = 0xf0d0 - размер, записываемый в буфер
  * @return check_SNP_size(buf, length_snp): 1 - соответствие размера СНП размеру из буфера, 0 - несоответствие размеров
  */
-void idc_test_369_002(void)
+void Check_SNP_size_test_2(void)
 {
   uint8 result[2] = {0}, expected_result[2] = {0};
 
@@ -94,14 +94,14 @@ void idc_test_369_002(void)
 }
 
 /**
- * @brief idc_test_369_003
+ * @brief Check_SNP_size_test_3
  * @details проверка размера СНП, несовпадающие значения          
  * @param buf = 0x00ff - позиция в буфере
  * @param length_snp = 0x00ff - размер СНП
  * @param length_buf = 0xf    - размер, записываемый в буфер
  * @return check_SNP_size(buf, length_snp): 1 - соответствие размера СНП размеру из буфера, 0 - несоответствие размеров
  */
-void idc_test_369_003(void)
+void Check_SNP_size_test_3(void)
 {
   uint8 result[2] = {0}, expected_result[2];
 
@@ -128,14 +128,14 @@ void idc_test_369_003(void)
 }
 
 /**
- * @brief idc_test_369_004
+ * @brief Check_SNP_size_test_4
  * @details проверка размера СНП, несовпадающие значения
  * @param buf = 0xf0f0 - позиция в буфере
  * @param length_snp = 0x00ff - размер СНП
  * @param length_buf = 0xf    - размер, записываемый в буфер
  * @return check_SNP_size(buf, length_snp): 1 - соответствие размера СНП размеру из буфера, 0 - несоответствие размеров
  */
-void idc_test_369_004(void)
+void Check_SNP_size_test_4(void)
 {
   uint8 result[2] = {0}, expected_result[2] = {0};
 
@@ -162,14 +162,14 @@ void idc_test_369_004(void)
 }
 
 /**
- * @brief idc_test_369_005
+ * @brief Check_SNP_size_test_5
  * @details проверка размера СНП, инвертированное по байтам значение          
  * @param buf = 0xfff - позиция в буфере
  * @param length_snp = 0xf0d0 - размер СНП
  * @param length_buf = 0xd0f0 - размер, записываемый в буфер
  * @return check_SNP_size(buf, length_snp): 1 - соответствие размера СНП размеру из буфера, 0 - несоответствие размеров
  */
-void idc_test_369_005(void)
+void Check_SNP_size_test_5(void)
 {
   uint8 result[2] = {0}, expected_result[2] = {0};
 
@@ -203,13 +203,13 @@ void idc_test_369_005(void)
 extern const CMD_description CMDs[]; 
 
 /**
- * @brief idc_test_370_001
+ * @brief CheckCommand_test_1
  * @details проверка команд от ИДК
  * @param Cmd = 0x50 - произвольная команда
  * @param Len = 8    - произвольное длины команды
  * @return CheckCommand(Cmd, Len): 1 - соответствие команде из буфера, 0 - несоответствие
  */
-void idc_test_370_001(void)
+void CheckCommand_test_1(void)
 {
   int result[2] = {0}, expected_result[2] = {0};
 
@@ -234,13 +234,13 @@ void idc_test_370_001(void)
 }
 
 /**
- * @brief idc_test_370_002
+ * @brief CheckCommand_test_2
  * @details проверка команд от ИДК, недопустимая команда
  * @param Cmd_0 = 0x53 - недопустимая команда
  * @param Cmd_1 = 0x54 - недопустимая команда
  * @return CheckCommand(Cmd, Len): 1 - соответствие команде из буфера, 0 - несоответствие
  */
-void idc_test_370_002(void)
+void CheckCommand_test_2(void)
 {
   int result[2] = {0}, expected_result[2] = {0};
 
@@ -269,13 +269,13 @@ void idc_test_370_002(void)
 }
 
 /**
- * @brief idc_test_370_003
+ * @brief CheckCommand_test_3
  * @details проверка команд от ИДК, несовпадение данных с установленными значениями
  * @param Cmd = 0x50 - произвольная команда
  * @param Len = 1    - произвольное длины команды
  * @return CheckCommand(Cmd, Len): 1 - соответствие команде из буфера, 0 - несоответствие
  */
-void idc_test_370_003(void)
+void CheckCommand_test_3(void)
 {
   int result[2] = {0}, expected_result[2] = {0};
 
@@ -311,14 +311,14 @@ void idc_test_370_003(void)
 
 
 /**
- * @brief idc_test_380_001 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_1 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить команду запись параметров в ОЗУ
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x53 - код команды SET_RAM_DATA
  * @return result: Код команды
  */
-void idc_test_380_001(void)
+void do_command_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -347,14 +347,14 @@ void idc_test_380_001(void)
 }
 
 /**
- * @brief idc_test_380_002 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_2 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить команду запись параметров во FLASH и ОЗУ
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x53 - код команды SET_ROM_DATA
  * @return result: Код команды
  */
-void idc_test_380_002(void)
+void do_command_test_2(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -388,14 +388,14 @@ void idc_test_380_002(void)
 }
 
 /**
- * @brief idc_test_380_003 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_3 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить команду Выдача параметров настройки из ОЗУ
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x56 - код команды GET_RAM_DATA
  * @return result: Код команды
  */
-void idc_test_380_003(void)
+void do_command_test_3(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -424,14 +424,14 @@ void idc_test_380_003(void)
 }
 
 /**
- * @brief idc_test_380_004 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_4 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить команду Выдача параметров настройки из FLASH
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x57 - код команды GET_ROM_DATA
  * @return result: Код команды
  */
-void idc_test_380_004(void)
+void do_command_test_4(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -460,14 +460,14 @@ void idc_test_380_004(void)
 }
 
 /**
- * @brief idc_test_380_005 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_5 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить команду Выдача идентификатора устройства из ОЗУ
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x58 - код команды GET_DEV_NUMBER
  * @return result: Код команды
  */
-void idc_test_380_005(void)
+void do_command_test_5(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -496,7 +496,7 @@ void idc_test_380_005(void)
 }
 
 /**
- * @brief idc_test_380_006- ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_6- ПТНУ290 Функция обработки команд от ИДК
  * @details Проверить выбор структур переменных
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
@@ -504,7 +504,7 @@ void idc_test_380_005(void)
  * @param code_2 = 0x5960 - код команды VAR_GROUP_2
  * @return result: Код команды
  */
-void idc_test_380_006(void)
+void do_command_test_6(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -540,14 +540,14 @@ void idc_test_380_006(void)
 }
 
 /**
- * @brief idc_test_380_007 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_7 - ПТНУ290 Функция обработки команд от ИДК
  * @details Возврат кода команды
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0xFF - код команды
  * @return result: Код команды
  */
-void idc_test_380_007(void)
+void do_command_test_7(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -576,14 +576,14 @@ void idc_test_380_007(void)
 }
 
 /**
- * @brief idc_test_380_008 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_8 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверка команды записи параметров в ОЗУ, прохождение проверки размера SNP
  * @param RbGetP = 0x4f - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
  * @param code   = 0x53 - код команды SET_RAM_DATA
  * @return result: Код команды
  */
-void idc_test_380_008(void)
+void do_command_test_8(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
@@ -612,7 +612,7 @@ void idc_test_380_008(void)
 }
 
 /**
- * @brief idc_test_380_009 - ПТНУ290 Функция обработки команд от ИДК
+ * @brief do_command_test_9 - ПТНУ290 Функция обработки команд от ИДК
  * @details Проверка пустого кода команды, некорректного кода команды
  * @param RbGetP = 0x0 - указатель на выбираемый байт данных в кольцевом буфере
  * @param lenght = 0xf0d0 - длина данных в кольцевом буфере
@@ -620,7 +620,7 @@ void idc_test_380_008(void)
  * @param code_2 = 0x55 - код некорректного кода команды
  * @return result: Код команды
  */
-void idc_test_380_009(void)
+void do_command_test_9(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
