@@ -5,7 +5,6 @@
  */
 #include "idc_test.h"
 #include "idc_test4.hpp"
-//#include "../bark/vikm468332010/app/idc/idc.h"
 #include "assert.h"
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))

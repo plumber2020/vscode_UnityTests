@@ -14,12 +14,12 @@
 
 /* CoolSpin_test
  * ----------------------------------------------------------------------------
- * Номер требования	  Тестируемая функция
+ * Номер требования	  Тестируемая функция                     Порядковый номер
  * ----------------------------------------------------------------------------
- * ПТНУ251            CoolSpin                              226
- * ТВУ206.ТНУ001      CoolSpin                              227
- * ТВУ206.ТНУ002      CoolSpin                              228
- * ТВУ207.ТНУ001      CoolSpin                              229
+ * ПТНУ251            CoolSpin                                226
+ * ТВУ206.ТНУ001      CoolSpin                                227
+ * ТВУ206.ТНУ002      CoolSpin                                228
+ * ТВУ207.ТНУ001      CoolSpin                                229
  * ----------------------------------------------------------------------------
  * 
  */
@@ -38,9 +38,9 @@
  *      Произвести проверку инициализации
  *      Произвести проверку ожидания завершения ХП
  */
-static void CoolSpin_test_1(void); // Проверка EngState: _COOL_INIT_    ==> _COOL_EXECUTE_
-static void CoolSpin_test_2(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
-static void CoolSpin_test_3(void); // Проверка EngState: _COOL_EXECUTE_ ==> _COOL_EXECUTE_
+static void CoolSpin_test_1(void);
+static void CoolSpin_test_2(void);
+static void CoolSpin_test_3(void);
 
 void CoolSpin_test_226(void)
 {
@@ -64,8 +64,8 @@ void CoolSpin_test_226(void)
 /** CoolSpin_test_227
  *  ТВУ206.ТНУ001      Снятие сигнала «ХП идет»
  */
-static void CoolSpin_test_4(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_5(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_4(void);
+static void CoolSpin_test_5(void);
 
 void CoolSpin_test_227(void)
 {
@@ -87,9 +87,9 @@ void CoolSpin_test_227(void)
 /** CoolSpin_test_228
  *  ТВУ206.ТНУ002 Cигнал «ХП идет» при снятии команды «ОС Дв»
  */
-static void CoolSpin_test_6(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_BREAK_
-static void CoolSpin_test_7(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
-static void CoolSpin_test_8(void);  // Проверка EngState: _COOL_INIT_ ==> _ST_STANDBY_
+static void CoolSpin_test_6(void);
+static void CoolSpin_test_7(void);
+static void CoolSpin_test_8(void);
 
 void CoolSpin_test_228(void)
 {
@@ -113,10 +113,10 @@ void CoolSpin_test_228(void)
 /** CoolSpin_test_229
  *  ТВУ207.ТНУ001 Выдача/снятие команды «СТГ Вкл» во время ХП
  */
-static void CoolSpin_test_9 (void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_10(void); // Проверка бит _STG_ON_: EngState = any            ==> 0
-static void CoolSpin_test_11(void); // Проверка бит _STG_ON_: EngState = _COOL_INIT_    ==> 1
-static void CoolSpin_test_12(void); // Проверка бит _STG_ON_: EngState = _COOL_EXECUTE_ ==> 0
+static void CoolSpin_test_9 (void);
+static void CoolSpin_test_10(void);
+static void CoolSpin_test_11(void);
+static void CoolSpin_test_12(void);
 
 void CoolSpin_test_229(void)
 {
