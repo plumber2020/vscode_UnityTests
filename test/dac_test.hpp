@@ -33,8 +33,19 @@
  *      - Включить тактирование порта E
  *      - Включить тактирование ЦАП
  */
-static void DAC_test_288_001(void);  // Проверка Инициализация ЦАП 1
-static void DAC_test_288_002(void);  // Проверка Инициализация ЦАП 2
+static void dac_init_test_1(void);  // Проверка Инициализация ЦАП 1
+static void dac_init_test_2(void);  // Проверка Инициализация ЦАП 2
+
+void DAC_test_288(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(dac_init_test_1);
+  RUN_TEST(dac_init_test_2);
+#else
+  dac_init_test_1();
+  dac_init_test_2();
+#endif
+}
 
 //-----------------------------------------------------------------------------
 
@@ -46,8 +57,20 @@ static void DAC_test_288_002(void);  // Проверка Инициализац�
  *  ПТНУ267            Функция записи кода в ЦАП микроконтроллера
  * ПО должно записывать код в ЦАП в регистр  DAC1_DATA/DAC2_DATA
  */
-static void DAC_test_289_001(void);  // Проверка записи кода в ЦАП_1
-static void DAC_test_289_002(void);  // Проверка записи кода в ЦАП_2
+static void dac_write_code_test_1(void);  // Проверка записи кода в ЦАП_1
+static void dac_write_code_test_2(void);  // Проверка записи кода в ЦАП_2
+
+void DAC_test_289(void)
+{
+#if !defined(coverageTest)
+  RUN_TEST(dac_write_code_test_1);
+  RUN_TEST(dac_write_code_test_2);
+#else
+  dac_write_code_test_1();
+  dac_write_code_test_2();
+#endif
+}
+
 
 ///////////////////////////////////////////////////////////////////////////////
 
