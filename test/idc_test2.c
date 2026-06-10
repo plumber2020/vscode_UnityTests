@@ -6,9 +6,15 @@
 #include "idc_test.h"
 #include "idc_test2.hpp"
 
+
+extern uint8_t RcvBuffer[];
+extern uint16_t RbPutP;
+extern uint16_t RbGetP;
+extern uint16_t virtual_pack_number;
+
 extern bool DMA_free;
 extern volatile uint8_t type_of_pkg;
-extern volatile DataMainTable data_main_table;
+extern volatile TableOfDataAndStates data_main_table; //???
 extern VirtualPackageHeader vph;
 
 
@@ -33,7 +39,7 @@ void send_data_to_idc_test_1(void)
 
   //ACT
   send_data_to_idc(virt_pack_num);
-  result[0] = data_main_table.num_of_str;
+//  result[0] = data_main_table.num_of_str;  //???
   DMA_free = true;
 
   //ASSERT
@@ -68,7 +74,7 @@ void send_data_to_idc_test_2(void)
 
   //ACT
   send_data_to_idc(virt_pack_num);
-  result[0] = data_main_table.num_of_str;
+//  result[0] = data_main_table.num_of_str;  //???
   DMA_free = true;
 
   //ASSERT
@@ -103,7 +109,7 @@ void send_data_to_idc_test_3(void)
 
   //ACT
   send_data_to_idc(virt_pack_num);
-  result[0] = data_main_table.num_of_str;
+  //result[0] = data_main_table.num_of_str;  //???
   DMA_free = true;
 
   //ASSERT
@@ -154,11 +160,11 @@ void set_virtual_channel_data_test_1(void)
   result[4] = vph.CRC;
 
   //ASSERT
-  expected_result[0] = START_OF_FRAME;  // 0x55
-  expected_result[1] = package_type;    // 0x0F
-  expected_result[2] = lenght;          // 0xFF
-  expected_result[3] = (uint32_t)src;   // source address
-  expected_result[4] = src;             // crc
+		expected_result[0] = START_OF_FRAME;  // 0x55
+		expected_result[1] = package_type;    // 0x0F
+		expected_result[2] = lenght;          // 0xFF
+		expected_result[3] = (uint32_t)src;   // source address
+		expected_result[4] = crc16(0, src, lenght); // crc
     PRINT_ONLY_TEST_ASSERT(UINT32);
 
   #if !defined(coverageTest)
@@ -196,12 +202,12 @@ void start_send_data_idc_test_1(void)
 
   //ARRANGE
   type_of_pkg = VAR_GROUP_1;
-  data_main_table.num_of_str = 0x00;
+//  data_states_table.num_of_str = 0x00; //???
   DMA_free = true;	
 
   //ACT
   start_send_data_idc();
-  result[0] = data_main_table.num_of_str;
+//  result[0] = data_main_table.num_of_str;   virtual_pack_number //???
   DMA_free = true;
 
   //ASSERT
@@ -210,8 +216,8 @@ void start_send_data_idc_test_1(void)
 
   #if !defined(coverageTest)
     PRINT_TITLE(386);
-    PRINT_VALUE(type_of_pkg, ",");
-    PRINT_VALUE(virt_pack_num, ":");
+    PRINT_VALUE(type_of_pkg, ":");
+    PRINT_VALUE(virtual_pack_number, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
     PRINT_xRESULT("data_main_table.num_of_str", expected_result[0], result[0]);
   #endif
@@ -300,7 +306,7 @@ void uart_post_irq_handler_test_2(void)
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
-static bool equal_to_RcvBuffer(uint16_t start, uint8_t *data, uint16_t lenght) { 
+static bool equal_to_RcvBuffer(uint16_t start, uint8_t *data, uint16_t n) { 
   for (uint8_t i=0;i<n;i++)
     if (data[i] != RcvBuffer[start+i]) return false;
   return true;

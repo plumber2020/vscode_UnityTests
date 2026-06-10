@@ -117,7 +117,7 @@ static void do_command_test_7(void);  // Возврат кода команды
 static void do_command_test_8(void);  // Проверка команды записи параметров в ОЗУ, прохождение проверки размера SNP
 static void do_command_test_9(void);  // Проверка пустого кода команды, некорректного кода команды
 
-void idc_test_370(void)
+void idc_test_380(void)
 {
 #if !defined(coverageTest)
   RUN_TEST(do_command_test_1);
