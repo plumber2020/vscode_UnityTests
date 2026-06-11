@@ -56,25 +56,27 @@ void write_ram(uint16_t start, uint8_t *data, uint16_t lenght);
 
 ///////////////////////////////////////////////////////////////////////////////
 
-void idc_test_369();
-void idc_test_370();
-void idc_test_371();
-// void idc_test_372();
-// void idc_test_373();
-// void idc_test_374();
-// void idc_test_375();
-// void idc_test_376();
-// void idc_test_377();
-// void idc_test_378();
-// void idc_test_379();
-void idc_test_380();
-void idc_test_381();
-void idc_test_382();
-void idc_test_383();
-void idc_test_384();
-void idc_test_385();
-void idc_test_386();
-void idc_test_387();
-void idc_test_388();
+// void idc_test_369();
+// void idc_test_370();
+// void idc_test_371();
+
+void idc_test_372();
+void idc_test_373();
+void idc_test_374();
+void idc_test_375();
+void idc_test_376();
+void idc_test_377();
+void idc_test_378();
+void idc_test_379();
+
+// void idc_test_380();
+// void idc_test_381();
+// void idc_test_382();
+// void idc_test_383();
+// void idc_test_384();
+// void idc_test_385();
+// void idc_test_386();
+// void idc_test_387();
+// void idc_test_388();
 
 #endif // _IDC_TEST_HPP_

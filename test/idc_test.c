@@ -44,24 +44,26 @@
 
 void idc_MAIN(void)
 {
-  idc_test_369();
-  idc_test_370();
-  idc_test_371();
-  // idc_test_372();
-  // idc_test_373();
-  // idc_test_374();
-  // idc_test_375();
-  // idc_test_376();
-  // idc_test_377();
-  // idc_test_378();
-  // idc_test_379();
-  idc_test_380();
-  idc_test_381();
-  idc_test_382();
-  idc_test_383();
-  idc_test_384();
-  idc_test_385();
-  idc_test_386();
-  idc_test_387();
-  idc_test_388();
+  // idc_test_369();
+  // idc_test_370();
+  // idc_test_371();
+
+  idc_test_372();
+  idc_test_373();
+  idc_test_374();
+  idc_test_375();
+  idc_test_376();
+  idc_test_377();
+  idc_test_378();
+  idc_test_379();
+
+  // idc_test_380();
+  // idc_test_381();
+  // idc_test_382();
+  // idc_test_383();
+  // idc_test_384();
+  // idc_test_385();
+  // idc_test_386();
+  // idc_test_387();
+  // idc_test_388();
 }

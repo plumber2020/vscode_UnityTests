@@ -7,6 +7,9 @@
 #include "idc_test2.hpp"
 
 
+///////////////////////////////////////////////////////////////////////////////
+//extern
+
 extern uint8_t RcvBuffer[];
 extern uint16_t RbPutP;
 extern uint16_t RbGetP;
@@ -17,9 +20,33 @@ extern volatile uint8_t type_of_pkg;
 extern volatile TableOfDataAndStates data_main_table; //???
 extern VirtualPackageHeader vph;
 
+/** 
+ * Mock-Функции при тестирования функций обмена с ИДК
+ * ----------------------------------------------------------------------------
+ * Номер требования	  Mock-функция                  Тестирование согласно ПТНУ
+ * ----------------------------------------------------------------------------
+ * ПТНУ292            BitIoRewind                             ПТНУ293
+ * ПТНУ292            PackBlock                               ПТНУ294
+ * ПТНУ292            BitOutFlush                             ПТНУ299
+ * ПТНУ292            xmt_block                               ПТНУ301
+ * ----------------------------------------------------------------------------
+ */
+#include "idc_mock.h"
+
+static bool flag_mock_BitIoRewind = 0;
+static bool flag_mock_PackBlock = 0;
+static bool flag_mock_BitOutFlush = 0;
+static bool flag_mock_xmt_block = 0;
+
+void BitIoRewind ( void ) { flag_mock_BitIoRewind = 1; }
+void PackBlock (void *b, MONSTR_t *Desc) { flag_mock_BitIoRewind = 1; }
+void BitOutFlush ( void ) { flag_mock_BitOutFlush = 1; }
+bool xmt_block(void *data, uint16_t data_size) { flag_mock_BitIoRewind = 1; return 0; }
+
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
+//TEST_FUNCTION
 
 /**
  * @brief send_data_to_idc_test_1 - ПТНУ292            Функция выдачи данных в ИДК
@@ -126,6 +153,51 @@ void send_data_to_idc_test_3(void)
 
 }
 
+/**
+ * @brief send_data_to_idc_test_4 - ПТНУ292  Функция выдачи данных в ИДК
+ * @details Проверка внутренних вызовов функций в соответствии с
+ *          ПТНУ293, ПТНУ294, ПТНУ299, ПТНУ300, ПТНУ301
+ * @param   virt_pack_num = 0x01 - Номер виртуального канала
+ * @return  result - 0x1F - все вызовы функций выполнены
+ */
+void send_data_to_idc_test_4(void)
+{
+  uint16_t result[2] = {0}, expected_result[2] = {0};
+  
+  flag_mock_BitIoRewind = 0;
+  flag_mock_PackBlock   = 0;
+  flag_mock_BitOutFlush = 0;
+  flag_mock_xmt_block   = 0;
+
+  bool flag_mock_create_idc_frame = 0;
+
+  //ARRANGE
+  DMA_free = true;
+  type_of_pkg = VAR_GROUP_2;
+  uint16_t virt_pack_num = 1;
+
+  //ACT
+  send_data_to_idc(virt_pack_num);
+  flag_mock_create_idc_frame = (virt_pack_num == 2);
+  result[0] =  flag_mock_BitIoRewind << 0
+            || flag_mock_PackBlock   << 1
+            || flag_mock_BitOutFlush << 2
+            || flag_mock_create_idc_frame << 3
+            || flag_mock_xmt_block   << 4;
+
+  //ASSERT
+  expected_result[0] = 0x1F; // все единицы
+  PRINT_ONLY_TEST_ASSERT(UINT16);
+
+  #if !defined(coverageTest)
+    PRINT_TITLE(384);
+    PRINT_VALUE(virt_pack_num, ":");
+    TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
+    PRINT_xRESULT("result", expected_result[0], result[0]);
+  #endif
+
+}
+
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -191,35 +263,44 @@ void set_virtual_channel_data_test_1(void)
 
 /**
  * @brief start_send_data_idc_test_1 - ПТНУ291 Функция начала выдачи данных в ИДК
- * @details Обеспечить выдачу данных в ИДК в соответствии с ПТНУ292
- * @param type_of_pkg = VAR_GROUP_1 - тип пакета
- * @param data_main_table.num_of_str = 0x00 - поле num_of_str главной таблицы данных
- * @return result: - поле num_of_str главной таблицы данных
+ * @details Проверка внутренних вызовов функций в соответствии с ПТНУ292
+ * @param   virt_pack_num = 0x01 - Номер виртуального канала
+ * @return  result - 0x1F - все вызовы функций выполнены
  */
 void start_send_data_idc_test_1(void)
 {
   uint16_t result[2] = {0}, expected_result[2] = {0};
 
+  flag_mock_BitIoRewind = 0;
+  flag_mock_PackBlock   = 0;
+  flag_mock_BitOutFlush = 0;
+  flag_mock_xmt_block   = 0;
+
+  bool flag_mock_create_idc_frame = 0;
+
   //ARRANGE
-  type_of_pkg = VAR_GROUP_1;
-//  data_states_table.num_of_str = 0x00; //???
-  DMA_free = true;	
+  DMA_free = true;
+  type_of_pkg = VAR_GROUP_2;
+  uint16_t virt_pack_num = 1;
 
   //ACT
   start_send_data_idc();
-//  result[0] = data_main_table.num_of_str;   virtual_pack_number //???
-  DMA_free = true;
+  flag_mock_create_idc_frame = (virt_pack_num == 2);
+  result[0] =  flag_mock_BitIoRewind << 0
+            || flag_mock_PackBlock   << 1
+            || flag_mock_BitOutFlush << 2
+            || flag_mock_create_idc_frame << 3
+            || flag_mock_xmt_block   << 4;
 
   //ASSERT
-  expected_result[0] = 0x59; // (MONSTR_t *)monstr1
+  expected_result[0] = 0x1F; // все единицы
   PRINT_ONLY_TEST_ASSERT(UINT16);
 
   #if !defined(coverageTest)
-    PRINT_TITLE(386);
-    PRINT_VALUE(type_of_pkg, ":");
-    PRINT_VALUE(virtual_pack_number, ":");
+    PRINT_TITLE(384);
+    PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
-    PRINT_xRESULT("data_main_table.num_of_str", expected_result[0], result[0]);
+    PRINT_xRESULT("result", expected_result[0], result[0]);
   #endif
 
 }

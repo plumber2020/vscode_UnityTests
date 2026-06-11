@@ -6,28 +6,34 @@
 #include "idc_test.h"
 #include "idc_test4.hpp"
 #include "assert.h"
+#include "string.h"
+
+///////////////////////////////////////////////////////////////////////////////
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
-uint8_t* buff_create(uint8_t* real_addr, uint16_t real_len) {
+uint8_t* buff_create_for_create_idc_frame_test(uint8_t* real_addr, uint16_t real_len) 
+{
   for (int8_t i = 0; i < real_len; i++) { *(real_addr + i) = (0x11 * i)&0xff; }
   return real_addr;
 }
-uint16_t buff_crc(uint8_t* _addr, uint16_t _len) {
+uint16_t buff_crc_for_create_idc_frame_test(uint8_t* _addr, uint16_t _len) 
+{
   uint16_t crc = 0;
   for (int8_t i = 4/*TITLE_LEN*/; i<_len - 2/*CRC_LEN*/; i++) 
     crc += *(_addr + i);
   return crc;
 }
 
-#define REAL_BUFF_CREATE(LEN)                                      \
-  uint8_t  real_ch[LEN];                                           \
-  uint16_t real_len = LEN;                                         \
-  uint8_t* real_addr = buff_create(real_ch, real_len);
+#define REAL_BUFF_CREATE(LEN) \
+  uint8_t  real_ch[LEN];      \
+  uint16_t real_len = LEN;    \
+  uint8_t* real_addr = buff_create_for_create_idc_frame_test(real_ch, real_len);
 
-#define VIRT_BUFF_CREATE(LEN)                                      \
-  uint8_t  virt_ch[LEN];                                           \
-  uint16_t virtual_len = LEN;                                      \
-  uint8_t* virtual_addr = buff_create(virt_ch, virtual_len);
+#define VIRT_BUFF_CREATE(LEN) \
+  uint8_t  virt_ch[LEN];      \
+  uint16_t virt_len = LEN;    \
+  uint8_t* virt_addr = buff_create_for_create_idc_frame_test(virt_ch, virt_len);
+
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
@@ -54,16 +60,16 @@ void create_idc_frame_test_1(void)
   assert(real_len > 6);   // ограничение на минимальный размер пакета
 
   //ACT
-  result[0] = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  result[0] = create_idc_frame(virt_addr, real_addr, virt_len, real_len, virt_pack_num);
   //ASSERT
   expected_result[0] = 3;
   PRINT_ONLY_TEST_ASSERT(UINT16);
   
   #if !defined(coverageTest)
     PRINT_TITLE(371);
-    PRINT_pVALUE(virtual_addr, ",");
+    PRINT_pVALUE(virt_addr, ",");
     PRINT_pVALUE(real_addr, ",");
-    PRINT_VALUE(virtual_len, ",");
+    PRINT_VALUE(virt_len, ",");
     PRINT_VALUE(real_len, ",");
     PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -93,16 +99,16 @@ void create_idc_frame_test_2(void)
   assert(real_len > 6);   // ограничение на минимальный размер пакета
 
   //ACT
-  result[0] = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  result[0] = create_idc_frame(virt_addr, real_addr, virt_len, real_len, virt_pack_num);
   //ASSERT
   expected_result[0] = 0;
   PRINT_ONLY_TEST_ASSERT(UINT16);
   
   #if !defined(coverageTest)
     PRINT_TITLE(371);
-    PRINT_pVALUE(virtual_addr, ",");
+    PRINT_pVALUE(virt_addr, ",");
     PRINT_pVALUE(real_addr, ",");
-    PRINT_VALUE(virtual_len, ",");
+    PRINT_VALUE(virt_len, ",");
     PRINT_VALUE(real_len, ",");
     PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -132,7 +138,7 @@ void create_idc_frame_test_3(void)
   assert(real_len > 6);   // ограничение на минимальный размер пакета
 
   //ACT
-  create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  create_idc_frame(virt_addr, real_addr, virt_len, real_len, virt_pack_num);
   result[0] = *(uint32_t*)real_addr; 
 
   //ASSERT
@@ -147,9 +153,9 @@ void create_idc_frame_test_3(void)
   
   #if !defined(coverageTest)
     PRINT_TITLE(371);
-    PRINT_pVALUE(virtual_addr, ",");
+    PRINT_pVALUE(virt_addr, ",");
     PRINT_pVALUE(real_addr, ",");
-    PRINT_VALUE(virtual_len, ",");
+    PRINT_VALUE(virt_len, ",");
     PRINT_VALUE(real_len, ",");
     PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT32(expected_result[0], result[0]);
@@ -179,20 +185,20 @@ void create_idc_frame_test_4(void)
   assert(real_len > 6);   // ограничение на минимальный размер пакета
 
   //ACT
-  create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  create_idc_frame(virt_addr, real_addr, virt_len, real_len, virt_pack_num);
   result[0] 
       = ( *(real_addr + real_len - 1)<<8 )
       + ( *(real_addr + real_len - 2)<<0 );
 
   //ASSERT
-  expected_result[0] = buff_crc(real_addr, real_len);
+  expected_result[0] = buff_crc_for_create_idc_frame_test(real_addr, real_len);
   PRINT_ONLY_TEST_ASSERT(UINT16);
   
   #if !defined(coverageTest)
     PRINT_TITLE(371);
-    PRINT_pVALUE(virtual_addr, ",");
+    PRINT_pVALUE(virt_addr, ",");
     PRINT_pVALUE(real_addr, ",");
-    PRINT_VALUE(virtual_len, ",");
+    PRINT_VALUE(virt_len, ",");
     PRINT_VALUE(real_len, ",");
     PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);
@@ -222,7 +228,7 @@ void create_idc_frame_test_5(void)
   assert(real_len > 6); // ограничение на минимальный размер пакета
 
   //ACT
-  result[0] = create_idc_frame(virtual_addr, real_addr, virtual_len, real_len, virt_pack_num);
+  result[0] = create_idc_frame(virt_addr, real_addr, virt_len, real_len, virt_pack_num);
   uint8_t* ptr = real_addr + real_len - 8; /* на конец пакета - (6 байт -виртуальный + 2 -CRC) */
   uint8_t  len = 6;
   mem_cpy(result + 2, ptr, len); 
@@ -235,9 +241,9 @@ void create_idc_frame_test_5(void)
   
   #if !defined(coverageTest)
     PRINT_TITLE(371);
-    PRINT_pVALUE(virtual_addr, ",");
+    PRINT_pVALUE(virt_addr, ",");
     PRINT_pVALUE(real_addr, ",");
-    PRINT_VALUE(virtual_len, ",");
+    PRINT_VALUE(virt_len, ",");
     PRINT_VALUE(real_len, ",");
     PRINT_VALUE(virt_pack_num, ":");
     TEST_ASSERT_EQUAL_UINT16(expected_result[0], result[0]);

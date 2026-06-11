@@ -21,6 +21,11 @@
 
 #include "../../../common/mcu/ve1t/drivers/uart.h"
 
+#ifndef TESTING_UNITY
+#include "../../test/idc_mock.h"
+#endif
+
+
 
 /*------------------------------------------------------------------------------
         Локальные определения

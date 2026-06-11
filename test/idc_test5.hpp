@@ -1,12 +1,13 @@
 /**
- * @file idc_test4.hpp
+ * @file idc_test5.hpp
  * @brief Функция тестирования функций обмена с ИДК
  * 
  */
-#ifndef	_IDC_TEST4_HPP_
-#define	_IDC_TEST4_HPP_
+#ifndef	_IDC_TEST5_HPP_
+#define	_IDC_TEST5_HPP_
 
-#include "tests.hpp"
+#include "idc_test.h"
+#include "idc_test.hpp"
 
 ///////////////////////////////////////////////////////////////////////////////
 //
@@ -227,7 +228,7 @@ void idc_test_379(void)
 #endif
 }
 
-#endif // _IDC_TEST4_HPP_
+#endif // _IDC_TEST5_HPP_
 
 /*
 

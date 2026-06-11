@@ -28,7 +28,7 @@
   #include "vikm468332010/drivers/sys_ticks.h"
   #include "vikm468332010/app/low_level/f_inputs.h"
   #include "vikm468332010/app/mem/fix.h"
-  #include "vikm468332010/app/idc/idc.h"
+  // #include "vikm468332010/app/idc/idc.h"
 #endif
 
 #include <stdio.h>
@@ -43,7 +43,7 @@
 
 #ifdef ONLY_TEST_ASSERT
 #define PRINT_ONLY_TEST_ASSERT(ASSERTTYPE)            \
-    TEST_ASSERT_EQUAL_ ## ASSERTTYPE _ARRAY(          \
+    TEST_ASSERT_EQUAL_ ## ASSERTTYPE ## _ARRAY(       \
         expected_result, result, ARRAY_SIZE(result)); \
     return;
     /*

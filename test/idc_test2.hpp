@@ -23,7 +23,9 @@
  */
 
 
-//-----------------------------------------------------------------------------
+///////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////
+
 
 #define _PROJ_NAME_384     "vikm468332010"
 #define _PTNU_NAME_384     "ПТНУ292"
@@ -41,6 +43,7 @@
 static void send_data_to_idc_test_1(void);  // Проверка отправки данных с типом первой структуры группы переменных монторинга
 static void send_data_to_idc_test_2(void);  // Проверка отправки данных с типом второй структуры группы переменных монторинга
 static void send_data_to_idc_test_3(void);  // Проверка копирования при наличии пакетов
+static void send_data_to_idc_test_4(void);  // Проверка внутренних вызовов функций
 
 void idc_test_384(void)
 {
@@ -48,10 +51,12 @@ void idc_test_384(void)
   RUN_TEST(send_data_to_idc_test_1);
   RUN_TEST(send_data_to_idc_test_2);
   RUN_TEST(send_data_to_idc_test_3);
+  RUN_TEST(send_data_to_idc_test_4);
 #else
   send_data_to_idc_test_1();
   send_data_to_idc_test_2();
   send_data_to_idc_test_3();
+  send_data_to_idc_test_4();
 #endif
 }
 
